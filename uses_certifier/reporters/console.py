@@ -1,10 +1,10 @@
-# uses-cert: stamp-file GOLD F085-7FB9-26BE-2F55
+# uses-cert: stamp-file GOLD D407-8C9B-DBA3-1CBC
 """Readable terminal report."""
 from .common import KIND_LABELS, badge, describe, summary_rows, \
     with_violations
 
 
-# uses-cert: stamp GOLD 8968-A875-2B7C-C80C
+# uses-cert: stamp GOLD B4FB-2473-A8B9-113C
 def render(cert, select=with_violations):
     """Report text for the terminal."""
     out = [f"Certification of {cert.root}",
@@ -18,7 +18,7 @@ def render(cert, select=with_violations):
     return "\n".join(out) + "\n"
 
 
-# uses-cert: stamp GOLD 740D-78C1-77F3-6C40
+# uses-cert: stamp GOLD 12D6-0025-D865-3643
 def _module_lines(module, select):
     """Lines of a source file and of its elements worth showing."""
     out = [f"{badge(module.level)} {module.qualname} "
@@ -30,7 +30,7 @@ def _module_lines(module, select):
     return out
 
 
-# uses-cert: stamp GOLD 961A-BEE2-A849-A746
+# uses-cert: stamp GOLD 2709-7289-D598-9028
 def _entity_lines(entity):
     """Lines of an element with its violations."""
     head = (f"    {badge(entity.level)} {entity.kind} {entity.qualname} "
@@ -38,7 +38,7 @@ def _entity_lines(entity):
     return [head] + [f"        - {describe(v)}" for v in entity.violations]
 
 
-# uses-cert: stamp GOLD E969-37A9-9FE6-49D3
+# uses-cert: stamp GOLD 726E-5387-6DA8-D4B4
 def summary(cert):
     """Summary by kind and level, with the project level."""
     out = ["Summary:"]

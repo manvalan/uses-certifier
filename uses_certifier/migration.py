@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 9797-44F9-7EB7-99AC
+# uses-cert: stamp-file GOLD 202F-DAD7-8FCC-A804
 """Gradual migration of existing programs to certified code.
 
 A source file that reaches the required level is *migrated*: from then
@@ -11,10 +11,11 @@ coverage that is raised over time.
 """
 from dataclasses import dataclass
 
+from .constants import PERCENT
 from .model import NOT_CERTIFIED
 
 
-# uses-cert: stamp GOLD 5E91-A3F6-2527-0C75
+# uses-cert: stamp GOLD 4ACF-737F-EE39-9B5E
 @dataclass
 class Policy:
     """What the build requires of a project and its certificate."""
@@ -23,27 +24,27 @@ class Policy:
     migration: bool = False
     min_coverage: float = 0
 
-    # uses-cert: stamp GOLD ACD5-9506-C142-EE44
+    # uses-cert: stamp GOLD C25D-5586-B2F0-296E
     @classmethod
     def of(cls, project, min_level=None):
         """Policy of a project; min_level overrides the configured one."""
         return cls(min_level or project.min_level, project.migrating,
                    project.migration_min_coverage)
 
-    # uses-cert: stamp GOLD BDA4-E901-13C2-94CE
+    # uses-cert: stamp GOLD F1F3-ABC8-CD57-998C
     def wanted(self, levels):
         """Level a file needs to count as migrated."""
         return self.min_level or (levels[-1] if levels else NOT_CERTIFIED)
 
 
-# uses-cert: stamp GOLD FE24-3B67-BF06-B52B
+# uses-cert: stamp GOLD 3222-8432-B98F-4CD4
 def at_level(level, wanted, levels):
     """True when level is at least as good as wanted."""
     order = list(levels) + [NOT_CERTIFIED]
     return order.index(level) <= order.index(wanted)
 
 
-# uses-cert: stamp GOLD 606C-9C50-0BFB-ED36
+# uses-cert: stamp GOLD 9309-24B4-1660-328A
 def migrated(data, policy):
     """Paths of the certificate's files that reached the wanted level."""
     levels = data["levels"]
@@ -52,7 +53,7 @@ def migrated(data, policy):
             if at_level(f["level"], wanted, levels)}
 
 
-# uses-cert: stamp GOLD 54F8-950D-3BF7-607C
+# uses-cert: stamp GOLD FAD8-6476-94B2-E62F
 def regressions(previous, current, policy):
     """Files migrated in the previous certificate that are now below
     the level, or no longer analysable, as 'path (level)'."""
@@ -64,13 +65,13 @@ def regressions(previous, current, policy):
                   if path in now and path not in done)
 
 
-# uses-cert: stamp GOLD 9F6A-0023-E479-FDE1
+# uses-cert: stamp GOLD DE11-578E-3697-3B9C
 def coverage(done, total):
     """Percentage of migrated source files."""
-    return 100.0 * done / total if total else 100.0
+    return PERCENT * done / total if total else PERCENT
 
 
-# uses-cert: stamp GOLD DB80-1B5F-34C1-3196
+# uses-cert: stamp GOLD 5D63-1F0E-7BC8-9CD9
 def coverage_note(done, total, policy, wanted):
     """One line on the progress of the migration."""
     required = (f", required {policy.min_coverage:g}%"

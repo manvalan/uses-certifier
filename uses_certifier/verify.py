@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F9A3-1BE3-3674-B7CD
+# uses-cert: stamp-file GOLD 2BF7-C2C7-31C6-881C
 """Checks that stamps written in the sources still match their code.
 
 A stamp code depends on file path, element, code fingerprint, rules and
@@ -20,13 +20,13 @@ PROBLEMS = {
 }
 
 
-# uses-cert: stamp GOLD F2C7-6861-1F03-F493
+# uses-cert: stamp GOLD 37A4-C245-50E3-34F0
 def _empty_problems():
     """One empty list per kind of problem."""
     return {kind: [] for kind in PROBLEMS}
 
 
-# uses-cert: stamp GOLD 156B-CADF-98F6-F5EB
+# uses-cert: stamp GOLD C6CE-2768-0133-9CCF
 @dataclass
 class VerifyResult:
     """Valid stamps and the problems found, by kind."""
@@ -39,7 +39,7 @@ class VerifyResult:
     notes: list = field(default_factory=list)
     authorized: list = field(default_factory=list)
 
-    # uses-cert: stamp GOLD C3AD-51FB-7441-36F6
+    # uses-cert: stamp GOLD 9806-17E1-A142-3753
     @property
     def ok(self):
         """True when every stamp is valid and nothing is uncovered,
@@ -47,24 +47,24 @@ class VerifyResult:
         return (self.certificate_ok and self.coverage_ok
                 and not any(self.problems.values()))
 
-    # uses-cert: stamp GOLD 6A54-B533-3698-F897
+    # uses-cert: stamp GOLD C35D-A958-6D95-A13C
     @property
     def invalid(self):
         """Elements whose stamp does not match their code."""
         return self.problems["invalid"]
 
-    # uses-cert: stamp GOLD F52A-21CC-1218-639C
+    # uses-cert: stamp GOLD 7E87-5BB0-506F-0C56
     @property
     def missing(self):
         """Elements without stamp, or stamps without element."""
         return self.problems["missing"]
 
-    # uses-cert: stamp GOLD 1B8D-3338-B244-4717
+    # uses-cert: stamp GOLD A52D-1A8F-420D-3EA6
     def add(self, kind, name):
         """Record a problem."""
         self.problems[kind].append(name)
 
-    # uses-cert: stamp GOLD 9319-53EF-6FFE-B916
+    # uses-cert: stamp GOLD E756-777D-BD27-FA19
     def check(self, name, written, expected):
         """Record the comparison of a written and an expected code."""
         if written is None:
@@ -75,7 +75,7 @@ class VerifyResult:
             self.valid += 1
 
 
-# uses-cert: stamp GOLD 6613-9FF8-0C76-4FB8
+# uses-cert: stamp GOLD 896F-2620-EE31-DAB2
 def verify_inline(cert, root):
     """Compare the stamps written in the sources with fresh ones."""
     result = VerifyResult()
@@ -85,7 +85,7 @@ def verify_inline(cert, root):
     return result
 
 
-# uses-cert: stamp GOLD 99BC-691A-858D-1790
+# uses-cert: stamp GOLD 1D6B-D1DD-6E7F-33F0
 def _check_module(result, module, written):
     """Compare the stamps written in one source with fresh ones."""
     for entity in module.walk():
@@ -97,7 +97,7 @@ def _check_module(result, module, written):
                      take_stamp(written, key, expected), expected)
 
 
-# uses-cert: stamp GOLD 2123-4529-7E9C-F164
+# uses-cert: stamp GOLD AEBD-0C7C-6A67-A6DE
 def written_stamps(text):
     """Codes written in a source, keyed by the 1-based number of the line
     they stamp (0 for the file stamp). Elements that start on the same
@@ -113,7 +113,7 @@ def written_stamps(text):
     return found
 
 
-# uses-cert: stamp GOLD 89B1-1015-DE32-D31C
+# uses-cert: stamp GOLD FD54-5C1A-6705-AEBF
 def take_stamp(written, line, expected):
     """Remove and return the code written for line: the expected one when
     present, else any other (to be reported as invalid), else None."""
@@ -127,7 +127,7 @@ def take_stamp(written, line, expected):
     return code
 
 
-# uses-cert: stamp GOLD 3166-04D7-CA4F-53EC
+# uses-cert: stamp GOLD AB31-5C5C-54E6-EBC7
 def _stamped_line(lines, index, kind):
     """Number of the line a stamp refers to (0 for the file stamp)."""
     if kind == "stamp-file":
@@ -135,7 +135,7 @@ def _stamped_line(lines, index, kind):
     return _next_code_line(lines, index) + 1
 
 
-# uses-cert: stamp GOLD 8990-9591-0C9B-147A
+# uses-cert: stamp GOLD 89FF-F6A3-06BA-27CC
 def _next_code_line(lines, index):
     """Index of the first line after index that is not a marker."""
     index += 1

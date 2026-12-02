@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 4110-4A4A-16E1-C9D2
+# uses-cert: stamp-file GOLD 425E-23C1-39FC-B199
 """Adds certification configuration and agent instructions to a project."""
 import re
 from importlib import resources
@@ -10,7 +10,7 @@ START, END = "<!-- uses-certifier:start -->", "<!-- uses-certifier:end -->"
 SECTION = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 
 
-# uses-cert: stamp GOLD 3513-1B51-19DD-C9DA
+# uses-cert: stamp GOLD FF54-6FF4-4C49-EC6A
 def template(name, min_level, mode=STRICT):
     """Text of a bundled template with level and mode filled in."""
     text = resources.files(__package__).joinpath("templates", name)
@@ -18,7 +18,7 @@ def template(name, min_level, mode=STRICT):
     return text.replace("{min_level}", min_level).replace("{mode}", mode)
 
 
-# uses-cert: stamp GOLD 7FD9-99FF-D5E7-2524
+# uses-cert: stamp GOLD 4BD5-5F18-DE2B-EF14
 def init_project(root, min_level, mode=STRICT):
     """Create or update the project files; yield (path, action).
 
@@ -33,7 +33,7 @@ def init_project(root, min_level, mode=STRICT):
     yield _ensure_claude(root / "CLAUDE.md", template("CLAUDE.md", min_level))
 
 
-# uses-cert: stamp GOLD B131-7145-AE7E-0D5B
+# uses-cert: stamp GOLD 2043-BA15-90E6-93AB
 def _create(path, text):
     """Write the file only when it does not exist yet."""
     if path.exists():
@@ -42,7 +42,7 @@ def _create(path, text):
     return path, "created"
 
 
-# uses-cert: stamp GOLD 9E59-38B4-1AA9-316D
+# uses-cert: stamp GOLD 729C-FD65-82BA-2D93
 def _merge_section(path, section):
     """Add or replace the certification section of AGENTS.md."""
     if not path.exists():
@@ -57,7 +57,7 @@ def _merge_section(path, section):
     return path, "updated" if updated != text else "kept"
 
 
-# uses-cert: stamp GOLD 1BB4-5576-A095-5A83
+# uses-cert: stamp GOLD B210-601D-FBAB-0ED1
 def _ensure_claude(path, text):
     """Make CLAUDE.md point Claude to AGENTS.md."""
     if not path.exists():

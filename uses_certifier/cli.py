@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD FBB7-DCDD-C7B8-073F
+# uses-cert: stamp-file GOLD 3AAA-FD0F-C8D8-E27D
 """Command line interface: certify, stamp, verify, check, rules."""
 import argparse
 import os
@@ -18,7 +18,7 @@ from .reporters.console import summary
 EXIT_OK, EXIT_FAILED, EXIT_USAGE = 0, 1, 2
 
 
-# uses-cert: stamp GOLD EC97-828B-5A50-558C
+# uses-cert: stamp GOLD 9533-5738-DFA5-12D9
 def main(argv=None):
     """Entry point of the uses-certifier command."""
     args = _parser().parse_args(argv)
@@ -30,7 +30,7 @@ def main(argv=None):
         return EXIT_USAGE
 
 
-# uses-cert: stamp GOLD 9703-E0C4-C3F0-09FE
+# uses-cert: stamp GOLD B335-08E5-BD53-A134
 def _parser():
     """Argument definitions."""
     parser = argparse.ArgumentParser(
@@ -50,7 +50,7 @@ def _parser():
     return parser
 
 
-# uses-cert: stamp GOLD F261-DAB9-0804-6F71
+# uses-cert: stamp GOLD E597-45CC-0F61-CA43
 def _add_certify(sub):
     """Arguments of the certify command."""
     cmd = sub.add_parser("certify", help="certify a file or a folder")
@@ -66,7 +66,7 @@ def _add_certify(sub):
     cmd.set_defaults(handler=run_certify)
 
 
-# uses-cert: stamp GOLD 0CE2-439C-A60D-987D
+# uses-cert: stamp GOLD C817-0054-DBE8-E32E
 def _add_stamp(sub):
     """Arguments of the stamp command."""
     cmd = sub.add_parser("stamp", help="write stamps into the sources")
@@ -74,7 +74,7 @@ def _add_stamp(sub):
     cmd.set_defaults(handler=run_stamp)
 
 
-# uses-cert: stamp GOLD 28F0-D551-32BF-5234
+# uses-cert: stamp GOLD C359-8AC2-3606-380C
 def _add_verify(sub):
     """Arguments of the verify command."""
     cmd = sub.add_parser(
@@ -85,7 +85,7 @@ def _add_verify(sub):
     cmd.set_defaults(handler=run_verify)
 
 
-# uses-cert: stamp GOLD 2B51-2A73-006B-54C1
+# uses-cert: stamp GOLD FBD6-463B-5D39-B964
 def _add_check(sub):
     """Arguments of the check command."""
     cmd = sub.add_parser(
@@ -98,7 +98,7 @@ def _add_check(sub):
     cmd.set_defaults(handler=run_check)
 
 
-# uses-cert: stamp GOLD 3958-71FA-B271-3D9A
+# uses-cert: stamp GOLD 892F-73C2-2DA5-5D88
 def _check_options(cmd):
     """Options shared by check and authorize."""
     cmd.add_argument("--min-level", help="also require this level")
@@ -110,7 +110,7 @@ def _check_options(cmd):
                           f"certificate (default: {config.AUTHORIZATIONS})")
 
 
-# uses-cert: stamp GOLD 142B-B5D4-5B1E-F62D
+# uses-cert: stamp GOLD BF97-3A1F-2821-7265
 def _add_authorize(sub):
     """Arguments of the authorize command."""
     cmd = sub.add_parser(
@@ -127,7 +127,7 @@ def _add_authorize(sub):
     cmd.set_defaults(handler=run_authorize)
 
 
-# uses-cert: stamp GOLD 8FDD-81C8-C6F0-1312
+# uses-cert: stamp GOLD 1B18-EDF2-C561-FDD1
 def _add_init(sub):
     """Arguments of the init command."""
     cmd = sub.add_parser(
@@ -137,7 +137,7 @@ def _add_init(sub):
     cmd.set_defaults(handler=run_init)
 
 
-# uses-cert: stamp GOLD 8320-7FA5-6FF1-5AF5
+# uses-cert: stamp GOLD C93C-9D9B-D3EA-4E39
 def _level_and_mode(cmd):
     """Options that choose the required level and the project mode."""
     cmd.add_argument("--min-level", default="silver",
@@ -148,7 +148,7 @@ def _level_and_mode(cmd):
                           "certificate and migrate it file by file")
 
 
-# uses-cert: stamp GOLD BFA2-BEB8-3CB4-66F1
+# uses-cert: stamp GOLD 97A8-1528-2B10-5DE1
 def _add_onboarding(sub):
     """Arguments of fetch-rules, guide and setup."""
     fetch = sub.add_parser("fetch-rules",
@@ -170,7 +170,7 @@ def _add_onboarding(sub):
     module.set_defaults(handler=run_cmake_module)
 
 
-# uses-cert: stamp GOLD B157-D10D-9922-576D
+# uses-cert: stamp GOLD 3212-52D4-13F0-D242
 def _project_options(cmd):
     """Path, rules and configuration options."""
     cmd.add_argument("path", nargs="?", default=".", help="project root")
@@ -180,7 +180,7 @@ def _project_options(cmd):
     cmd.set_defaults(key_file=None)
 
 
-# uses-cert: stamp GOLD 575B-B164-36BD-3311
+# uses-cert: stamp GOLD DB23-7369-7DE5-9574
 def _add_rules(sub):
     """Arguments of the rules command."""
     cmd = sub.add_parser("rules", help="list the active rules")
@@ -192,7 +192,7 @@ def _add_rules(sub):
     cmd.set_defaults(handler=run_rules)
 
 
-# uses-cert: stamp GOLD 3EF0-ACDB-CBD9-269C
+# uses-cert: stamp GOLD DB55-D45D-EDD4-0C9B
 def _common_options(cmd, target="file or folder to process"):
     """Options shared by certify, stamp and verify."""
     cmd.add_argument("path", help=target)
@@ -203,7 +203,7 @@ def _common_options(cmd, target="file or folder to process"):
                                         f"(or ${signing.KEY_ENV})")
 
 
-# uses-cert: stamp GOLD A1C8-A4C0-7B70-B1C2
+# uses-cert: stamp GOLD C2D5-478B-2999-6AFB
 def _load(args):
     """Project configuration and active rules."""
     project = config.load(_project_root(args), args.config)
@@ -211,14 +211,14 @@ def _load(args):
     return project, rules.load(path, project)
 
 
-# uses-cert: stamp GOLD 5976-038C-8DAC-8504
+# uses-cert: stamp GOLD FF07-2B4F-E6A2-16E2
 def _project_root(args):
     """Folder of the project being certified."""
     root = Path(args.path)
     return root if root.is_dir() else root.parent
 
 
-# uses-cert: stamp GOLD 1137-4440-8500-6299
+# uses-cert: stamp GOLD FA5E-37B6-298F-DEF9
 def _certificate_path(args, project):
     """Certificate to write: the given path, the project's default when
     --certificate has no value, None when it is absent."""
@@ -227,7 +227,7 @@ def _certificate_path(args, project):
     return args.certificate or project.certificate_path(_project_root(args))
 
 
-# uses-cert: stamp GOLD 988D-B65A-15D9-75E2
+# uses-cert: stamp GOLD A9C4-724E-0679-8378
 def _certify(args):
     """Certify the path given on the command line."""
     project, rulebook = _load(args)
@@ -235,7 +235,7 @@ def _certify(args):
     return project, certifier.certify(args.path, rulebook, project, signer)
 
 
-# uses-cert: stamp GOLD 4BCB-82CA-EC78-10A2
+# uses-cert: stamp GOLD 1254-A8B1-1EED-CACD
 def run_certify(args):
     """Run the certification and write report and certificate."""
     project, cert = _certify(args)
@@ -250,7 +250,7 @@ def run_certify(args):
     return _exit_code(cert, policy.min_level)
 
 
-# uses-cert: stamp GOLD 7A36-FA75-D6B7-D962
+# uses-cert: stamp GOLD 2C71-3588-281D-E2F3
 def _write_certificate(data, path):
     """Save the certificate and say so."""
     certificate.save(data, path)
@@ -258,7 +258,7 @@ def _write_certificate(data, path):
           file=sys.stderr)
 
 
-# uses-cert: stamp GOLD 0982-ABF1-8B5B-D049
+# uses-cert: stamp GOLD 3507-D327-D860-C790
 def _certify_migration(cert, policy, path):
     """Migration mode: report the progress, refuse regressions."""
     data = certificate.build_for(cert, path or cert.root)
@@ -271,7 +271,7 @@ def _certify_migration(cert, policy, path):
     return _coverage_exit(data, policy)
 
 
-# uses-cert: stamp GOLD E586-B288-3CD3-6B3C
+# uses-cert: stamp GOLD 6F7B-90AC-C729-1FB2
 def _report_regressions(path, data, policy):
     """Print the migrated files that fell back; True when there are."""
     fallen = _regressions(path, data, policy)
@@ -281,7 +281,7 @@ def _report_regressions(path, data, policy):
     return bool(fallen)
 
 
-# uses-cert: stamp GOLD CE85-5BAB-EB7C-6ED9
+# uses-cert: stamp GOLD BBEF-C3B7-A741-5CA0
 def _regressions(path, data, policy):
     """Migrated files of the existing certificate now below the level."""
     if not path or not Path(path).is_file():
@@ -289,7 +289,7 @@ def _regressions(path, data, policy):
     return migration.regressions(certificate.read(path), data, policy)
 
 
-# uses-cert: stamp GOLD 516D-197C-CF0E-239B
+# uses-cert: stamp GOLD D7CB-8620-508C-95F5
 def _coverage_exit(data, policy):
     """Print the migration progress; exit code depending on the
     required coverage."""
@@ -305,7 +305,7 @@ def _coverage_exit(data, policy):
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD 7E64-4969-2567-14F1
+# uses-cert: stamp GOLD 3E6E-3D13-1B85-68F7
 def _emit(text, output):
     """Write text to a file or to the terminal."""
     if output:
@@ -314,7 +314,7 @@ def _emit(text, output):
         sys.stdout.write(text)
 
 
-# uses-cert: stamp GOLD 96C5-3FCD-0B11-5EA6
+# uses-cert: stamp GOLD 6480-1E7A-5F10-32DD
 def _exit_code(cert, wanted):
     """Exit code depending on the minimum required level."""
     if not wanted:
@@ -327,7 +327,7 @@ def _exit_code(cert, wanted):
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD CB9F-E24F-82B5-A9E2
+# uses-cert: stamp GOLD F96F-8F56-92DB-FF75
 def run_stamp(args):
     """Write fresh stamps into every certified source."""
     project, cert = _certify(args)
@@ -340,7 +340,7 @@ def run_stamp(args):
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD 625B-9D37-810C-A5C3
+# uses-cert: stamp GOLD 0B38-2482-559B-CEC6
 def _to_stamp(cert, project):
     """Sources to stamp: all of them, or in migration mode only the
     migrated ones (legacy code is left untouched)."""
@@ -353,7 +353,7 @@ def _to_stamp(cert, project):
             if migration.at_level(m.level, wanted, levels)]
 
 
-# uses-cert: stamp GOLD 9CA9-FCB9-4F92-781B
+# uses-cert: stamp GOLD 30BC-D6C9-6193-0F9D
 def run_verify(args):
     """Check stamps in the sources or in a JSON certificate."""
     if args.path.endswith(".json"):
@@ -364,13 +364,13 @@ def run_verify(args):
     return EXIT_OK if result.ok else EXIT_FAILED
 
 
-# uses-cert: stamp GOLD 04F7-BEAE-8C84-3B58
+# uses-cert: stamp GOLD 824A-0825-628E-09F8
 def run_check(args):
     """Build check of the sources against the JSON certificate."""
     return _check_certificate(_default_certificate(args), args)
 
 
-# uses-cert: stamp GOLD 8AED-167C-837D-BC18
+# uses-cert: stamp GOLD 9A29-3874-8367-6D61
 def _default_certificate(args):
     """The certificate given on the command line, or the project's."""
     if args.certificate is not None:
@@ -378,7 +378,7 @@ def _default_certificate(args):
     return config.load(".", args.config).certificate_path(".")
 
 
-# uses-cert: stamp GOLD EE39-FAFC-3EBD-ECDE
+# uses-cert: stamp GOLD E91C-18E3-4540-B230
 def _check_certificate(path, args):
     """Check sources against a certificate and print the outcome."""
     result, _ = _checked(path, args)
@@ -386,7 +386,7 @@ def _check_certificate(path, args):
     return EXIT_OK if result.ok else EXIT_FAILED
 
 
-# uses-cert: stamp GOLD E2EE-75E0-6E3E-D2CB
+# uses-cert: stamp GOLD DB84-0975-4AF0-F83B
 def _checked(path, args):
     """(check result with the authorizations applied, their file)."""
     result, project, root = _unauthorized_check(path, args)
@@ -396,7 +396,7 @@ def _checked(path, args):
     return gate.admit(result), granted
 
 
-# uses-cert: stamp GOLD 0092-A5BD-B362-1ECE
+# uses-cert: stamp GOLD 0A44-176A-EBCB-BE7A
 def _unauthorized_check(path, args):
     """(check result before the authorizations, project, sources root)."""
     data, root = _read_certificate(path, getattr(args, "root", None))
@@ -409,7 +409,7 @@ def _unauthorized_check(path, args):
     return result, project, root
 
 
-# uses-cert: stamp GOLD 9631-C452-EAC7-AE80
+# uses-cert: stamp GOLD FECA-A6D3-C56D-4904
 def run_authorize(args):
     """Authorize the files that fail the check, with a reason."""
     result, path = _checked(_default_certificate(args), args)
@@ -423,7 +423,7 @@ def run_authorize(args):
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD F07E-51AB-D5EB-CB00
+# uses-cert: stamp GOLD D5C5-705F-90F4-346B
 def _read_certificate(path, root=None):
     """(certificate data, or None when there is none yet; sources root)."""
     if not Path(path).is_file():
@@ -432,7 +432,7 @@ def _read_certificate(path, root=None):
     return data, Path(root or certificate.sources_root(path, data))
 
 
-# uses-cert: stamp GOLD AF98-9D87-C668-FDB7
+# uses-cert: stamp GOLD 990E-2573-B4B4-AD06
 def _no_certificate(path, project):
     """An empty certificate for a project being migrated; an error in a
     strict project."""
@@ -443,7 +443,7 @@ def _no_certificate(path, project):
     return empty_certificate()
 
 
-# uses-cert: stamp GOLD FF19-9056-849F-A1A6
+# uses-cert: stamp GOLD 144D-0BF3-D7E9-B036
 def _print_notes(result):
     """Notes and whole-certificate problems of a verification."""
     for note in result.notes:
@@ -454,7 +454,7 @@ def _print_notes(result):
         print("MIGRATION COVERAGE BELOW THE REQUIRED MINIMUM")
 
 
-# uses-cert: stamp GOLD 56C6-1D63-38E8-D69B
+# uses-cert: stamp GOLD 16E0-A29F-36D8-705F
 def _print_verify(result):
     """Print the outcome of a verification."""
     _print_notes(result)
@@ -470,14 +470,14 @@ def _print_verify(result):
           f"authorized: {len(result.authorized)}")
 
 
-# uses-cert: stamp GOLD 74EF-3E89-F2DC-88A9
+# uses-cert: stamp GOLD 037C-E916-27BE-54F5
 def run_init(args):
     """Add configuration and agent instructions to a project."""
     _init(args)
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD F2F6-3E7B-F7CB-C93A
+# uses-cert: stamp GOLD 6D6E-EA11-03E1-B1D3
 def _init(args):
     """Create or update configuration and agent instructions."""
     root = Path(args.path)
@@ -485,14 +485,14 @@ def _init(args):
         print(f"{action:<8} {path}")
 
 
-# uses-cert: stamp GOLD 6574-B6E2-4FC1-2C2B
+# uses-cert: stamp GOLD DBC2-4BD3-6090-D440
 def run_fetch_rules(args):
     """Download or update the cached rules."""
     print(f"rules ready in {rules_cache.fetch(args.ref)}")
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD 5D42-8611-4D40-A634
+# uses-cert: stamp GOLD 4484-1830-3DE6-1A40
 def run_guide(args):
     """Print the guide for the rules in force."""
     project, rulebook = _load(args)
@@ -500,14 +500,14 @@ def run_guide(args):
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD 8052-99DB-AD45-3367
+# uses-cert: stamp GOLD 99EA-91CA-B89B-62B4
 def run_cmake_module(_args):
     """Print the path of the bundled CMake module."""
     print(Path(__file__).parent / "cmake" / "UsesCertifier.cmake")
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD 2CF1-9B18-01D7-60CB
+# uses-cert: stamp GOLD 594C-C81A-4BA9-6552
 def run_setup(args):
     """Fetch the rules, init the project, certify it once."""
     if not (args.rules or os.environ.get(rules.ENV_VAR)):
@@ -533,7 +533,7 @@ Next steps:
      certification/ and the build change."""
 
 
-# uses-cert: stamp GOLD 37F0-ABFD-65C5-1DB5
+# uses-cert: stamp GOLD 9482-DF83-7883-7768
 def run_rules(args):
     """Print the active rules."""
     _, rulebook = _load(args)

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 7399-AF71-C597-7E13
+# uses-cert: stamp-file GOLD 7802-47FF-741F-F0FA
 """Metrics of the API design rules (uses-rules, rules/api-design.yaml).
 
 They measure the parts of the API design principles that a static
@@ -24,7 +24,7 @@ COMMENTS = re.compile(r"//[^\n]*|/\*.*?\*/", re.DOTALL)
 SELF_NAMES = ("self", "cls")
 
 
-# uses-cert: stamp GOLD F618-6210-D9A9-B71D
+# uses-cert: stamp GOLD 2342-2A14-4BC6-615A
 def is_generic_name(name):
     """True when a name is a generic verb, alone or followed only by
     generic nouns (process, handle_item, executeTask)."""
@@ -33,7 +33,7 @@ def is_generic_name(name):
             and all(word in GENERIC_WORDS for word in words))
 
 
-# uses-cert: stamp GOLD 0E84-A89F-B364-B036
+# uses-cert: stamp GOLD A152-A202-8747-C14F
 def text_metrics(name, span):
     """API metrics of a function known only by its name and source lines
     (languages read through lizard)."""
@@ -42,7 +42,7 @@ def text_metrics(name, span):
             "swallowed_errors": len(EMPTY_CATCH.findall(code))}
 
 
-# uses-cert: stamp GOLD F022-CBF5-1F01-43AB
+# uses-cert: stamp GOLD BF47-A360-4A35-B9D3
 def python_metrics(node, is_method):
     """API metrics of a Python function or method."""
     own = list(_own_nodes(node))
@@ -56,7 +56,7 @@ def python_metrics(node, is_method):
     }
 
 
-# uses-cert: stamp GOLD 3C4C-4D51-A1FF-55C0
+# uses-cert: stamp GOLD 3E2B-E2A8-7EC3-7565
 def _own_nodes(node):
     """Nodes of a function body, without those of nested functions,
     classes and lambdas."""
@@ -68,14 +68,14 @@ def _own_nodes(node):
             pending.extend(ast.iter_child_nodes(child))
 
 
-# uses-cert: stamp GOLD A85F-276D-3354-8FF0
+# uses-cert: stamp GOLD A818-9105-1458-8A10
 def _is_swallowed(node):
     """True for an except handler whose body does nothing."""
     return isinstance(node, ast.ExceptHandler) and all(
         _does_nothing(stmt) for stmt in node.body)
 
 
-# uses-cert: stamp GOLD 8B57-C844-CD98-A769
+# uses-cert: stamp GOLD E124-62D7-6194-478B
 def _does_nothing(stmt):
     """True for pass, continue and bare constants such as ..."""
     if isinstance(stmt, ast.Expr):
@@ -83,20 +83,20 @@ def _does_nothing(stmt):
     return isinstance(stmt, (ast.Pass, ast.Continue))
 
 
-# uses-cert: stamp GOLD 0315-E21A-50AF-3425
+# uses-cert: stamp GOLD 6FD2-5529-9199-E7AF
 def _is_dunder(name):
     """True for special methods (__iadd__, __enter__...)."""
     return name.startswith("__") and name.endswith("__")
 
 
-# uses-cert: stamp GOLD 6B52-80E1-3790-1B65
+# uses-cert: stamp GOLD 617A-0855-1533-2AA9
 def _mixes(nodes):
     """True when the nodes both change self and return a value."""
     return (any(_changes_self(n) for n in nodes)
             and any(_returns_value(n) for n in nodes))
 
 
-# uses-cert: stamp GOLD 0903-B8BF-6026-CFB3
+# uses-cert: stamp GOLD 5C30-4E07-4FBE-86B7
 def _changes_self(node):
     """True for self.x = ..., self.x[k] = ... and del self.x."""
     if not isinstance(getattr(node, "ctx", None), (ast.Store, ast.Del)):
@@ -107,7 +107,7 @@ def _changes_self(node):
             and target.value.id in SELF_NAMES)
 
 
-# uses-cert: stamp GOLD C645-950A-81E1-1DF7
+# uses-cert: stamp GOLD 4F9F-CDCD-79AA-F44D
 def _returns_value(node):
     """True for a return of something other than None or self (fluent
     interfaces return self)."""

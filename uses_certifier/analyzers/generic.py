@@ -1,33 +1,33 @@
-# uses-cert: stamp-file GOLD 7420-7E90-FBED-AB1D
+# uses-cert: stamp-file GOLD F9E7-DFCD-10BA-7C84
 """Analysis of other languages through lizard."""
 import re
 
 import lizard
 
 from .. import suppressions
+from ..constants import MIN_DUPLICATE_LINES
 from ..hashing import lines_digest
 from ..model import Entity
-from . import apimetrics
+from . import apimetrics, literals
 from .text import max_width, module_entity
 
 SEPARATOR = re.compile(r"::|\.")
-MIN_DUPLICATE_LINES = 6
 
 
-# uses-cert: stamp GOLD 09D5-46B6-2840-166C
+# uses-cert: stamp GOLD 2C65-DBA7-69F0-75A3
 def supports(path):
     """True when lizard has a reader for the file extension."""
     return lizard.get_reader_for(str(path)) is not None
 
 
-# uses-cert: stamp GOLD 9161-CA2F-B194-60EE
+# uses-cert: stamp GOLD 6316-AFBF-38D5-BF99
 def language_of(path):
     """Language name according to lizard (e.g. java, cpp, javascript)."""
     reader = lizard.get_reader_for(str(path))
     return reader.language_names[0] if reader else "unknown"
 
 
-# uses-cert: stamp GOLD 4FE3-1480-E2FF-3DBC
+# uses-cert: stamp GOLD 11B9-03CD-850D-073C
 def analyze(path, text, relpath):
     """Analyse a non-Python source and return the module element."""
     module = module_entity(text, relpath, language_of(path))
@@ -35,11 +35,13 @@ def analyze(path, text, relpath):
     lines = text.splitlines()
     functions = [_function(f, lines, module)
                  for f in result.function_list]
+    if module.language in literals.C_LIKE:
+        _count_magic_numbers(module, functions, lines)
     module.children = _group_by_class(functions, module)
     return module
 
 
-# uses-cert: stamp GOLD 56F9-0F82-08BC-2EAA
+# uses-cert: stamp GOLD 7AB2-4517-DE7C-4AE9
 def _function(info, lines, module):
     """Function element from lizard's information."""
     span = lines[info.start_line - 1:info.end_line]
@@ -62,7 +64,17 @@ def _function(info, lines, module):
     return entity
 
 
-# uses-cert: stamp GOLD 2DA9-8F5F-44EE-13BF
+# uses-cert: stamp GOLD 7DF0-30DC-E401-AEF1
+def _count_magic_numbers(module, functions, lines):
+    """Magic numbers of every function and of the rest of the file."""
+    for func in functions:
+        span = lines[func.start_line - 1:func.end_line]
+        func.metrics["magic_numbers"] = literals.c_like_function(span)
+    module.metrics["magic_numbers"] = literals.c_like_module(
+        lines, [(f.start_line, f.end_line) for f in functions])
+
+
+# uses-cert: stamp GOLD F6E6-FC9C-C5FC-4323
 def _body_hash(span):
     """Fingerprint of a body on its non-blank lines without indentation,
     or "" when it is too short to count as duplication."""
@@ -72,7 +84,7 @@ def _body_hash(span):
     return lines_digest(lines)
 
 
-# uses-cert: stamp GOLD 7EB8-19C2-3BC5-FF23
+# uses-cert: stamp GOLD EE92-367D-B153-C5F8
 def _group_by_class(functions, module):
     """Group methods under classes derived from their qualified names."""
     classes, top = {}, []
@@ -86,7 +98,7 @@ def _group_by_class(functions, module):
                   for name, methods in classes.items()]
 
 
-# uses-cert: stamp GOLD 4E27-114E-9FA2-637D
+# uses-cert: stamp GOLD 815F-AC7C-6E2E-630A
 def _class(qualname, methods, module):
     """Synthetic class element rebuilt from its methods."""
     start = min(m.start_line for m in methods)

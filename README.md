@@ -319,8 +319,9 @@ them cannot be measured; `uses-certifier guide` presents them by category
 with how to apply them, a check question and examples, and the agent
 instructions require agents to apply them and report where they did not.
 Where part of a principle is measurable it has a rule: duplicated
-function bodies (CC-011, DRY) and commented-out code (CC-012, broken
-windows).
+function bodies (CC-011, DRY), commented-out code (CC-012, broken
+windows) and magic numbers (CC-013 and CC-014, intention-revealing names
+and DRY).
 
 The API design standard (`principles/api-design.yaml`, API-001 to
 API-015) works the same way: agents review every new or changed API
@@ -404,6 +405,15 @@ one). If uses-rules is private, pass a `token` with read access to it.
   other languages on their trimmed, non-blank lines.
 - **Commented-out code** (Python): full-line comments whose content
   parses as an assignment, call, import, return or control statement.
+- **Magic numbers** (Python, C, C++, Objective-C, Java, C#): numeric
+  literals other than 0, 1 and 2, in any notation (`2.0`, `0x0`, `1u`,
+  `-1`). Inside a function every one counts (CC-013), default values and
+  decorators included. Outside functions they count only in files that
+  also define functions (CC-014): a file without functions, such as a
+  module of constants or a header of `constexpr` values or declarations,
+  is a constants file. C-like sources are tokenised so comments,
+  strings, character literals and preprocessor directives other than
+  `#define` are ignored.
 
 ## The certifier certifies itself
 
