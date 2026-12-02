@@ -1,3 +1,4 @@
+# uses-cert: stamp-file GOLD 959A-DFF2-8D43-9D63
 """Data structures shared by the certifier."""
 from dataclasses import dataclass, field
 from typing import Any, Optional
@@ -5,6 +6,7 @@ from typing import Any, Optional
 NOT_CERTIFIED = "none"
 
 
+# uses-cert: stamp GOLD 2126-F39A-CF53-F9C4
 # uses-cert: ignore[CC-008] fields mirror the YAML rule format
 @dataclass
 class Rule:
@@ -26,6 +28,7 @@ class Rule:
     rationale: str = ""
 
 
+# uses-cert: stamp GOLD 4F7C-D680-6D08-641C
 # uses-cert: ignore[CC-008] read-only record, one field per column
 @dataclass
 class Violation:
@@ -42,6 +45,7 @@ class Violation:
     suppressed: bool = False
 
 
+# uses-cert: stamp GOLD B881-FB5A-8068-71B8
 # uses-cert: ignore[CC-008] data holder for the certificate
 @dataclass
 class Entity:
@@ -72,11 +76,13 @@ class Entity:
     synthetic: bool = False
     body_hash: str = ""
 
+    # uses-cert: stamp GOLD C562-8D6B-795E-AFB0
     @property
     def is_public(self):
         """True when the name does not start with an underscore."""
         return not self.name.startswith("_")
 
+    # uses-cert: stamp GOLD 2FDC-2B00-83F6-C22E
     def walk(self):
         """Yield the element and all of its descendants."""
         yield self

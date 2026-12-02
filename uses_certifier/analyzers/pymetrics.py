@@ -1,3 +1,4 @@
+# uses-cert: stamp-file GOLD 590D-0825-3C66-B6E6
 """Metrics computed on the AST of Python functions and classes."""
 import ast
 
@@ -13,6 +14,7 @@ NESTED_DEFS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef,
 SELF_NAMES = ("self", "cls")
 
 
+# uses-cert: stamp GOLD 95B1-0D58-C4B4-7839
 def function_metrics(node, is_method):
     """Every AST metric of a function."""
     params = _parameters(node, is_method)
@@ -30,6 +32,7 @@ def function_metrics(node, is_method):
     }
 
 
+# uses-cert: stamp GOLD 4149-7121-8CB4-9EA3
 def cyclomatic_complexity(node):
     """McCabe complexity: one plus every decision point."""
     total = 1
@@ -41,6 +44,7 @@ def cyclomatic_complexity(node):
     return total
 
 
+# uses-cert: stamp GOLD 33ED-059C-71A2-21BE
 def max_nesting(body, depth=0):
     """Maximum depth of nested blocks (if, for, while, with, try)."""
     deepest = depth
@@ -52,6 +56,7 @@ def max_nesting(body, depth=0):
     return deepest
 
 
+# uses-cert: stamp GOLD EEA4-2F94-AB7A-AF80
 def _blocks(stmt):
     """Nested bodies of a compound statement (elif stays at the level of
     its if)."""
@@ -62,6 +67,7 @@ def _blocks(stmt):
     return _bodies(stmt)
 
 
+# uses-cert: stamp GOLD 95AC-5FD9-5918-E654
 def _bodies(stmt):
     """Non-empty body, else, finally and exception handlers."""
     names = ("body", "orelse", "finalbody")
@@ -70,11 +76,13 @@ def _bodies(stmt):
     return [body for body in found if body]
 
 
+# uses-cert: stamp GOLD 9CE0-9678-371E-8FD0
 def _is_elif(orelse):
     """True when the else branch holds only another if (an elif)."""
     return len(orelse) == 1 and isinstance(orelse[0], ast.If)
 
 
+# uses-cert: stamp GOLD B6D1-5C3D-F50E-A2F5
 def activated_objects(node, params):
     """Parameters, local variables and self fields used by the function.
 
@@ -93,6 +101,7 @@ def activated_objects(node, params):
     return len(names)
 
 
+# uses-cert: stamp GOLD 4199-74D3-3B67-BA2F
 def _comprehension_targets(node):
     """Identities of names used as comprehension variables."""
     return {id(name) for comp in ast.walk(node)
@@ -100,12 +109,14 @@ def _comprehension_targets(node):
             for name in ast.walk(comp.target)}
 
 
+# uses-cert: stamp GOLD AD10-79DA-E829-5851
 def _self_calls(node):
     """Identities of self.method expressions used as calls."""
     return {id(call.func) for call in ast.walk(node)
             if isinstance(call, ast.Call) and _is_self_attribute(call.func)}
 
 
+# uses-cert: stamp GOLD C5ED-3E4B-FD94-EEA3
 def field_count(node):
     """Class fields: class attributes and assigned self attributes."""
     fields = {t.id for stmt in node.body for t in _class_targets(stmt)}
@@ -115,6 +126,7 @@ def field_count(node):
     return len(fields)
 
 
+# uses-cert: stamp GOLD 80A8-CAF2-6377-460C
 def _class_targets(stmt):
     """Names assigned directly in the class body."""
     if isinstance(stmt, ast.AnnAssign):
@@ -126,6 +138,7 @@ def _class_targets(stmt):
     return [t for t in targets if isinstance(t, ast.Name)]
 
 
+# uses-cert: stamp GOLD 05AC-90FA-62D3-C79B
 def _is_self_attribute(node):
     """True for expressions such as self.field."""
     return (isinstance(node, ast.Attribute)
@@ -133,6 +146,7 @@ def _is_self_attribute(node):
             and node.value.id in SELF_NAMES)
 
 
+# uses-cert: stamp GOLD B7B5-DF63-1948-9367
 def _parameters(node, is_method):
     """Parameter names, without self or cls for methods."""
     args = node.args
@@ -144,6 +158,7 @@ def _parameters(node, is_method):
     return names
 
 
+# uses-cert: stamp GOLD C26D-7FF6-4220-8A68
 def _boolean_parameters(node):
     """Parameters with a boolean default or annotated as bool."""
     args = node.args
@@ -154,6 +169,7 @@ def _boolean_parameters(node):
     return sum(1 for arg, default in pairs if _is_boolean(arg, default))
 
 
+# uses-cert: stamp GOLD 6B1D-6B53-E54B-1B77
 def _is_boolean(arg, default):
     """True when the parameter is a boolean flag."""
     annotated = isinstance(arg.annotation, ast.Name) and \
@@ -163,6 +179,7 @@ def _is_boolean(arg, default):
     return annotated or defaulted
 
 
+# uses-cert: stamp GOLD 78CD-9642-D6FC-CCAD
 def _count(node, kind):
     """Number of nodes of a given type inside the function."""
     return sum(1 for child in ast.walk(node) if isinstance(child, kind))
@@ -174,6 +191,7 @@ CODE_STATEMENTS = (ast.Assign, ast.AugAssign, ast.Return, ast.Import,
                    ast.While, ast.If, ast.With, ast.Try)
 
 
+# uses-cert: stamp GOLD E3C3-15E6-982C-881D
 def body_fingerprint(node):
     """Fingerprint of a function body (without docstring) on its syntax
     tree, or "" when the function is too short to count as duplication."""
@@ -185,11 +203,13 @@ def body_fingerprint(node):
     return digest(ast.dump(ast.Module(body=body, type_ignores=[])))
 
 
+# uses-cert: stamp GOLD 6F2A-3FCC-475B-DAD4
 def commented_code_lines(lines):
     """Number of comment lines that contain Python code."""
     return sum(1 for line in lines if _is_commented_code(line.strip()))
 
 
+# uses-cert: stamp GOLD CD08-BFF5-4584-712E
 def _is_commented_code(text):
     """True for a full-line comment whose content parses as a statement."""
     if not text.startswith("#") or markers.kind(text):
@@ -201,6 +221,7 @@ def _is_commented_code(text):
     return any(_is_code(statement) for statement in tree.body)
 
 
+# uses-cert: stamp GOLD 9D62-362F-CA74-E2BD
 def _is_code(statement):
     """True for statements that are clearly code, not prose."""
     if isinstance(statement, ast.Expr):

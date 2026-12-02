@@ -1,3 +1,4 @@
+# uses-cert: stamp-file GOLD 9845-B0D5-8BB9-25BB
 """Explicit authorizations for code that builds without a valid
 certificate.
 
@@ -28,6 +29,7 @@ HEADER = """\
 """
 
 
+# uses-cert: stamp GOLD 6824-988F-F742-6CD5
 @dataclass(frozen=True)
 class Authorization:
     """Permission for some files to build without a valid certificate."""
@@ -37,6 +39,7 @@ class Authorization:
     authorized_by: str
     expires: date | None = None
 
+    # uses-cert: stamp GOLD FB92-4F73-9837-4F96
     @classmethod
     def parse(cls, entry):
         """Authorization from one YAML entry; ConfigError when the entry
@@ -48,25 +51,30 @@ class Authorization:
         return cls(*(_text(entry, key) for key in REQUIRED),
                    _expiry(entry))
 
+    # uses-cert: stamp GOLD 96A8-9BE6-503C-2C87
     def covers(self, relpath):
         """True when the authorization applies to the file."""
         return fnmatch(relpath, self.path)
 
+    # uses-cert: stamp GOLD 3518-A4AD-ABB5-C62E
     def expired(self, today):
         """True when the authorization is no longer valid on today."""
         return self.expires is not None and today > self.expires
 
+    # uses-cert: stamp GOLD 1123-3EE1-0311-3AAD
     def describe(self):
         """Reason, author and expiry, as printed by the build."""
         until = f", until {self.expires}" if self.expires else ""
         return f"{self.reason} (authorized by {self.authorized_by}{until})"
 
 
+# uses-cert: stamp GOLD 1B6B-7051-7A04-C1E9
 def _text(entry, key):
     """Stripped text of a field of an entry ('' when absent)."""
     return str(entry.get(key) or "").strip()
 
 
+# uses-cert: stamp GOLD BE2A-A262-88FB-0F63
 def _expiry(entry):
     """Expiry date of an entry, None when it never expires."""
     expires = entry.get("expires")
@@ -76,6 +84,7 @@ def _expiry(entry):
                       f"be a date (YYYY-MM-DD), not {expires!r}")
 
 
+# uses-cert: stamp GOLD 1442-ABF2-7047-68C1
 def load(path):
     """Authorizations listed in a file; none when it does not exist."""
     path = Path(path)
@@ -85,6 +94,7 @@ def load(path):
     return [Authorization.parse(entry) for entry in _entries(data, path)]
 
 
+# uses-cert: stamp GOLD 1277-2EDD-4CF0-E44E
 def _entries(data, path):
     """The list of entries of an authorizations file."""
     entries = data.get("authorizations") if isinstance(data, dict) else 0
@@ -95,6 +105,7 @@ def _entries(data, path):
                       "'authorizations'")
 
 
+# uses-cert: stamp GOLD 1EC6-3CB2-529E-C5BB
 def save(path, authorizations):
     """Write the authorizations file."""
     entries = [{k: v for k, v in asdict(a).items() if v is not None}
@@ -105,25 +116,30 @@ def save(path, authorizations):
     Path(path).write_text(HEADER + text, encoding="utf-8")
 
 
+# uses-cert: stamp GOLD 36C1-47AF-F1D8-73BA
 def problem_file(name):
     """File of a problem, such as src/a.cpp for 'src/a.cpp:run (silver)'."""
     return name.split(":", 1)[0]
 
 
+# uses-cert: stamp GOLD 8419-2D1E-C60D-B43A
 def problem_files(result):
     """Files with at least one problem in a check result, sorted."""
     return sorted({problem_file(name)
                    for names in result.problems.values() for name in names})
 
 
+# uses-cert: stamp GOLD E414-3939-B072-CBA3
 class Gate:
     """Lets the problems of authorized files through, and only those."""
 
+    # uses-cert: stamp GOLD 7C42-B5A8-B04B-73FC
     def __init__(self, authorizations, today):
         self.active = [a for a in authorizations if not a.expired(today)]
         self.expired = [a for a in authorizations if a.expired(today)]
         self.used = set()
 
+    # uses-cert: stamp GOLD 0836-405D-B42C-A69F
     def admit(self, result):
         """Move the problems of authorized files from result.problems to
         result.authorized, and note expired or unused authorizations."""
@@ -134,6 +150,7 @@ class Gate:
         result.notes.extend(self._notes())
         return result
 
+    # uses-cert: stamp GOLD 3675-B84B-B59E-F0F5
     def _admitted(self, result, kind, name):
         """Record the problem as authorized when an entry covers it."""
         grant = next((a for a in self.active
@@ -143,6 +160,7 @@ class Gate:
             result.authorized.append((kind, name, grant))
         return grant is not None
 
+    # uses-cert: stamp GOLD 478C-2A72-BC75-3E9D
     def _notes(self):
         """Expired and unused authorizations, one note each."""
         notes = [f"authorization for {a.path} expired on {a.expires}"

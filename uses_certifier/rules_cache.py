@@ -1,3 +1,4 @@
+# uses-cert: stamp-file GOLD 82C3-44AC-A089-785F
 """Local copy of the uses-rules repository, fetched on demand."""
 import os
 import subprocess
@@ -7,10 +8,12 @@ REPO_URL = "https://github.com/manvalan/uses-rules"
 CACHE_ENV = "USES_RULES_CACHE"
 
 
+# uses-cert: stamp GOLD 6842-71FD-52D4-26B4
 class FetchError(Exception):
     """The rules repository could not be downloaded."""
 
 
+# uses-cert: stamp GOLD FC19-CF12-F14C-5471
 def cache_dir():
     """Folder of the cached rules (USES_RULES_CACHE or the user cache)."""
     if os.environ.get(CACHE_ENV):
@@ -19,12 +22,14 @@ def cache_dir():
     return Path(base) / "uses-certifier" / "uses-rules"
 
 
+# uses-cert: stamp GOLD ED64-942F-000C-777E
 def cached():
     """The cached rules folder, or None when it was never fetched."""
     path = cache_dir()
     return path if (path / "rules").is_dir() else None
 
 
+# uses-cert: stamp GOLD 3B7D-46BC-9DFF-CEA8
 def fetch(ref="main", url=None):
     """Download or update the rules at the given branch or tag."""
     path = cache_dir()
@@ -38,6 +43,7 @@ def fetch(ref="main", url=None):
     return path
 
 
+# uses-cert: stamp GOLD 34DA-07D0-BB48-60D9
 def _git(*args):
     """Run git, turning a failure into a readable error."""
     try:
