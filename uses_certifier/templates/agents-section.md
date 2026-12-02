@@ -31,6 +31,10 @@ first build step, verifies that both match the current code.
 - Lines at most 80 characters. No bare `except:`. No boolean flag
   parameters. Docstrings on public functions and classes.
 - Classes: at most 12 methods, at most 7 fields, at most 300 lines.
+- No magic numbers: no numeric literal other than 0, 1 and 2 in the
+  sources, not even in a named constant at the top of a file. Put every
+  value in a constants or coefficients file that defines no function,
+  grouped by topic, and use its name.
 - Prefer extracting small, well-named methods and parameter objects over
   long or deeply nested code.
 - List every active rule with `uses-certifier rules .`.
