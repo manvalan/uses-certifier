@@ -1,3 +1,4 @@
+# uses-cert: stamp-file GOLD 0323-A173-A346-C23C
 """Guide for agents and people: how certification works and which rules
 apply, generated from the rules actually in force."""
 from .init import START, END, template
@@ -20,6 +21,7 @@ no longer matches it.
 """
 
 
+# uses-cert: stamp GOLD 25DC-554D-F347-C14D
 def render(rulebook, min_level):
     """Markdown guide for the given rules and required level."""
     parts = [INTRO, _levels(rulebook.certification), _rules(rulebook),
@@ -27,6 +29,7 @@ def render(rulebook, min_level):
     return "\n".join(parts)
 
 
+# uses-cert: stamp GOLD FBF6-9800-EC80-71C0
 def _levels(certification):
     """Scoring and level table."""
     penalties = certification.get("scoring", {}).get("penalties", {})
@@ -42,6 +45,7 @@ def _levels(certification):
     return "\n".join(out + [""])
 
 
+# uses-cert: stamp GOLD 5689-696A-1779-5AEE
 def _rules(rulebook):
     """Table of the active rules with their reasons."""
     out = ["## Rules in force", "",
@@ -65,6 +69,7 @@ report every case where you did not follow one, with the reason.
 """
 
 
+# uses-cert: stamp GOLD 3337-50A0-DA55-511A
 def _principles(principles):
     """Every design principle with how to apply and check it."""
     if not principles:
@@ -78,6 +83,7 @@ def _principles(principles):
     return "\n".join(out)
 
 
+# uses-cert: stamp GOLD A5D3-37A9-87DE-1379
 def _principle(item):
     """Markdown block of one design principle."""
     summary = " ".join(item["summary"].split())
@@ -94,6 +100,7 @@ def _principle(item):
     return out + ["", source, ""] if source else out + [""]
 
 
+# uses-cert: stamp GOLD 1235-6234-C1EF-B9E4
 def _workflow(min_level):
     """The agent instructions, without their section markers."""
     text = template("agents-section.md", min_level)

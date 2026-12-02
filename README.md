@@ -322,6 +322,14 @@ Where part of a principle is measurable it has a rule: duplicated
 function bodies (CC-011, DRY) and commented-out code (CC-012, broken
 windows).
 
+The API design standard (`principles/api-design.yaml`, API-001 to
+API-015) works the same way: agents review every new or changed API
+against its 15 questions, and four rules measure what can be seen
+statically: swallowed errors (AD-001, Python and C/C++), a method that
+changes `self` and returns a value (AD-002, Python), `global` statements
+(AD-003, Python) and generic public names such as `process` or `handle`
+(AD-004, every language).
+
 ## Instructions for agents
 
 `uses-certifier init` adds to a project:

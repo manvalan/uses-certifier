@@ -8,10 +8,11 @@
   "signed": false,
   "rules": {
     "rulesets": [
+      "api-design",
       "clean-code",
       "ctfiyh"
     ],
-    "digest": "6a0eb90b769ab9625b801f7744480fdb4b5078881cff5bf8fc60b40e4cf7f2d6"
+    "digest": "ad6e21f00ce125feb9b52e78113a318568a06a9d1f89a5c531b05c6c091f2274"
   },
   "levels": [
     "gold",
@@ -21,10 +22,10 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 33
+      "gold": 34
     },
     "function": {
-      "gold": 248
+      "gold": 258
     },
     "class": {
       "gold": 19
@@ -53,7 +54,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1AC0-F4E2-8753-531D",
+      "stamp": "3403-AAB7-9A02-6DD5",
       "children": []
     },
     {
@@ -77,7 +78,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DFB6-9DDD-6A7C-FEE4",
+      "stamp": "C5CE-B017-C90B-94B4",
       "children": []
     },
     {
@@ -101,7 +102,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7351-3396-B3CA-CF17",
+      "stamp": "52E1-FB09-BEF5-E255",
       "children": [
         {
           "kind": "function",
@@ -122,6 +123,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -130,7 +135,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B3AD-08C1-57B9-20C7",
+          "stamp": "437E-8F90-657B-42DB",
           "children": []
         },
         {
@@ -152,6 +157,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -160,7 +169,372 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AE75-E666-A444-C433",
+          "stamp": "C194-D9D6-D8E8-FB80",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "uses_certifier/analyzers/apimetrics.py",
+      "path": "uses_certifier/analyzers/apimetrics.py",
+      "language": "python",
+      "lines": [
+        1,
+        108
+      ],
+      "sha256": "023f7566d0c1332305fb5149a9e760ba3fd07ca6d912f3ec4f33d7e3ed341eb9",
+      "metrics": {
+        "length_lines": 108,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7399-AF71-C597-7E13",
+      "children": [
+        {
+          "kind": "function",
+          "name": "is_generic_name",
+          "path": "uses_certifier/analyzers/apimetrics.py",
+          "language": "python",
+          "lines": [
+            26,
+            31
+          ],
+          "sha256": "6b7e5ea6c8164533c8f3edf503a9040649182ca483cce726bdb17c38803b5150",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 68,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F618-6210-D9A9-B71D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "text_metrics",
+          "path": "uses_certifier/analyzers/apimetrics.py",
+          "language": "python",
+          "lines": [
+            34,
+            39
+          ],
+          "sha256": "69ac4cd98c8bd860c953fca3c9d95209efbb134a24c61a4271b11bdde489cf98",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 72,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0E84-A89F-B364-B036",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "python_metrics",
+          "path": "uses_certifier/analyzers/apimetrics.py",
+          "language": "python",
+          "lines": [
+            42,
+            52
+          ],
+          "sha256": "3f73349dcf4e61e5a1185abbbd03951e7e89e9166059a98307a123450d99a1c8",
+          "metrics": {
+            "cyclomatic_complexity": 7,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 11,
+            "max_line_width": 68,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F022-CBF5-1F01-43AB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_own_nodes",
+          "path": "uses_certifier/analyzers/apimetrics.py",
+          "language": "python",
+          "lines": [
+            55,
+            63
+          ],
+          "sha256": "1a1b7060d95c2aa2d5ff484e8537dcf5a33fbbb0ebc0a95874166877ef7e16ef",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 2,
+            "activated_objects": 3,
+            "return_count": 0,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3C4C-4D51-A1FF-55C0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_is_swallowed",
+          "path": "uses_certifier/analyzers/apimetrics.py",
+          "language": "python",
+          "lines": [
+            66,
+            69
+          ],
+          "sha256": "d05fe939d963a5c4748d730d2bfa96cc38fa949231ac603fae871e901aa08111",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 61,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A85F-276D-3354-8FF0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_does_nothing",
+          "path": "uses_certifier/analyzers/apimetrics.py",
+          "language": "python",
+          "lines": [
+            72,
+            76
+          ],
+          "sha256": "7fc74b031f49b63aa86280e5a6b81453cb2b80a4abe1239b379898e3f2b68b84",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 1,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 5,
+            "max_line_width": 64,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8B57-C844-CD98-A769",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_is_dunder",
+          "path": "uses_certifier/analyzers/apimetrics.py",
+          "language": "python",
+          "lines": [
+            79,
+            81
+          ],
+          "sha256": "f0f7c73e94e128c63629a4d1c198cc418acd82bdfb5c19c9ba9049980a4e6f95",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 3,
+            "max_line_width": 60,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0315-E21A-50AF-3425",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_mixes",
+          "path": "uses_certifier/analyzers/apimetrics.py",
+          "language": "python",
+          "lines": [
+            84,
+            87
+          ],
+          "sha256": "2368b0af4005a107a80bbfd6420e57ecba73f8b8f7c9c01d870132eee3abd3dc",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 66,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6B52-80E1-3790-1B65",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_changes_self",
+          "path": "uses_certifier/analyzers/apimetrics.py",
+          "language": "python",
+          "lines": [
+            90,
+            97
+          ],
+          "sha256": "dc9a84592c4bdf8fbbbf5b775073183f15ba61a000402e3d84aea3c8607b22ee",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 2,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0903-B8BF-6026-CFB3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_returns_value",
+          "path": "uses_certifier/analyzers/apimetrics.py",
+          "language": "python",
+          "lines": [
+            100,
+            108
+          ],
+          "sha256": "c236fbf04793f96f18079ac209e2c0383f1b4fe6c5ca9a365b37e028e0a3e99e",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 2,
+            "return_count": 3,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C645-950A-81E1-1DF7",
           "children": []
         }
       ]
@@ -172,11 +546,11 @@
       "language": "python",
       "lines": [
         1,
-        96
+        98
       ],
-      "sha256": "b458550d15df491122d68ec018b00d90adf6186bb9cb8ee4c2204b5b86e765eb",
+      "sha256": "e27a78b84943d4c8fc365982e9d182b1a4ccc0796bb0357f0a9d0f9252b33e90",
       "metrics": {
-        "length_lines": 96,
+        "length_lines": 98,
         "max_line_width": 76,
         "todo_count": 0,
         "has_docstring": true,
@@ -186,7 +560,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CCBD-798D-59D7-417C",
+      "stamp": "7420-7E90-FBED-AB1D",
       "children": [
         {
           "kind": "function",
@@ -194,8 +568,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            15,
-            17
+            16,
+            18
           ],
           "sha256": "e9df947d70c90f5d37af2b2446171aba57897400978e027dab13ab27c487d383",
           "metrics": {
@@ -207,6 +581,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 63,
             "duplicate_count": 0
@@ -215,7 +593,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D817-BF6B-B71F-244C",
+          "stamp": "09D5-46B6-2840-166C",
           "children": []
         },
         {
@@ -224,8 +602,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            20,
-            23
+            21,
+            24
           ],
           "sha256": "073a78772b2133f9a7602bde6485b344aaf9a61dec4dd8096039d2abd42f07b9",
           "metrics": {
@@ -237,6 +615,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -245,7 +627,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A01E-370E-FDB5-D97D",
+          "stamp": "9161-CA2F-B194-60EE",
           "children": []
         },
         {
@@ -254,8 +636,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            26,
-            34
+            27,
+            35
           ],
           "sha256": "cd5d440dbf41821390a0e3e814be36cb5859f4a2a8e462ff91651682ca167b8f",
           "metrics": {
@@ -267,6 +649,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 69,
             "duplicate_count": 0
@@ -275,7 +661,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6460-773F-ECF3-48CD",
+          "stamp": "4FE3-1480-E2FF-3DBC",
           "children": []
         },
         {
@@ -284,10 +670,10 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            37,
-            55
+            38,
+            57
           ],
-          "sha256": "525862cddc120b1a67421d6be8e1616349b43536ec02f2ebe3813704edc7af9d",
+          "sha256": "35514b6ed232c32c4a2e1722514d744c57ebe44044c68cd90b9d1be0db195200",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 3,
@@ -297,7 +683,11 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
-            "length_lines": 19,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 20,
             "max_line_width": 71,
             "duplicate_count": 0
           },
@@ -305,7 +695,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "28C9-7AC4-B302-75BE",
+          "stamp": "56F9-0F82-08BC-2EAA",
           "children": []
         },
         {
@@ -314,8 +704,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            58,
-            64
+            60,
+            66
           ],
           "sha256": "bc3f4d334580c939d245aa8e06796e1003ea9e56c605d2021d92158fece6b9ed",
           "metrics": {
@@ -327,6 +717,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -335,7 +729,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3339-CA60-3F60-DC5B",
+          "stamp": "2DA9-8F5F-44EE-13BF",
           "children": []
         },
         {
@@ -344,8 +738,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            67,
-            77
+            69,
+            79
           ],
           "sha256": "73022a6712bc4c188bc22622be60ac083ffa677773fba6d08afdc9da556a1adf",
           "metrics": {
@@ -357,6 +751,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 11,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -365,7 +763,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6784-A44E-490D-416F",
+          "stamp": "7EB8-19C2-3BC5-FF23",
           "children": []
         },
         {
@@ -374,8 +772,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            80,
-            96
+            82,
+            98
           ],
           "sha256": "93a54cf43c2468810f076270746de7f8e8103e890f13d9710055c293f9874080",
           "metrics": {
@@ -387,6 +785,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 17,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -395,7 +797,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D846-68B9-5BDB-F964",
+          "stamp": "4E27-114E-9FA2-637D",
           "children": []
         }
       ]
@@ -421,7 +823,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D287-F538-AFAC-EBBC",
+      "stamp": "590D-0825-3C66-B6E6",
       "children": [
         {
           "kind": "function",
@@ -442,6 +844,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 15,
             "max_line_width": 68,
             "duplicate_count": 0
@@ -450,7 +856,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3FDC-7F51-106E-3B88",
+          "stamp": "95B1-0D58-C4B4-7839",
           "children": []
         },
         {
@@ -472,6 +878,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 59,
             "duplicate_count": 0
@@ -480,7 +890,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "10A6-FAFD-DB44-7B27",
+          "stamp": "4149-7121-8CB4-9EA3",
           "children": []
         },
         {
@@ -502,6 +912,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -510,7 +924,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3F22-A859-F8BB-95D7",
+          "stamp": "33ED-059C-71A2-21BE",
           "children": []
         },
         {
@@ -532,6 +946,10 @@
             "return_count": 3,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -540,7 +958,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D3FC-5B3B-172E-A87B",
+          "stamp": "EEA4-2F94-AB7A-AF80",
           "children": []
         },
         {
@@ -562,6 +980,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -570,7 +992,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E4EB-832F-DFAD-3E60",
+          "stamp": "95AC-5FD9-5918-E654",
           "children": []
         },
         {
@@ -592,6 +1014,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 68,
             "duplicate_count": 0
@@ -600,7 +1026,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B62D-B083-D533-006A",
+          "stamp": "9CE0-9678-371E-8FD0",
           "children": []
         },
         {
@@ -622,6 +1048,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 16,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -630,7 +1060,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5ECC-D40A-7B29-87B6",
+          "stamp": "B6D1-5C3D-F50E-A2F5",
           "children": []
         },
         {
@@ -652,6 +1082,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 62,
             "duplicate_count": 0
@@ -660,7 +1094,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B8DF-D484-C9A3-B929",
+          "stamp": "4199-74D3-3B67-BA2F",
           "children": []
         },
         {
@@ -682,6 +1116,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -690,7 +1128,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9557-DEA6-A274-EF2C",
+          "stamp": "AD10-79DA-E829-5851",
           "children": []
         },
         {
@@ -712,6 +1150,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 74,
             "duplicate_count": 0
@@ -720,7 +1162,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "05A2-A2B1-1B3B-D6C5",
+          "stamp": "C5ED-3E4B-FD94-EEA3",
           "children": []
         },
         {
@@ -742,6 +1184,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 58,
             "duplicate_count": 0
@@ -750,7 +1196,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FBF7-E566-28C0-0A51",
+          "stamp": "80A8-CAF2-6377-460C",
           "children": []
         },
         {
@@ -772,6 +1218,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 50,
             "duplicate_count": 0
@@ -780,7 +1230,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "93E1-05E1-A984-C4E6",
+          "stamp": "05AC-90FA-62D3-C79B",
           "children": []
         },
         {
@@ -802,6 +1252,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 59,
             "duplicate_count": 0
@@ -810,7 +1264,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DB00-9012-679D-D912",
+          "stamp": "B7B5-DF63-1948-9367",
           "children": []
         },
         {
@@ -832,6 +1286,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 78,
             "duplicate_count": 0
@@ -840,7 +1298,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2526-159B-37DC-FD55",
+          "stamp": "C26D-7FF6-4220-8A68",
           "children": []
         },
         {
@@ -862,6 +1320,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 58,
             "duplicate_count": 0
@@ -870,7 +1332,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FA94-1071-9BA0-B870",
+          "stamp": "6B1D-6B53-E54B-1B77",
           "children": []
         },
         {
@@ -892,6 +1354,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -900,7 +1366,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "01A4-60C4-D12A-2101",
+          "stamp": "78CD-9642-D6FC-CCAD",
           "children": []
         },
         {
@@ -922,6 +1388,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 74,
             "duplicate_count": 0
@@ -930,7 +1400,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A763-F35C-EA1B-16AE",
+          "stamp": "E3C3-15E6-982C-881D",
           "children": []
         },
         {
@@ -952,6 +1422,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -960,7 +1434,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BF98-9AE1-93B2-ABC9",
+          "stamp": "6F2A-3FCC-475B-DAD4",
           "children": []
         },
         {
@@ -982,6 +1456,10 @@
             "return_count": 3,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -990,7 +1468,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4A8A-1B6B-FF14-9E20",
+          "stamp": "CD08-BFF5-4584-712E",
           "children": []
         },
         {
@@ -1012,6 +1490,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 63,
             "duplicate_count": 0
@@ -1020,7 +1502,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7E8B-29E2-3F4C-33FB",
+          "stamp": "9D62-362F-CA74-E2BD",
           "children": []
         }
       ]
@@ -1032,11 +1514,11 @@
       "language": "python",
       "lines": [
         1,
-        83
+        84
       ],
-      "sha256": "36a105c310cbe9e5df7dae743b6f33e1f378b95efe64c0670793fb6a26831188",
+      "sha256": "4445b60653d856accd5d3c04f117698632afbc580d6aca2b7805395afe221310",
       "metrics": {
-        "length_lines": 83,
+        "length_lines": 84,
         "max_line_width": 76,
         "todo_count": 0,
         "has_docstring": true,
@@ -1046,7 +1528,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E45E-608F-AAC5-7C37",
+      "stamp": "33A8-4462-3057-1FCA",
       "children": [
         {
           "kind": "class",
@@ -1069,7 +1551,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1525-4B75-8DA5-7E0C",
+          "stamp": "ECFC-AC32-92EB-4D2A",
           "children": [
             {
               "kind": "function",
@@ -1090,6 +1572,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": false,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 38,
                 "duplicate_count": 0
@@ -1098,7 +1584,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0D47-643E-4673-4E31",
+              "stamp": "A147-7ED2-2932-A1FE",
               "children": []
             },
             {
@@ -1120,6 +1606,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 73,
                 "duplicate_count": 0
@@ -1128,7 +1618,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "7598-A522-4E4D-4DD4",
+              "stamp": "FE7C-6B97-5A15-425B",
               "children": []
             },
             {
@@ -1150,6 +1640,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 11,
                 "max_line_width": 76,
                 "duplicate_count": 0
@@ -1158,7 +1652,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "73EF-94A2-0146-C51A",
+              "stamp": "F39B-1459-1494-0553",
               "children": []
             }
           ]
@@ -1182,6 +1676,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -1190,7 +1688,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4627-9664-794B-9AEF",
+          "stamp": "476D-0599-91DE-4DA5",
           "children": []
         },
         {
@@ -1212,6 +1710,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 68,
             "duplicate_count": 0
@@ -1220,7 +1722,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0DE3-C23E-835D-E335",
+          "stamp": "111C-948E-FE10-4EDD",
           "children": []
         },
         {
@@ -1230,9 +1732,9 @@
           "language": "python",
           "lines": [
             60,
-            67
+            68
           ],
-          "sha256": "c92932c7d60b43e2a01f8c402357235b1ec5669838132e5c9cec3426c8077285",
+          "sha256": "e620f052e51da188e5bc6809e2d02a343ca8eac2fcd3fdcc2b56b71623d80469",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 4,
@@ -1242,7 +1744,11 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
-            "length_lines": 8,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 9,
             "max_line_width": 70,
             "duplicate_count": 0
           },
@@ -1262,7 +1768,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "30C3-5E13-63E8-E9D8",
+          "stamp": "CB87-7611-6E2C-128D",
           "children": []
         },
         {
@@ -1271,8 +1777,8 @@
           "path": "uses_certifier/analyzers/python.py",
           "language": "python",
           "lines": [
-            70,
-            83
+            71,
+            84
           ],
           "sha256": "319e689f4f076d448aa179acd282c8aaf0346743b2afd24fa950132b8455892c",
           "metrics": {
@@ -1284,6 +1790,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 14,
             "max_line_width": 66,
             "duplicate_count": 0
@@ -1292,7 +1802,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7948-946E-4675-01D5",
+          "stamp": "61EB-7663-44C2-3F50",
           "children": []
         }
       ]
@@ -1330,7 +1840,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D538-0DB5-EC55-5458",
+      "stamp": "804C-17F5-7F2A-2681",
       "children": [
         {
           "kind": "function",
@@ -1351,6 +1861,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -1359,7 +1873,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0A85-C546-657C-7BB7",
+          "stamp": "305F-BA50-F8A9-8D60",
           "children": []
         },
         {
@@ -1381,6 +1895,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 56,
             "duplicate_count": 0
@@ -1389,7 +1907,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2CD5-0913-3BB5-2338",
+          "stamp": "14DC-95CF-5C5F-E149",
           "children": []
         },
         {
@@ -1411,6 +1929,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 11,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -1419,7 +1941,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6908-4C11-DCCD-EFA2",
+          "stamp": "E74D-A156-1A95-6896",
           "children": []
         }
       ]
@@ -1445,7 +1967,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F992-2857-D0CC-271A",
+      "stamp": "9845-B0D5-8BB9-25BB",
       "children": [
         {
           "kind": "class",
@@ -1468,7 +1990,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3169-C4EB-06C9-E03B",
+          "stamp": "6824-988F-F742-6CD5",
           "children": [
             {
               "kind": "function",
@@ -1489,6 +2011,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 9,
                 "max_line_width": 72,
                 "duplicate_count": 0
@@ -1497,7 +2023,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "EB9F-8B48-61C6-3AF4",
+              "stamp": "FB92-4F73-9837-4F96",
               "children": []
             },
             {
@@ -1519,6 +2045,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 62,
                 "duplicate_count": 0
@@ -1527,7 +2057,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "BF1D-53C8-9A6E-015F",
+              "stamp": "96A8-9BE6-503C-2C87",
               "children": []
             },
             {
@@ -1549,6 +2079,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 70,
                 "duplicate_count": 0
@@ -1557,7 +2091,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "FA58-C29C-CBEE-ECF1",
+              "stamp": "3518-A4AD-ABB5-C62E",
               "children": []
             },
             {
@@ -1579,6 +2113,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 75,
                 "duplicate_count": 0
@@ -1587,7 +2125,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "86CF-3891-4FD3-F7D1",
+              "stamp": "1123-3EE1-0311-3AAD",
               "children": []
             }
           ]
@@ -1611,6 +2149,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 64,
             "duplicate_count": 0
@@ -1619,7 +2161,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F2CC-E89D-61BC-9DCD",
+          "stamp": "1B6B-7051-7A04-C1E9",
           "children": []
         },
         {
@@ -1641,6 +2183,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -1649,7 +2195,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "921B-41AE-3BE2-7F53",
+          "stamp": "BE2A-A262-88FB-0F63",
           "children": []
         },
         {
@@ -1671,6 +2217,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -1679,7 +2229,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "164A-6553-BB8F-1BD1",
+          "stamp": "1442-ABF2-7047-68C1",
           "children": []
         },
         {
@@ -1701,6 +2251,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -1709,7 +2263,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "28B1-1C68-95D8-9F0C",
+          "stamp": "1277-2EDD-4CF0-E44E",
           "children": []
         },
         {
@@ -1731,6 +2285,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -1739,7 +2297,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4D90-55C7-DF8A-4483",
+          "stamp": "1EC6-3CB2-529E-C5BB",
           "children": []
         },
         {
@@ -1761,6 +2319,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -1769,7 +2331,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "135C-0448-6BFF-3F8E",
+          "stamp": "36C1-47AF-F1D8-73BA",
           "children": []
         },
         {
@@ -1791,6 +2353,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -1799,7 +2365,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B477-D405-9219-39BD",
+          "stamp": "8419-2D1E-C60D-B43A",
           "children": []
         },
         {
@@ -1823,7 +2389,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "45EB-E8CE-BE8B-C12D",
+          "stamp": "E414-3939-B072-CBA3",
           "children": [
             {
               "kind": "function",
@@ -1844,6 +2410,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": false,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 73,
                 "duplicate_count": 0
@@ -1852,7 +2422,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3DBC-33D0-59D2-6EEF",
+              "stamp": "7C42-B5A8-B04B-73FC",
               "children": []
             },
             {
@@ -1874,6 +2444,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 9,
                 "max_line_width": 72,
                 "duplicate_count": 0
@@ -1882,7 +2456,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6F59-3EB0-0F26-1766",
+              "stamp": "0836-405D-B42C-A69F",
               "children": []
             },
             {
@@ -1904,6 +2478,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 8,
                 "max_line_width": 71,
                 "duplicate_count": 0
@@ -1912,7 +2490,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E9B8-CAF1-C32E-9BCD",
+              "stamp": "3675-B84B-B59E-F0F5",
               "children": []
             },
             {
@@ -1934,6 +2512,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 7,
                 "max_line_width": 73,
                 "duplicate_count": 0
@@ -1942,7 +2524,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F271-67CF-57F9-461A",
+              "stamp": "478C-2A72-BC75-3E9D",
               "children": []
             }
           ]
@@ -1970,7 +2552,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7BDF-DFCB-17C9-1CB0",
+      "stamp": "AD33-7BDF-4863-904C",
       "children": [
         {
           "kind": "function",
@@ -1991,6 +2573,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 18,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -1999,7 +2585,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A0C2-BCFC-6DB2-AD24",
+          "stamp": "B0DF-FF98-B663-7058",
           "children": []
         },
         {
@@ -2021,6 +2607,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -2029,7 +2619,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2896-B8F7-473B-C254",
+          "stamp": "D1FE-F9E3-05FD-CFA7",
           "children": []
         },
         {
@@ -2051,6 +2641,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 64,
             "duplicate_count": 0
@@ -2059,7 +2653,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0932-183F-2960-69D5",
+          "stamp": "B13A-03BA-801A-5FC0",
           "children": []
         },
         {
@@ -2081,6 +2675,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 66,
             "duplicate_count": 0
@@ -2089,7 +2687,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5EFD-A5B9-F51E-AC49",
+          "stamp": "88C4-C37A-014D-4C90",
           "children": []
         },
         {
@@ -2111,6 +2709,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 12,
             "max_line_width": 74,
             "duplicate_count": 0
@@ -2119,7 +2721,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EEA3-07D3-E00C-1422",
+          "stamp": "96FF-2AC9-1D39-DC12",
           "children": []
         },
         {
@@ -2141,6 +2743,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 59,
             "duplicate_count": 0
@@ -2149,7 +2755,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E5F3-8893-F813-2CF9",
+          "stamp": "7E65-B82F-4583-2475",
           "children": []
         },
         {
@@ -2171,6 +2777,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -2179,7 +2789,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EFA1-0463-7370-F643",
+          "stamp": "876C-B04E-8EC0-37E1",
           "children": []
         },
         {
@@ -2201,6 +2811,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 61,
             "duplicate_count": 0
@@ -2209,7 +2823,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6818-E17F-F8CE-AD91",
+          "stamp": "96BE-4A54-AA6F-6E59",
           "children": []
         },
         {
@@ -2231,6 +2845,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 48,
             "duplicate_count": 0
@@ -2239,7 +2857,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F083-88A5-C5F2-FFAB",
+          "stamp": "8BF1-F22D-AAE1-8A9D",
           "children": []
         },
         {
@@ -2261,6 +2879,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -2269,7 +2891,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7731-6F86-0254-3A03",
+          "stamp": "6C3F-3C04-EE3F-E346",
           "children": []
         }
       ]
@@ -2295,7 +2917,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "935B-88E3-69CD-FF12",
+      "stamp": "E1DE-248F-2C43-D028",
       "children": [
         {
           "kind": "class",
@@ -2318,7 +2940,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3EFB-95A5-491B-113E",
+          "stamp": "2709-94BA-6A57-E019",
           "children": [
             {
               "kind": "function",
@@ -2339,6 +2961,10 @@
                 "return_count": 2,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 6,
                 "max_line_width": 59,
                 "duplicate_count": 0
@@ -2347,7 +2973,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "A6B7-A056-9C21-5B2F",
+              "stamp": "557B-C7A4-9834-E60B",
               "children": []
             },
             {
@@ -2369,6 +2995,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 38,
                 "duplicate_count": 0
@@ -2377,7 +3007,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "B464-F6E3-B312-176E",
+              "stamp": "5482-3EE6-83A4-6DED",
               "children": []
             }
           ]
@@ -2401,6 +3031,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 62,
             "duplicate_count": 0
@@ -2421,7 +3055,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "EF85-312B-C014-2D01",
+          "stamp": "6717-3A3A-98F7-6F23",
           "children": []
         },
         {
@@ -2443,6 +3077,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 58,
             "duplicate_count": 0
@@ -2451,7 +3089,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DD73-96AD-BD6E-298D",
+          "stamp": "33AC-CD96-0D68-6DE6",
           "children": []
         },
         {
@@ -2473,6 +3111,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 68,
             "duplicate_count": 0
@@ -2481,7 +3123,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5AC2-4096-9D99-7F53",
+          "stamp": "C233-EA42-9609-DCC8",
           "children": []
         },
         {
@@ -2503,6 +3145,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 65,
             "duplicate_count": 0
@@ -2511,7 +3157,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9E5F-A2BB-85E8-82DD",
+          "stamp": "F320-3ACC-97A3-0ECF",
           "children": []
         },
         {
@@ -2533,6 +3179,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 77,
             "duplicate_count": 0
@@ -2541,7 +3191,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9941-FB60-5D00-C8D8",
+          "stamp": "13C9-44E8-2009-FD99",
           "children": []
         },
         {
@@ -2563,6 +3213,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 69,
             "duplicate_count": 0
@@ -2571,7 +3225,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A79F-AA77-4625-9168",
+          "stamp": "143C-FB01-E7F8-67B9",
           "children": []
         },
         {
@@ -2593,6 +3247,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -2601,7 +3259,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "65C3-4D9B-0B0F-3121",
+          "stamp": "07E8-9072-4C82-6B01",
           "children": []
         },
         {
@@ -2623,6 +3281,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -2631,7 +3293,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A9CB-3C87-C1E7-E2BF",
+          "stamp": "2D22-E27E-4429-BB17",
           "children": []
         },
         {
@@ -2653,6 +3315,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 60,
             "duplicate_count": 0
@@ -2661,7 +3327,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DAFF-D6CF-F1FA-224E",
+          "stamp": "6989-6C3F-FFFD-0C93",
           "children": []
         }
       ]
@@ -2687,7 +3353,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A2AA-DFA2-B769-C8A3",
+      "stamp": "5FBD-A4E1-C45E-5C71",
       "children": [
         {
           "kind": "class",
@@ -2710,7 +3376,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "58B3-D734-0440-607E",
+          "stamp": "9DF9-70A7-6775-479C",
           "children": [
             {
               "kind": "function",
@@ -2731,6 +3397,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": false,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 5,
                 "max_line_width": 53,
                 "duplicate_count": 0
@@ -2739,7 +3409,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E1B6-3E11-742B-4DD2",
+              "stamp": "D837-516D-E533-2F90",
               "children": []
             },
             {
@@ -2761,15 +3431,31 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 12,
                 "max_line_width": 75,
                 "duplicate_count": 0
               },
-              "violations": [],
-              "score": 100,
+              "violations": [
+                {
+                  "rule_id": "AD-004",
+                  "severity": "info",
+                  "title": "No generic operation names (process, execute, handle...)",
+                  "metric": "generic_name",
+                  "value": true,
+                  "threshold": false,
+                  "operator": "==",
+                  "line": 30,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "BCBC-DAF4-92A7-C76C",
+              "stamp": "A7FB-C134-E452-4F13",
               "children": []
             },
             {
@@ -2791,6 +3477,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 9,
                 "max_line_width": 76,
                 "duplicate_count": 0
@@ -2799,7 +3489,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "DBB0-72BE-C2E3-E0FA",
+              "stamp": "11E4-0229-E58B-2AA7",
               "children": []
             },
             {
@@ -2821,6 +3511,10 @@
                 "return_count": 2,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 12,
                 "max_line_width": 63,
                 "duplicate_count": 0
@@ -2829,7 +3523,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "194F-DB5F-6AD9-7131",
+              "stamp": "33BA-2E28-F137-A959",
               "children": []
             },
             {
@@ -2851,6 +3545,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 5,
                 "max_line_width": 69,
                 "duplicate_count": 0
@@ -2859,7 +3557,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5009-9D5F-087C-5186",
+              "stamp": "EB59-3527-BE00-44CB",
               "children": []
             },
             {
@@ -2881,6 +3579,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 8,
                 "max_line_width": 76,
                 "duplicate_count": 0
@@ -2889,7 +3591,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "94BE-8356-C521-10B5",
+              "stamp": "7437-38EC-4E91-C256",
               "children": []
             },
             {
@@ -2911,6 +3613,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 9,
                 "max_line_width": 69,
                 "duplicate_count": 0
@@ -2919,7 +3625,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C574-1DDD-975D-CBAF",
+              "stamp": "17FD-8305-D274-79DD",
               "children": []
             },
             {
@@ -2941,6 +3647,10 @@
                 "return_count": 2,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 6,
                 "max_line_width": 78,
                 "duplicate_count": 0
@@ -2949,7 +3659,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D301-1398-DCF0-C19B",
+              "stamp": "94FA-14D5-AE6D-41F0",
               "children": []
             },
             {
@@ -2971,6 +3681,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 11,
                 "max_line_width": 75,
                 "duplicate_count": 0
@@ -2979,7 +3693,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D652-29B5-A047-2A22",
+              "stamp": "C85D-E716-4DEB-60DB",
               "children": []
             },
             {
@@ -3001,6 +3715,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 8,
                 "max_line_width": 71,
                 "duplicate_count": 0
@@ -3009,7 +3727,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F413-D521-6538-44C0",
+              "stamp": "3014-CA56-615C-AE12",
               "children": []
             }
           ]
@@ -3035,7 +3753,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7F23-5268-37E2-8734",
+          "stamp": "1A04-2226-92C3-AE83",
           "children": [
             {
               "kind": "function",
@@ -3056,6 +3774,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": false,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 10,
                 "max_line_width": 68,
                 "duplicate_count": 0
@@ -3064,7 +3786,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D170-8687-D705-98F1",
+              "stamp": "7285-6774-CF70-A015",
               "children": []
             }
           ]
@@ -3090,7 +3812,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E900-CC10-1CA3-14E5",
+          "stamp": "E51E-60A7-0D85-29D7",
           "children": [
             {
               "kind": "function",
@@ -3111,6 +3833,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": false,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 41,
                 "duplicate_count": 0
@@ -3119,7 +3845,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "310A-2B47-12B6-611E",
+              "stamp": "6623-930D-AA2A-BEDE",
               "children": []
             },
             {
@@ -3141,6 +3867,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 8,
                 "max_line_width": 71,
                 "duplicate_count": 0
@@ -3149,7 +3879,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F75E-601C-7C7C-6C23",
+              "stamp": "0627-0903-D850-69BF",
               "children": []
             },
             {
@@ -3171,6 +3901,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 6,
                 "max_line_width": 75,
                 "duplicate_count": 0
@@ -3179,7 +3913,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D2B9-DE2F-DF46-692F",
+              "stamp": "0F65-56F1-E252-CB36",
               "children": []
             }
           ]
@@ -3203,6 +3937,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -3211,7 +3949,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E16A-1FCC-6483-518F",
+          "stamp": "E1FD-7F73-63D9-2487",
           "children": []
         },
         {
@@ -3233,6 +3971,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -3241,7 +3983,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DB05-1D2A-E44C-1A3B",
+          "stamp": "50AB-12BC-AFD9-3A03",
           "children": []
         },
         {
@@ -3263,6 +4005,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -3283,7 +4029,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "7C23-E2B5-3F06-689B",
+          "stamp": "519B-7902-DB43-A46C",
           "children": []
         }
       ]
@@ -3309,7 +4055,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2768-B096-7648-D752",
+      "stamp": "FBB7-DCDD-C7B8-073F",
       "children": [
         {
           "kind": "function",
@@ -3330,6 +4076,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 58,
             "duplicate_count": 0
@@ -3338,7 +4088,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DA09-8705-1581-8575",
+          "stamp": "EC97-828B-5A50-558C",
           "children": []
         },
         {
@@ -3360,6 +4110,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 17,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -3368,7 +4122,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EA4B-3322-2BA2-D725",
+          "stamp": "9703-E0C4-C3F0-09FE",
           "children": []
         },
         {
@@ -3390,6 +4144,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 13,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -3398,7 +4156,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "66CC-6F28-64AD-B328",
+          "stamp": "F261-DAB9-0804-6F71",
           "children": []
         },
         {
@@ -3420,6 +4178,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -3428,7 +4190,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4166-67EC-E6F3-BDFF",
+          "stamp": "0CE2-439C-A60D-987D",
           "children": []
         },
         {
@@ -3450,6 +4212,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -3458,7 +4224,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4CB6-3CEB-9740-EC9C",
+          "stamp": "28F0-D551-32BF-5234",
           "children": []
         },
         {
@@ -3480,6 +4246,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -3488,7 +4258,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E02F-7895-F4AC-BF16",
+          "stamp": "2B51-2A73-006B-54C1",
           "children": []
         },
         {
@@ -3510,6 +4280,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -3518,7 +4292,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A7D6-B415-C9BB-AD42",
+          "stamp": "3958-71FA-B271-3D9A",
           "children": []
         },
         {
@@ -3540,6 +4314,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 14,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -3548,7 +4326,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D22C-B514-3AFB-6481",
+          "stamp": "142B-B5D4-5B1E-F62D",
           "children": []
         },
         {
@@ -3570,6 +4348,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 77,
             "duplicate_count": 0
@@ -3578,7 +4360,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A668-A78D-3008-2C1F",
+          "stamp": "8FDD-81C8-C6F0-1312",
           "children": []
         },
         {
@@ -3600,6 +4382,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -3608,7 +4394,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8130-A5EB-94A3-F907",
+          "stamp": "8320-7FA5-6FF1-5AF5",
           "children": []
         },
         {
@@ -3630,6 +4416,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 19,
             "max_line_width": 74,
             "duplicate_count": 0
@@ -3638,7 +4428,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3734-FD0D-FDCE-9C52",
+          "stamp": "BFA2-BEB8-3CB4-66F1",
           "children": []
         },
         {
@@ -3660,6 +4450,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -3668,7 +4462,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4EBC-55BC-B856-64A2",
+          "stamp": "B157-D10D-9922-576D",
           "children": []
         },
         {
@@ -3690,6 +4484,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -3698,7 +4496,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9F53-B01A-C02B-8A69",
+          "stamp": "575B-B164-36BD-3311",
           "children": []
         },
         {
@@ -3720,6 +4518,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -3728,7 +4530,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AF9E-17B5-410F-9974",
+          "stamp": "3EF0-ACDB-CBD9-269C",
           "children": []
         },
         {
@@ -3750,6 +4552,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 63,
             "duplicate_count": 0
@@ -3758,7 +4564,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BF99-566A-AA70-9298",
+          "stamp": "A1C8-A4C0-7B70-B1C2",
           "children": []
         },
         {
@@ -3780,6 +4586,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 49,
             "duplicate_count": 0
@@ -3788,7 +4598,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0A22-2BED-BEF1-18C4",
+          "stamp": "5976-038C-8DAC-8504",
           "children": []
         },
         {
@@ -3810,6 +4620,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -3818,7 +4632,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C691-8BE4-4438-CFE2",
+          "stamp": "1137-4440-8500-6299",
           "children": []
         },
         {
@@ -3840,6 +4654,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -3848,7 +4666,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "75EF-6873-0D2D-3285",
+          "stamp": "988D-B65A-15D9-75E2",
           "children": []
         },
         {
@@ -3870,6 +4688,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 12,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -3878,7 +4700,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9CB1-464D-ED77-1288",
+          "stamp": "4BCB-82CA-EC78-10A2",
           "children": []
         },
         {
@@ -3900,6 +4722,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 68,
             "duplicate_count": 0
@@ -3908,7 +4734,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "73F9-2057-D0E3-3506",
+          "stamp": "7A36-FA75-D6B7-D962",
           "children": []
         },
         {
@@ -3930,6 +4756,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -3938,7 +4768,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "077D-3C31-8363-DBAF",
+          "stamp": "0982-ABF1-8B5B-D049",
           "children": []
         },
         {
@@ -3960,6 +4790,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -3968,7 +4802,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "64BE-1973-633B-1453",
+          "stamp": "E586-B288-3CD3-6B3C",
           "children": []
         },
         {
@@ -3990,6 +4824,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -3998,7 +4836,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D43D-51DE-2BDA-03AD",
+          "stamp": "CE85-5BAB-EB7C-6ED9",
           "children": []
         },
         {
@@ -4020,6 +4858,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 13,
             "max_line_width": 63,
             "duplicate_count": 0
@@ -4028,7 +4870,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C994-5BED-E007-929A",
+          "stamp": "516D-197C-CF0E-239B",
           "children": []
         },
         {
@@ -4050,6 +4892,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 55,
             "duplicate_count": 0
@@ -4058,7 +4904,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7FE2-AE33-1D88-ABC8",
+          "stamp": "7E64-4969-2567-14F1",
           "children": []
         },
         {
@@ -4080,6 +4926,10 @@
             "return_count": 3,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -4088,7 +4938,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0C5E-5ABF-4BED-9AC1",
+          "stamp": "96C5-3FCD-0B11-5EA6",
           "children": []
         },
         {
@@ -4110,6 +4960,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 74,
             "duplicate_count": 0
@@ -4118,7 +4972,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5BE6-07D0-7F44-60F6",
+          "stamp": "CB9F-E24F-82B5-A9E2",
           "children": []
         },
         {
@@ -4140,6 +4994,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -4148,7 +5006,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "17F9-9AC0-5A4B-3A63",
+          "stamp": "625B-9D37-810C-A5C3",
           "children": []
         },
         {
@@ -4170,6 +5028,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 63,
             "duplicate_count": 0
@@ -4178,7 +5040,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EC30-B762-23CE-EA8A",
+          "stamp": "9CA9-FCB9-4F92-781B",
           "children": []
         },
         {
@@ -4200,6 +5062,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 66,
             "duplicate_count": 0
@@ -4208,7 +5074,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "67B1-8D73-74A4-A930",
+          "stamp": "04F7-BEAE-8C84-3B58",
           "children": []
         },
         {
@@ -4230,6 +5096,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 70,
             "duplicate_count": 0
@@ -4238,7 +5108,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C7E6-45AB-05F6-48F1",
+          "stamp": "8AED-167C-837D-BC18",
           "children": []
         },
         {
@@ -4260,6 +5130,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 68,
             "duplicate_count": 0
@@ -4268,7 +5142,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "39E7-7496-CF56-BB8F",
+          "stamp": "EE39-FAFC-3EBD-ECDE",
           "children": []
         },
         {
@@ -4290,6 +5164,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -4298,7 +5176,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A78F-7C87-4301-7DD8",
+          "stamp": "E2EE-75E0-6E3E-D2CB",
           "children": []
         },
         {
@@ -4320,6 +5198,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -4328,7 +5210,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "35FD-6B0E-90EB-BCDF",
+          "stamp": "0092-A5BD-B362-1ECE",
           "children": []
         },
         {
@@ -4350,6 +5232,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 11,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -4358,7 +5244,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4EFE-490D-31A6-4A54",
+          "stamp": "9631-C452-EAC7-AE80",
           "children": []
         },
         {
@@ -4380,6 +5266,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -4388,7 +5278,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "83E4-3707-DD81-8844",
+          "stamp": "F07E-51AB-D5EB-CB00",
           "children": []
         },
         {
@@ -4410,6 +5300,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -4418,7 +5312,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D450-A374-E854-2903",
+          "stamp": "AF98-9D87-C668-FDB7",
           "children": []
         },
         {
@@ -4440,6 +5334,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 65,
             "duplicate_count": 0
@@ -4448,7 +5346,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1374-1F56-C9C3-EA2E",
+          "stamp": "FF19-9056-849F-A1A6",
           "children": []
         },
         {
@@ -4470,6 +5368,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 13,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -4478,7 +5380,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5322-0056-09A0-1A9B",
+          "stamp": "56C6-1D63-38E8-D69B",
           "children": []
         },
         {
@@ -4500,6 +5402,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 64,
             "duplicate_count": 0
@@ -4508,7 +5414,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F199-A711-3E98-C22A",
+          "stamp": "74EF-3E89-F2DC-88A9",
           "children": []
         },
         {
@@ -4530,6 +5436,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 70,
             "duplicate_count": 0
@@ -4538,7 +5448,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "26BE-2A41-4AF1-4037",
+          "stamp": "F2F6-3E7B-F7CB-C93A",
           "children": []
         },
         {
@@ -4560,6 +5470,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 58,
             "duplicate_count": 0
@@ -4568,7 +5482,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C0B0-0C2D-F79B-0A8D",
+          "stamp": "6574-B6E2-4FC1-2C2B",
           "children": []
         },
         {
@@ -4590,6 +5504,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 64,
             "duplicate_count": 0
@@ -4598,7 +5516,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CFB9-4D47-392E-2878",
+          "stamp": "5D42-8611-4D40-A634",
           "children": []
         },
         {
@@ -4620,6 +5538,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 66,
             "duplicate_count": 0
@@ -4628,7 +5550,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "17C6-C649-F68A-6E32",
+          "stamp": "8052-99DB-AD45-3367",
           "children": []
         },
         {
@@ -4650,6 +5572,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 61,
             "duplicate_count": 0
@@ -4658,7 +5584,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2AFE-F01C-EB82-DBF4",
+          "stamp": "2CF1-9B18-01D7-60CB",
           "children": []
         },
         {
@@ -4680,6 +5606,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 65,
             "duplicate_count": 0
@@ -4688,7 +5618,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "13DF-9C9B-7E7B-2914",
+          "stamp": "37F0-ABFD-65C5-1DB5",
           "children": []
         }
       ]
@@ -4714,7 +5644,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F797-5884-FAAC-492A",
+      "stamp": "9B4A-072A-3873-C70B",
       "children": [
         {
           "kind": "class",
@@ -4737,7 +5667,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A3EB-F6D7-9B4E-DC3B",
+          "stamp": "927C-9A9D-3CB0-A8E7",
           "children": []
         },
         {
@@ -4773,7 +5703,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "02CB-9B65-2A3A-B575",
+          "stamp": "61DD-60C9-CBD9-FD9D",
           "children": [
             {
               "kind": "function",
@@ -4794,6 +5724,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": false,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 65,
                 "duplicate_count": 0
@@ -4802,7 +5736,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C7AC-A099-346A-9DFD",
+              "stamp": "F076-B821-0799-0B68",
               "children": []
             },
             {
@@ -4824,6 +5758,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 64,
                 "duplicate_count": 0
@@ -4832,7 +5770,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3CD8-16F0-C010-A99B",
+              "stamp": "22D2-A50D-C6A5-EA79",
               "children": []
             },
             {
@@ -4854,6 +5792,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 66,
                 "duplicate_count": 0
@@ -4862,7 +5804,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3E69-B986-E886-D95D",
+              "stamp": "BDE1-6A8D-7CDA-864A",
               "children": []
             },
             {
@@ -4884,6 +5826,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 63,
                 "duplicate_count": 0
@@ -4892,7 +5838,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "054C-06B8-8A99-DB59",
+              "stamp": "7408-86CB-8528-54A0",
               "children": []
             },
             {
@@ -4914,6 +5860,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 69,
                 "duplicate_count": 0
@@ -4922,7 +5872,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8341-0307-0586-EA13",
+              "stamp": "57D0-B914-B1B2-44AD",
               "children": []
             },
             {
@@ -4944,6 +5894,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 74,
                 "duplicate_count": 0
@@ -4952,7 +5906,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3BCF-E926-FFC6-B64B",
+              "stamp": "7E0F-9D91-9E85-3EBF",
               "children": []
             }
           ]
@@ -4976,6 +5930,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 69,
             "duplicate_count": 0
@@ -4984,7 +5942,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9C6B-3F55-20CE-7D95",
+          "stamp": "431E-D1E3-62FC-B545",
           "children": []
         },
         {
@@ -5006,6 +5964,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -5014,7 +5976,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D8D9-88E3-44CC-37D1",
+          "stamp": "1F15-23E0-216D-106D",
           "children": []
         }
       ]
@@ -5040,7 +6002,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "86C3-A532-B369-27DD",
+      "stamp": "1ADB-2174-1B82-57D1",
       "children": [
         {
           "kind": "function",
@@ -5061,6 +6023,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 12,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -5069,7 +6035,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "97EA-3FBC-CF77-5625",
+          "stamp": "B346-0FE5-22EB-ACF1",
           "children": []
         }
       ]
@@ -5095,7 +6061,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E7E9-CC8E-A21F-657B",
+      "stamp": "B696-65FD-AE2E-418E",
       "children": [
         {
           "kind": "function",
@@ -5116,6 +6082,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -5124,7 +6094,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D3CE-9668-7449-1607",
+          "stamp": "6AE3-3AB3-4389-1F94",
           "children": []
         },
         {
@@ -5146,6 +6116,10 @@
             "return_count": 3,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 70,
             "duplicate_count": 0
@@ -5154,7 +6128,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8BBC-6A29-4E27-C33B",
+          "stamp": "2B9D-360C-5D6D-8079",
           "children": []
         },
         {
@@ -5176,6 +6150,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 59,
             "duplicate_count": 0
@@ -5184,7 +6162,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1442-B906-E28A-F3F3",
+          "stamp": "61ED-B52D-3526-9910",
           "children": []
         },
         {
@@ -5206,6 +6184,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -5214,7 +6196,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B575-ADCC-96B6-CD98",
+          "stamp": "084F-7973-D7AB-EFA2",
           "children": []
         }
       ]
@@ -5240,7 +6222,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2A2A-514F-BC31-1D05",
+      "stamp": "0323-A173-A346-C23C",
       "children": [
         {
           "kind": "function",
@@ -5261,6 +6243,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 70,
             "duplicate_count": 0
@@ -5269,7 +6255,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "266F-EC90-88D4-2EEF",
+          "stamp": "25DC-554D-F347-C14D",
           "children": []
         },
         {
@@ -5291,6 +6277,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 13,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -5299,7 +6289,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "711C-39EC-8418-7E8C",
+          "stamp": "FBF6-9800-EC80-71C0",
           "children": []
         },
         {
@@ -5321,6 +6311,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 13,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -5329,7 +6323,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "06AF-E26D-C4F3-2A75",
+          "stamp": "5689-696A-1779-5AEE",
           "children": []
         },
         {
@@ -5351,6 +6345,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 11,
             "max_line_width": 77,
             "duplicate_count": 0
@@ -5359,7 +6357,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "61F7-8243-8018-CFA6",
+          "stamp": "3337-50A0-DA55-511A",
           "children": []
         },
         {
@@ -5381,6 +6379,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 14,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -5389,7 +6391,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DF97-6DA7-7627-C4CC",
+          "stamp": "A5D3-37A9-87DE-1379",
           "children": []
         },
         {
@@ -5411,6 +6413,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 66,
             "duplicate_count": 0
@@ -5419,7 +6425,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6660-C7BB-913B-94AC",
+          "stamp": "1235-6234-C1EF-B9E4",
           "children": []
         }
       ]
@@ -5445,7 +6451,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9F0C-847C-DC03-5C42",
+      "stamp": "631F-AC72-109B-1204",
       "children": [
         {
           "kind": "function",
@@ -5466,6 +6472,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 59,
             "duplicate_count": 0
@@ -5474,7 +6484,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "91CB-126A-6DF4-A476",
+          "stamp": "D380-8F43-C33B-3D4B",
           "children": []
         },
         {
@@ -5496,6 +6506,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -5504,7 +6518,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7406-1C48-E29A-E3B4",
+          "stamp": "919B-33FC-8029-0DDB",
           "children": []
         },
         {
@@ -5526,6 +6540,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 64,
             "duplicate_count": 0
@@ -5534,7 +6552,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5486-B833-C84E-A116",
+          "stamp": "1A80-E14C-1519-5432",
           "children": []
         }
       ]
@@ -5560,7 +6578,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "AA38-93C5-8B1B-C55D",
+      "stamp": "4110-4A4A-16E1-C9D2",
       "children": [
         {
           "kind": "function",
@@ -5581,6 +6599,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -5589,7 +6611,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EFA9-5E7E-3F8F-D55D",
+          "stamp": "3513-1B51-19DD-C9DA",
           "children": []
         },
         {
@@ -5611,6 +6633,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 12,
             "max_line_width": 78,
             "duplicate_count": 0
@@ -5619,7 +6645,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0ED8-6B76-5FF1-64D4",
+          "stamp": "7FD9-99FF-D5E7-2524",
           "children": []
         },
         {
@@ -5641,6 +6667,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 57,
             "duplicate_count": 0
@@ -5649,7 +6679,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8DA4-9D28-7595-A3D5",
+          "stamp": "B131-7145-AE7E-0D5B",
           "children": []
         },
         {
@@ -5671,6 +6701,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 12,
             "max_line_width": 70,
             "duplicate_count": 0
@@ -5679,7 +6713,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1242-7B29-75A1-B35D",
+          "stamp": "9E59-38B4-1AA9-316D",
           "children": []
         },
         {
@@ -5701,6 +6735,10 @@
             "return_count": 3,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -5709,7 +6747,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "77F5-BB50-E99E-0672",
+          "stamp": "1BB4-5576-A095-5A83",
           "children": []
         }
       ]
@@ -5735,7 +6773,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "92E4-BD15-9DB0-577E",
+      "stamp": "16A5-4A84-75CE-8E03",
       "children": [
         {
           "kind": "function",
@@ -5756,6 +6794,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -5764,7 +6806,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EABE-DD4F-028B-5232",
+          "stamp": "182A-2AC9-6804-B6A4",
           "children": []
         },
         {
@@ -5786,6 +6828,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 66,
             "duplicate_count": 0
@@ -5794,7 +6840,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "66E7-0C60-7954-A976",
+          "stamp": "1465-061C-958F-2291",
           "children": []
         },
         {
@@ -5816,6 +6862,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 57,
             "duplicate_count": 0
@@ -5824,7 +6874,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1AB7-0AD1-454C-8500",
+          "stamp": "2C24-6F62-C93F-642B",
           "children": []
         },
         {
@@ -5846,6 +6896,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 65,
             "duplicate_count": 0
@@ -5854,7 +6908,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FC63-E3CC-BCD5-4225",
+          "stamp": "3820-E97F-B3EE-76EA",
           "children": []
         },
         {
@@ -5876,6 +6930,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 70,
             "duplicate_count": 0
@@ -5884,7 +6942,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1F13-195D-51BE-2D08",
+          "stamp": "E5BF-CAC8-0108-E5A3",
           "children": []
         },
         {
@@ -5906,6 +6964,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -5914,7 +6976,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8022-152E-ACA3-A72D",
+          "stamp": "840C-BBB4-6AA8-F92C",
           "children": []
         },
         {
@@ -5936,6 +6998,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -5944,7 +7010,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5F9A-A671-DCFB-97DB",
+          "stamp": "D845-B97C-D140-7300",
           "children": []
         }
       ]
@@ -5970,7 +7036,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B092-3ECE-C01B-8F84",
+      "stamp": "9797-44F9-7EB7-99AC",
       "children": [
         {
           "kind": "class",
@@ -5993,7 +7059,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CDEC-8249-E745-0B7A",
+          "stamp": "5E91-A3F6-2527-0C75",
           "children": [
             {
               "kind": "function",
@@ -6014,6 +7080,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 74,
                 "duplicate_count": 0
@@ -6022,7 +7092,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D70C-511A-88E2-56FC",
+              "stamp": "ACD5-9506-C142-EE44",
               "children": []
             },
             {
@@ -6044,6 +7114,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 74,
                 "duplicate_count": 0
@@ -6052,7 +7126,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3739-BA55-5544-41E4",
+              "stamp": "BDA4-E901-13C2-94CE",
               "children": []
             }
           ]
@@ -6076,6 +7150,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 56,
             "duplicate_count": 0
@@ -6084,7 +7162,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B4A0-F19B-8717-52C8",
+          "stamp": "FE24-3B67-BF06-B52B",
           "children": []
         },
         {
@@ -6106,6 +7184,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -6114,7 +7196,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "70BB-4D0C-89F3-EADC",
+          "stamp": "606C-9C50-0BFB-ED36",
           "children": []
         },
         {
@@ -6136,6 +7218,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 68,
             "duplicate_count": 0
@@ -6144,7 +7230,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5479-1466-D645-182E",
+          "stamp": "54F8-950D-3BF7-607C",
           "children": []
         },
         {
@@ -6166,6 +7252,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 51,
             "duplicate_count": 0
@@ -6174,7 +7264,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "55F3-61AE-C95E-C3F8",
+          "stamp": "9F6A-0023-E479-FDE1",
           "children": []
         },
         {
@@ -6196,6 +7286,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -6216,7 +7310,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "F030-E9CC-A604-C25F",
+          "stamp": "DB80-1B5F-34C1-3196",
           "children": []
         }
       ]
@@ -6242,7 +7336,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DB02-056E-E0B3-0CEB",
+      "stamp": "959A-DFF2-8D43-9D63",
       "children": [
         {
           "kind": "class",
@@ -6277,7 +7371,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CBDF-33F5-BF22-2603",
+          "stamp": "2126-F39A-CF53-F9C4",
           "children": []
         },
         {
@@ -6313,7 +7407,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0106-3209-82E9-0A18",
+          "stamp": "4F7C-D680-6D08-641C",
           "children": []
         },
         {
@@ -6349,7 +7443,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D8A9-FFBF-2381-8E60",
+          "stamp": "B881-FB5A-8068-71B8",
           "children": [
             {
               "kind": "function",
@@ -6370,6 +7464,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 67,
                 "duplicate_count": 0
@@ -6378,7 +7476,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "67E9-A93C-196D-50AF",
+              "stamp": "C562-8D6B-795E-AFB0",
               "children": []
             },
             {
@@ -6400,6 +7498,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 5,
                 "max_line_width": 59,
                 "duplicate_count": 0
@@ -6408,7 +7510,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "BD91-5110-1915-D781",
+              "stamp": "2FDC-2B00-83F6-C22E",
               "children": []
             }
           ]
@@ -6436,7 +7538,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2AEF-4980-C8E1-8F74",
+      "stamp": "A548-08AB-0953-4D78",
       "children": []
     },
     {
@@ -6460,7 +7562,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5591-FD34-64CD-2B00",
+      "stamp": "762D-6C19-C5A3-6E32",
       "children": [
         {
           "kind": "function",
@@ -6481,6 +7583,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 40,
             "duplicate_count": 0
@@ -6489,7 +7595,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F6D4-AC5F-AD27-E83E",
+          "stamp": "2A47-F612-477B-53C4",
           "children": []
         },
         {
@@ -6511,6 +7617,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -6519,7 +7629,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "386F-0CCC-869B-A4C1",
+          "stamp": "0606-6182-2F10-2D23",
           "children": []
         },
         {
@@ -6541,6 +7651,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 56,
             "duplicate_count": 0
@@ -6549,7 +7663,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BB36-0CA2-7A90-6102",
+          "stamp": "E495-CCA6-9969-4934",
           "children": []
         },
         {
@@ -6571,6 +7685,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 37,
             "duplicate_count": 0
@@ -6579,7 +7697,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D14D-F868-6F19-672D",
+          "stamp": "27BA-824B-E9EE-F743",
           "children": []
         },
         {
@@ -6601,6 +7719,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 10,
             "max_line_width": 66,
             "duplicate_count": 0
@@ -6609,7 +7731,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BC01-568A-A366-2E6C",
+          "stamp": "FB7D-BFF6-409D-B121",
           "children": []
         }
       ]
@@ -6635,7 +7757,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C9F2-DF48-93F9-8220",
+      "stamp": "F085-7FB9-26BE-2F55",
       "children": [
         {
           "kind": "function",
@@ -6656,6 +7778,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 11,
             "max_line_width": 68,
             "duplicate_count": 0
@@ -6664,7 +7790,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E3D5-1119-62A8-AB70",
+          "stamp": "8968-A875-2B7C-C80C",
           "children": []
         },
         {
@@ -6686,6 +7812,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -6694,7 +7824,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CFF2-442D-97C0-3C43",
+          "stamp": "740D-78C1-77F3-6C40",
           "children": []
         },
         {
@@ -6716,6 +7846,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -6724,7 +7858,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "783C-7CA4-C134-5A1F",
+          "stamp": "961A-BEE2-A849-A746",
           "children": []
         },
         {
@@ -6746,6 +7880,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 65,
             "duplicate_count": 0
@@ -6754,7 +7892,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F3FC-3C36-B8EF-2ACB",
+          "stamp": "E969-37A9-9FE6-49D3",
           "children": []
         }
       ]
@@ -6780,7 +7918,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2178-AB14-CF9C-F866",
+      "stamp": "7CE7-E9E9-D117-E5A7",
       "children": [
         {
           "kind": "function",
@@ -6801,6 +7939,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 53,
             "duplicate_count": 0
@@ -6809,7 +7951,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CC4B-B60D-4B8F-F27C",
+          "stamp": "A637-BE47-C28C-F218",
           "children": []
         },
         {
@@ -6831,6 +7973,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 11,
             "max_line_width": 69,
             "duplicate_count": 0
@@ -6839,7 +7985,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EEE4-7224-023E-4ECD",
+          "stamp": "D806-9EDF-E757-FF7F",
           "children": []
         },
         {
@@ -6861,6 +8007,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 11,
             "max_line_width": 69,
             "duplicate_count": 0
@@ -6869,7 +8019,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6F58-5978-BA9D-936A",
+          "stamp": "2D17-5D09-4E23-AC20",
           "children": []
         }
       ]
@@ -6895,7 +8045,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3205-D9E5-5418-2A78",
+      "stamp": "0DA7-CE3A-C40D-7045",
       "children": [
         {
           "kind": "function",
@@ -6916,6 +8066,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 16,
             "max_line_width": 74,
             "duplicate_count": 0
@@ -6924,7 +8078,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EC63-F3B7-6B4B-9A71",
+          "stamp": "C8B9-ABC6-BDC1-96B4",
           "children": []
         },
         {
@@ -6946,6 +8100,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 70,
             "duplicate_count": 0
@@ -6954,7 +8112,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0305-DF0D-DC36-F136",
+          "stamp": "4D83-2002-08E6-2266",
           "children": []
         },
         {
@@ -6976,6 +8134,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 11,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -6984,7 +8146,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AB4A-53C2-7E24-EA7E",
+          "stamp": "385E-F8F9-AFB9-E950",
           "children": []
         }
       ]
@@ -7010,7 +8172,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3E25-0D85-338C-A1A2",
+      "stamp": "FEF7-E70F-0051-7551",
       "children": [
         {
           "kind": "class",
@@ -7033,7 +8195,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "998E-A35F-1CAE-998A",
+          "stamp": "322F-6BA3-C222-C7F7",
           "children": []
         },
         {
@@ -7057,7 +8219,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E490-E077-5A5C-FA5B",
+          "stamp": "F409-BB74-B540-D09D",
           "children": [
             {
               "kind": "function",
@@ -7078,6 +8240,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": false,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 60,
                 "duplicate_count": 0
@@ -7086,7 +8252,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C227-472A-DFC8-8C87",
+              "stamp": "E53E-9AC3-0161-AF99",
               "children": []
             },
             {
@@ -7108,6 +8274,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 74,
                 "duplicate_count": 0
@@ -7116,7 +8286,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5E18-5F4B-0972-3EEF",
+              "stamp": "A412-B75A-C167-B0FD",
               "children": []
             },
             {
@@ -7138,6 +8308,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 63,
                 "duplicate_count": 0
@@ -7146,7 +8320,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0EAA-7891-5D99-9860",
+              "stamp": "2A71-EAB5-6DD4-F3CD",
               "children": []
             }
           ]
@@ -7170,6 +8344,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 13,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -7178,7 +8356,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BAF0-1F90-F6B8-1382",
+          "stamp": "9471-62B0-B6AC-EB7E",
           "children": []
         },
         {
@@ -7200,6 +8378,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -7208,7 +8390,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F3BC-BDAB-92F4-AB05",
+          "stamp": "23B9-B9FB-780B-521D",
           "children": []
         },
         {
@@ -7230,6 +8412,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 14,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -7238,7 +8424,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AF1D-0DDB-8437-EF8C",
+          "stamp": "692A-8F9C-9BFB-A149",
           "children": []
         },
         {
@@ -7260,6 +8446,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -7268,7 +8458,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "40E7-5FB2-FDE6-31D3",
+          "stamp": "4B8A-D00D-0FF6-27FB",
           "children": []
         },
         {
@@ -7290,6 +8480,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -7298,7 +8492,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7AC2-18D7-D9DC-21ED",
+          "stamp": "3E51-8252-5B0C-7D54",
           "children": []
         },
         {
@@ -7320,6 +8514,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 65,
             "duplicate_count": 0
@@ -7328,7 +8526,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "593A-D794-7AAF-6C3D",
+          "stamp": "F62A-5BD6-CA01-02BF",
           "children": []
         }
       ]
@@ -7354,7 +8552,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "50C2-7EE5-653C-CF0D",
+      "stamp": "82C3-44AC-A089-785F",
       "children": [
         {
           "kind": "class",
@@ -7377,7 +8575,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D6E0-8861-0A7E-5609",
+          "stamp": "6842-71FD-52D4-26B4",
           "children": []
         },
         {
@@ -7399,6 +8597,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 74,
             "duplicate_count": 0
@@ -7407,7 +8609,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1CA3-FEA2-B286-C88A",
+          "stamp": "FC19-CF12-F14C-5471",
           "children": []
         },
         {
@@ -7429,6 +8631,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 69,
             "duplicate_count": 0
@@ -7437,7 +8643,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4CCB-96BA-D48F-22EA",
+          "stamp": "ED64-942F-000C-777E",
           "children": []
         },
         {
@@ -7459,6 +8665,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 11,
             "max_line_width": 69,
             "duplicate_count": 0
@@ -7467,7 +8677,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5767-EB90-1E4D-03B2",
+          "stamp": "3B7D-46BC-9DFF-CEA8",
           "children": []
         },
         {
@@ -7489,6 +8699,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 74,
             "duplicate_count": 0
@@ -7497,7 +8711,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "05D9-1322-0782-A507",
+          "stamp": "34DA-07D0-BB48-60D9",
           "children": []
         }
       ]
@@ -7523,7 +8737,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5244-8199-76A9-B0E4",
+      "stamp": "4027-93E8-84A5-43BE",
       "children": [
         {
           "kind": "class",
@@ -7546,7 +8760,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "54A6-80AF-CCEA-CD45",
+          "stamp": "EF58-2202-4603-49B5",
           "children": [
             {
               "kind": "function",
@@ -7567,6 +8781,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": false,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 60,
                 "duplicate_count": 0
@@ -7575,7 +8793,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "FA55-D358-EA04-3406",
+              "stamp": "E7E7-B99B-D857-1188",
               "children": []
             },
             {
@@ -7597,6 +8815,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 51,
                 "duplicate_count": 0
@@ -7605,7 +8827,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D800-DB60-28D0-EA75",
+              "stamp": "0143-D2D5-CB8D-9C7B",
               "children": []
             },
             {
@@ -7627,6 +8849,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 67,
                 "duplicate_count": 0
@@ -7635,7 +8861,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0997-7602-5C5D-A884",
+              "stamp": "0FB4-A22B-9629-C1AE",
               "children": []
             },
             {
@@ -7657,6 +8883,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 42,
                 "duplicate_count": 0
@@ -7665,7 +8895,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "9971-F259-673D-EBEB",
+              "stamp": "CA65-CD12-76FF-3E49",
               "children": []
             },
             {
@@ -7687,6 +8917,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 10,
                 "max_line_width": 77,
                 "duplicate_count": 0
@@ -7695,7 +8929,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "751C-C517-D21D-EB4F",
+              "stamp": "D0F8-BEFF-91F6-390C",
               "children": []
             },
             {
@@ -7717,6 +8951,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 6,
                 "max_line_width": 68,
                 "duplicate_count": 0
@@ -7725,7 +8963,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8478-3A7E-C4E2-EA8D",
+              "stamp": "D3E5-E958-7C07-344C",
               "children": []
             },
             {
@@ -7747,6 +8985,10 @@
                 "return_count": 2,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 7,
                 "max_line_width": 68,
                 "duplicate_count": 0
@@ -7755,7 +8997,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "058F-4F60-DEE9-3B89",
+              "stamp": "EE0A-AF93-6CBC-8930",
               "children": []
             },
             {
@@ -7777,6 +9019,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 7,
                 "max_line_width": 67,
                 "duplicate_count": 0
@@ -7785,7 +9031,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "067F-776F-1970-EC5C",
+              "stamp": "01A5-C5CB-3FF2-6425",
               "children": []
             },
             {
@@ -7807,6 +9053,10 @@
                 "return_count": 2,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 6,
                 "max_line_width": 51,
                 "duplicate_count": 0
@@ -7815,7 +9065,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3958-DB1B-4F30-6557",
+              "stamp": "5D37-953A-DCE0-47BA",
               "children": []
             }
           ]
@@ -7843,7 +9093,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3696-D00E-8458-FA23",
+      "stamp": "B7B9-3D8D-4B0F-9323",
       "children": [
         {
           "kind": "class",
@@ -7866,7 +9116,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9ED2-41BD-DBEC-82F2",
+          "stamp": "8EFF-4C95-C049-93FC",
           "children": [
             {
               "kind": "function",
@@ -7887,6 +9137,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": false,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 2,
                 "max_line_width": 32,
                 "duplicate_count": 0
@@ -7895,7 +9149,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "7E2D-E016-B623-D76E",
+              "stamp": "2471-A00C-570A-F420",
               "children": []
             },
             {
@@ -7917,6 +9171,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 59,
                 "duplicate_count": 0
@@ -7925,7 +9183,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "13D8-21E3-2175-7FB4",
+              "stamp": "7481-CA4A-CEE9-7872",
               "children": []
             },
             {
@@ -7947,6 +9205,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 10,
                 "max_line_width": 74,
                 "duplicate_count": 0
@@ -7955,7 +9217,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8CA3-EC71-8788-6DB4",
+              "stamp": "1109-59E6-6B01-8D3E",
               "children": []
             },
             {
@@ -7977,6 +9239,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 4,
                 "max_line_width": 76,
                 "duplicate_count": 0
@@ -7985,7 +9251,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "AD28-E8E2-4B9A-6790",
+              "stamp": "55F9-8A58-E6D7-B230",
               "children": []
             }
           ]
@@ -8009,6 +9275,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 71,
             "duplicate_count": 0
@@ -8017,7 +9287,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "37FF-6E24-1DC8-D40E",
+          "stamp": "B77D-4F86-5BBD-9BC3",
           "children": []
         }
       ]
@@ -8043,7 +9313,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "45C1-DB28-C288-E9E7",
+      "stamp": "5D84-FD71-6284-418D",
       "children": [
         {
           "kind": "function",
@@ -8064,6 +9334,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -8072,7 +9346,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "58DB-C9A4-FE2C-7561",
+          "stamp": "6848-B375-D691-BA4E",
           "children": []
         },
         {
@@ -8094,6 +9368,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 44,
             "duplicate_count": 0
@@ -8102,7 +9380,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7B1C-BAE7-47F6-CD4D",
+          "stamp": "6B8F-B653-E3C8-4E5A",
           "children": []
         },
         {
@@ -8124,6 +9402,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 74,
             "duplicate_count": 0
@@ -8132,7 +9414,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F13E-5CE6-BC09-4173",
+          "stamp": "785F-6D88-7281-ABE8",
           "children": []
         },
         {
@@ -8154,6 +9436,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 14,
             "max_line_width": 77,
             "duplicate_count": 0
@@ -8162,7 +9448,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1779-3EAF-C23F-E4E0",
+          "stamp": "D937-8F29-1C0A-DE6B",
           "children": []
         },
         {
@@ -8184,6 +9470,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -8204,7 +9494,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "3F04-8CD3-2EEF-9866",
+          "stamp": "B3CD-434A-7CFE-DC9D",
           "children": []
         },
         {
@@ -8226,6 +9516,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 4,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -8234,7 +9528,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "25E8-7334-522D-DAE7",
+          "stamp": "23DF-C50D-1204-696B",
           "children": []
         },
         {
@@ -8256,6 +9550,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 76,
             "duplicate_count": 0
@@ -8264,7 +9562,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E424-2433-43A2-8FC5",
+          "stamp": "57F6-59BC-977E-164F",
           "children": []
         },
         {
@@ -8286,6 +9584,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 12,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -8294,7 +9596,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9F76-B4A0-CF45-5A60",
+          "stamp": "3C44-C0A9-9083-8C91",
           "children": []
         }
       ]
@@ -8320,7 +9622,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "ED24-1B8C-3AE9-D600",
+      "stamp": "FE7B-FA3C-4CFF-E6E6",
       "children": [
         {
           "kind": "function",
@@ -8341,6 +9643,10 @@
             "return_count": 3,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 75,
             "duplicate_count": 0
@@ -8349,7 +9655,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AF28-E93F-8902-6C49",
+          "stamp": "CCD1-6297-9EBE-8157",
           "children": []
         },
         {
@@ -8371,6 +9677,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 70,
             "duplicate_count": 0
@@ -8379,7 +9689,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A64D-C946-0910-2BF6",
+          "stamp": "94CE-B322-2A20-EBEB",
           "children": []
         },
         {
@@ -8401,6 +9711,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 72,
             "duplicate_count": 0
@@ -8409,7 +9723,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2D93-5FD4-3E8D-CDEE",
+          "stamp": "02CE-4CC7-21AE-B541",
           "children": []
         },
         {
@@ -8431,6 +9745,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 8,
             "max_line_width": 65,
             "duplicate_count": 0
@@ -8439,7 +9757,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "95B2-439C-9686-59CD",
+          "stamp": "9F51-3C48-478E-AFAF",
           "children": []
         },
         {
@@ -8461,6 +9779,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 58,
             "duplicate_count": 0
@@ -8469,7 +9791,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7F92-BF87-2773-DF74",
+          "stamp": "39A6-74B9-B77A-54F2",
           "children": []
         }
       ]
@@ -8495,7 +9817,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4DE3-979E-1A90-9D8A",
+      "stamp": "F9A3-1BE3-3674-B7CD",
       "children": [
         {
           "kind": "function",
@@ -8516,6 +9838,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 3,
             "max_line_width": 45,
             "duplicate_count": 0
@@ -8524,7 +9850,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CB47-65D1-0E0D-F422",
+          "stamp": "F2C7-6861-1F03-F493",
           "children": []
         },
         {
@@ -8548,7 +9874,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B53C-EFD4-B8D3-B480",
+          "stamp": "156B-CADF-98F6-F5EB",
           "children": [
             {
               "kind": "function",
@@ -8569,6 +9895,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 5,
                 "max_line_width": 67,
                 "duplicate_count": 0
@@ -8577,7 +9907,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "90A6-CE21-6DBE-5542",
+              "stamp": "C3AD-51FB-7441-36F6",
               "children": []
             },
             {
@@ -8599,6 +9929,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 61,
                 "duplicate_count": 0
@@ -8607,7 +9941,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5750-51BA-F430-F3C0",
+              "stamp": "6A54-B533-3698-F897",
               "children": []
             },
             {
@@ -8629,6 +9963,10 @@
                 "return_count": 1,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 64,
                 "duplicate_count": 0
@@ -8637,7 +9975,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "42C6-9122-729F-FCB4",
+              "stamp": "F52A-21CC-1218-639C",
               "children": []
             },
             {
@@ -8659,6 +9997,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 3,
                 "max_line_width": 40,
                 "duplicate_count": 0
@@ -8667,7 +10009,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "38EE-D50D-F587-9B5A",
+              "stamp": "1B8D-3338-B244-4717",
               "children": []
             },
             {
@@ -8689,6 +10031,10 @@
                 "return_count": 0,
                 "bare_except_count": 0,
                 "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
                 "length_lines": 8,
                 "max_line_width": 70,
                 "duplicate_count": 0
@@ -8697,7 +10043,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C598-5FAF-BA36-8016",
+              "stamp": "9319-53EF-6FFE-B916",
               "children": []
             }
           ]
@@ -8721,6 +10067,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 7,
             "max_line_width": 69,
             "duplicate_count": 0
@@ -8729,7 +10079,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E1CC-3FF4-1948-3FFE",
+          "stamp": "6613-9FF8-0C76-4FB8",
           "children": []
         },
         {
@@ -8751,6 +10101,10 @@
             "return_count": 0,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 9,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -8759,7 +10113,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6081-B39F-5FAB-62AC",
+          "stamp": "99BC-691A-858D-1790",
           "children": []
         },
         {
@@ -8781,6 +10135,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 13,
             "max_line_width": 74,
             "duplicate_count": 0
@@ -8789,7 +10147,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E424-67E6-E4EC-F314",
+          "stamp": "2123-4529-7E9C-F164",
           "children": []
         },
         {
@@ -8811,6 +10169,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 11,
             "max_line_width": 73,
             "duplicate_count": 0
@@ -8819,7 +10181,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EECF-C573-F8F9-97FE",
+          "stamp": "89B1-1015-DE32-D31C",
           "children": []
         },
         {
@@ -8841,6 +10203,10 @@
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 5,
             "max_line_width": 70,
             "duplicate_count": 0
@@ -8849,7 +10215,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "76BA-7C7A-1684-272D",
+          "stamp": "3166-04D7-CA4F-53EC",
           "children": []
         },
         {
@@ -8871,6 +10237,10 @@
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
             "length_lines": 6,
             "max_line_width": 67,
             "duplicate_count": 0
@@ -8879,11 +10249,11 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D242-7421-13B7-7237",
+          "stamp": "8990-9591-0C9B-147A",
           "children": []
         }
       ]
     }
   ],
-  "certificate_id": "F214-7207-9B28-D9C5"
+  "certificate_id": "928F-3BFA-6250-F653"
 }

@@ -1,3 +1,4 @@
+# uses-cert: stamp-file GOLD 7420-7E90-FBED-AB1D
 """Analysis of other languages through lizard."""
 import re
 
@@ -6,23 +7,27 @@ import lizard
 from .. import suppressions
 from ..hashing import lines_digest
 from ..model import Entity
+from . import apimetrics
 from .text import max_width, module_entity
 
 SEPARATOR = re.compile(r"::|\.")
 MIN_DUPLICATE_LINES = 6
 
 
+# uses-cert: stamp GOLD 09D5-46B6-2840-166C
 def supports(path):
     """True when lizard has a reader for the file extension."""
     return lizard.get_reader_for(str(path)) is not None
 
 
+# uses-cert: stamp GOLD 9161-CA2F-B194-60EE
 def language_of(path):
     """Language name according to lizard (e.g. java, cpp, javascript)."""
     reader = lizard.get_reader_for(str(path))
     return reader.language_names[0] if reader else "unknown"
 
 
+# uses-cert: stamp GOLD 4FE3-1480-E2FF-3DBC
 def analyze(path, text, relpath):
     """Analyse a non-Python source and return the module element."""
     module = module_entity(text, relpath, language_of(path))
@@ -34,6 +39,7 @@ def analyze(path, text, relpath):
     return module
 
 
+# uses-cert: stamp GOLD 56F9-0F82-08BC-2EAA
 def _function(info, lines, module):
     """Function element from lizard's information."""
     span = lines[info.start_line - 1:info.end_line]
@@ -51,10 +57,12 @@ def _function(info, lines, module):
             "max_line_width": max_width(span),
         },
     )
+    entity.metrics.update(apimetrics.text_metrics(entity.name, span))
     entity.body_hash = _body_hash(span)
     return entity
 
 
+# uses-cert: stamp GOLD 2DA9-8F5F-44EE-13BF
 def _body_hash(span):
     """Fingerprint of a body on its non-blank lines without indentation,
     or "" when it is too short to count as duplication."""
@@ -64,6 +72,7 @@ def _body_hash(span):
     return lines_digest(lines)
 
 
+# uses-cert: stamp GOLD 7EB8-19C2-3BC5-FF23
 def _group_by_class(functions, module):
     """Group methods under classes derived from their qualified names."""
     classes, top = {}, []
@@ -77,6 +86,7 @@ def _group_by_class(functions, module):
                   for name, methods in classes.items()]
 
 
+# uses-cert: stamp GOLD 4E27-114E-9FA2-637D
 def _class(qualname, methods, module):
     """Synthetic class element rebuilt from its methods."""
     start = min(m.start_line for m in methods)
