@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C2EF-9B2E-209D-C66C
+# uses-cert: stamp-file GOLD 9E4A-5422-6CDE-85E7
 """Command line interface: certify, stamp, verify, check, rules."""
 import argparse
 import os
@@ -8,14 +8,14 @@ from pathlib import Path
 
 from . import __version__, certificate, certifier, config, rules, signing
 from . import authorization, guide, migration, rules_cache, stamper, verify
+from . import rules_gate
 from .check import check, empty_certificate
+from .constants import EXIT_FAILED, EXIT_OK, EXIT_USAGE
 from .init import init_project
 from .model import NOT_CERTIFIED
 from .reporters import FORMATS
 from .reporters.common import everything, with_violations
 from .reporters.console import summary
-
-EXIT_OK, EXIT_FAILED, EXIT_USAGE = 0, 1, 2
 
 
 # uses-cert: stamp GOLD F2A8-F4CA-930B-E291
@@ -85,12 +85,12 @@ def _add_verify(sub):
     cmd.set_defaults(handler=run_verify)
 
 
-# uses-cert: stamp GOLD 4DA2-DDB9-7A11-65F9
+# uses-cert: stamp GOLD 9CD5-5E67-C9D0-6DE4
 def _add_check(sub):
     """Arguments of the check command."""
     cmd = sub.add_parser(
         "check", help="fast build check of the sources against the JSON "
-                      "certificate (no rules needed)")
+                      "certificate and the current rules")
     cmd.add_argument("certificate", nargs="?",
                      help="certificate (default: the project's, "
                           f"{config.CERTIFICATE})")
@@ -98,9 +98,10 @@ def _add_check(sub):
     cmd.set_defaults(handler=run_check)
 
 
-# uses-cert: stamp GOLD DC8B-ADCD-CA8E-D33D
+# uses-cert: stamp GOLD 888A-6A2C-1FD0-8BD6
 def _check_options(cmd):
     """Options shared by check and authorize."""
+    cmd.add_argument("--rules", help="clone of uses-rules (or USES_RULES_PATH)")
     cmd.add_argument("--min-level", help="also require this level")
     cmd.add_argument("--config", help="project configuration file")
     cmd.add_argument("--key-file", help="secret key that signs the stamps "
@@ -364,10 +365,11 @@ def run_verify(args):
     return EXIT_OK if result.ok else EXIT_FAILED
 
 
-# uses-cert: stamp GOLD 32C1-B1A8-418A-063A
+# uses-cert: stamp GOLD 7DF4-8F94-74F0-2CCA
 def run_check(args):
     """Build check of the sources against the JSON certificate."""
-    return _check_certificate(_default_certificate(args), args)
+    path = _default_certificate(args)
+    return rules_gate.build_check(path, args, _check_certificate)
 
 
 # uses-cert: stamp GOLD 3D76-02D2-7E9B-A23E

@@ -4,7 +4,7 @@ inputs:
   mode:
     description: >
       certify (analyse with the rules and report) or check (fast check of
-      the sources against the committed certificate; no rules needed)
+      the sources against the committed certificate and the current rules)
     default: certify
   certificate:
     description: >
@@ -33,7 +33,7 @@ outputs:
 runs:
   using: composite
   steps:
-    - if: inputs.mode == 'certify'
+    - if: inputs.mode == 'certify' || inputs.mode == 'check'
       uses: actions/checkout@v4
       with:
         repository: manvalan/uses-rules
@@ -66,5 +66,5 @@ runs:
         USES_CERT_KEY: ${{ inputs.key }}
         CERTIFICATE: ${{ inputs.certificate }}
       run: |
-        uses-certifier check ${CERTIFICATE:+"$CERTIFICATE"} \
+        uses-certifier check ${CERTIFICATE:+"$CERTIFICATE"} --rules .uses-rules \
           ${MIN_LEVEL:+--min-level "$MIN_LEVEL"}

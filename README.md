@@ -121,7 +121,7 @@ check. See [CMake](#cmake-c-and-c).
 | `certify . --certificate --min-level L` | Also writes `certification/uses-certificate.json`; fails below level `L` |
 | `stamp PATH` | Writes or refreshes the inline stamps |
 | `verify PATH` | Checks that every inline stamp matches its code |
-| `check` | Build check: sources and stamps against the committed certificate; needs no rules |
+| `check` | Build check: sources and stamps against the committed certificate; also needs the current rules |
 | `authorize --reason R --by NAME [--expires DATE]` | Lets the files that fail `check` build (people only) |
 | `cmake-module` | Prints the path of the CMake module |
 | `init PATH [--min-level L] [--migration]` | Adds `.uses-certifier.yaml`, `AGENTS.md` and `CLAUDE.md` |
@@ -234,8 +234,11 @@ each code.
 
 ## Build check
 
-`uses-certifier check` compares the sources with the certificate without
-needing the rules. It fails when code changed after certification, when
+`uses-certifier check` compares the sources with the certificate. It also
+requires the current rules (`--rules`, `USES_RULES_PATH` or the fetched
+cache); if they changed since the certificate was issued it fails with
+exit code 3: run `certify` again. It fails when code changed after
+certification, when
 new code is not certified, when certified code disappeared, when an
 element is below the required level, or when the certificate was edited.
 When a source carries stamps, every stamp must also match the code
@@ -374,7 +377,7 @@ excludes paths, adjusts thresholds and sets the minimum level. See
 - uses: actions/checkout@v4
 - uses: actions/setup-python@v5
   with: {python-version: "3.12"}
-# Fast check of the committed certificate (no rules needed)
+# Fast check of the committed certificate (with the current rules)
 - uses: manvalan/uses-certifier@main
   with:
     mode: check
