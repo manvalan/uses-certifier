@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 12A0-5DCF-C461-C1BC
+# uses-cert: stamp-file GOLD FAC9-588D-3C8D-41D0
 """Analysis of other languages through lizard."""
 import re
 
@@ -27,7 +27,7 @@ def language_of(path):
     return reader.language_names[0] if reader else "unknown"
 
 
-# uses-cert: stamp GOLD 9475-0073-3CB0-FAEF
+# uses-cert: stamp GOLD C562-1E51-5174-DD12
 def analyze(path, text, relpath):
     """Analyse a non-Python source and return the module element."""
     module = module_entity(text, relpath, language_of(path))
@@ -39,12 +39,12 @@ def analyze(path, text, relpath):
         _count_magic_numbers(module, functions, lines)
     module.children = _group_by_class(functions, module)
     if module.language == "cpp":
-        _add_cpp_nesting(module, functions, text)
+        _add_cpp_metrics(module, functions, text)
     return module
 
 
-# uses-cert: stamp GOLD 2E1E-8404-3F77-A2E2
-def _add_cpp_nesting(module, functions, text):
+# uses-cert: stamp GOLD 291F-BC54-6A22-3DC1
+def _add_cpp_metrics(module, functions, text):
     """Add max_nesting to the C++ functions, measured on the syntax tree.
 
     A file with syntax errors gets no nesting metric: its tree is not
@@ -58,7 +58,17 @@ def _add_cpp_nesting(module, functions, text):
     for func in functions:
         node = _matching_node(nodes, func)
         if node is not None:
-            func.metrics["max_nesting"] = cppmetrics.max_nesting(node)
+            func.metrics.update(_node_metrics(node))
+
+
+# uses-cert: stamp GOLD 4625-DB37-09EF-5AEC
+def _node_metrics(node):
+    """Metrics of one C++ function measured on its syntax node."""
+    return {
+        "max_nesting": cppmetrics.max_nesting(node),
+        "return_count": cppmetrics.return_count(node),
+        "boolean_parameters": cppmetrics.boolean_parameters(node),
+    }
 
 
 # uses-cert: stamp GOLD A18E-D7DB-7DFD-3E4A

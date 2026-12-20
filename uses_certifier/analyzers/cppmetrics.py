@@ -1,16 +1,23 @@
-# uses-cert: stamp-file GOLD 3B64-16B4-14EB-1006
-"""Nesting metric of C++ functions, measured on the tree-sitter tree.
+# uses-cert: stamp-file GOLD 613D-BA42-92FB-06C6
+"""Metrics of C++ functions, measured on the tree-sitter tree.
 
-The rules mirror uses_certifier.analyzers.pymetrics.max_nesting. This
-module does not import tree_sitter: it only walks the nodes that
+The nesting rules mirror uses_certifier.analyzers.pymetrics.max_nesting;
+return_count and boolean_parameters mirror its return and bool counts.
+This module does not import tree_sitter: it only walks the nodes that
 cppsyntax provides.
 """
 from ..constants import (
     CPP_BLOCK_NODES,
+    CPP_BOOL_TEXT,
     CPP_CATCH_NODE,
+    CPP_FUNCTION_DECLARATOR,
     CPP_FUNCTION_NODE,
     CPP_IF_NODE,
+    CPP_OPAQUE_NODES,
     CPP_LOOP_NODES,
+    CPP_PARAMETER_NODES,
+    CPP_PLAIN_DECLARATORS,
+    CPP_RETURN_NODE,
     CPP_SWITCH_NODE,
     CPP_TRY_NODE,
 )
@@ -114,3 +121,69 @@ def _try_depth(node, depth):
                for child in node.children
                if child.type == CPP_CATCH_NODE]
     return max(_body_depth(body, depth) for body in bodies)
+
+
+# uses-cert: stamp GOLD 880F-8910-FA1B-8614
+def return_count(function):
+    """Number of return statements of a function definition node.
+
+    Returns inside lambdas and nested functions belong to them and are not
+    counted. co_return is a coroutine exit, not a return, and is not counted.
+    """
+    body = function.child_by_field_name("body")
+    return sum(1 for node in _own_nodes(body)
+               if node.type == CPP_RETURN_NODE)
+
+
+# uses-cert: stamp GOLD FC87-FDBB-BE76-D832
+def boolean_parameters(function):
+    """Number of parameters of a function definition node of type bool.
+
+    ``bool a``, ``const bool a`` and ``bool& a`` count. Pointers, arrays,
+    other types such as std::vector<bool>, and non-bool parameters with a
+    bool default (``int a = true``) do not count.
+    """
+    return sum(1 for node in _parameter_nodes(function) if _is_boolean(node))
+
+
+# uses-cert: stamp GOLD 8563-3CB2-87E5-4128
+def _own_nodes(root):
+    """Nodes under root, depth first, without entering opaque nodes."""
+    stack = [] if root is None else [root]
+    while stack:
+        node = stack.pop()
+        yield node
+        if node.type not in CPP_OPAQUE_NODES:
+            stack.extend(node.children)
+
+
+# uses-cert: stamp GOLD D8AA-ECC0-3D29-04ED
+def _parameter_nodes(function):
+    """Parameter declarations of the parameter list of the function."""
+    declarator = _function_declarator(function)
+    if declarator is None:
+        return []
+    parameters = declarator.child_by_field_name("parameters")
+    return [child for child in parameters.children
+            if child.type in CPP_PARAMETER_NODES]
+
+
+# uses-cert: stamp GOLD 071F-078C-5101-5CA7
+def _function_declarator(function):
+    """The function declarator, found through pointer or reference
+    declarators that wrap it, or None when there is none."""
+    node = function.child_by_field_name("declarator")
+    while node is not None and node.type != CPP_FUNCTION_DECLARATOR:
+        node = node.child_by_field_name("declarator")
+    return node
+
+
+# uses-cert: stamp GOLD A5FD-369D-190A-5ED5
+def _is_boolean(parameter):
+    """True for a parameter of plain type bool: not a pointer, an array or
+    a function."""
+    type_node = parameter.child_by_field_name("type")
+    declarator = parameter.child_by_field_name("declarator")
+    if type_node is None or type_node.text != CPP_BOOL_TEXT:
+        return False
+    return declarator is None or declarator.type in CPP_PLAIN_DECLARATORS

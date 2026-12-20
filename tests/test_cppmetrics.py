@@ -115,3 +115,73 @@ def test_agrees_with_lizard_nd_on_shapes_cpp():
                     for f in module.walk() if f.kind == "function"}
     assert ours_by_line == lizard_by_line
     assert sorted(ours_by_line.values()) == [0, 0, 0, 0, 0, 1, 3]
+
+
+RETURN_CASES = [
+    ("no_return", "void f() { x(); }", 0),
+    ("one_return", "int f() { return 1; }", 1),
+    ("three_returns",
+     "int f(int a) { if (a) { return 1; } if (a) { return 2; } return 3; }",
+     3),
+    ("lambda_return_ignored",
+     "int f() { auto g = [](){ return 1; }; return 0; }", 1),
+    ("co_return_not_counted", "Task f() { co_return 1; }", 0),
+]
+
+BOOLEAN_PARAMETER_CASES = [
+    ("bool_value", "void f(bool a) {}", 1),
+    ("const_bool", "void f(const bool a) {}", 1),
+    ("bool_reference", "void f(bool& a) {}", 1),
+    ("bool_default_false", "void f(bool flag = false) {}", 1),
+    ("int_default_true", "void f(int a = true) {}", 0),
+    ("bool_pointer", "void f(bool* p) {}", 0),
+    ("bool_array", "void f(bool a[2]) {}", 0),
+    ("vector_of_bool", "void f(std::vector<bool> v) {}", 0),
+    ("optional_of_bool", "void f(std::optional<bool> o) {}", 0),
+    ("two_bools", "void f(bool a, bool b) {}", 2),
+    ("bool_function_pointer", "void f(bool (*cb)(bool)) {}", 0),
+    ("bool_method_in_class", "class C { public: void m(bool a) {} };", 1),
+    ("bool_return_type_only", "bool f(int a) { return true; }", 0),
+]
+
+
+def _values(text, metric):
+    root = cppsyntax.parse(text).root
+    return [metric(node) for node in cppmetrics.function_nodes(root)]
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [(text, expected) for _, text, expected in RETURN_CASES],
+    ids=[name for name, _, _ in RETURN_CASES],
+)
+def test_return_count(text, expected):
+    assert _values(text, cppmetrics.return_count) == [expected]
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [(text, expected) for _, text, expected in BOOLEAN_PARAMETER_CASES],
+    ids=[name for name, _, _ in BOOLEAN_PARAMETER_CASES],
+)
+def test_boolean_parameters(text, expected):
+    values = _values(text, cppmetrics.boolean_parameters)
+    assert values == [expected]
+
+
+def test_shapes_cpp_return_and_boolean_counts_per_function():
+    path = FIXTURES / "shapes.cpp"
+    module = analyzers.analyze(path, path.read_text(encoding="utf-8"),
+                               "shapes.cpp")
+    actual = [(f.qualname, f.metrics["return_count"],
+               f.metrics["boolean_parameters"])
+              for f in module.walk() if f.kind == "function"]
+    assert actual == [
+        ("app_main", 0, 0),
+        ("geo::Shape::area", 1, 0),
+        ("geo::Shape::scale", 0, 0),
+        ("geo::Shape::write", 0, 0),
+        ("geo::Shape::write", 0, 0),
+        ("geo::is_valid", 2, 1),
+        ("geo::configure_pin", 0, 0),
+    ]
