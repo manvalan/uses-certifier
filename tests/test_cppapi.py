@@ -84,3 +84,101 @@ def test_error_prefixes_and_void_functions_are_constants():
         "esp_", "nvs_", "gpio_", "i2c_", "spi_", "uart_", "i2s_")
     assert "esp_restart" in constants.CPP_VOID_ERROR_PREFIX_FUNCTIONS
     assert "esp_wifi_stop" not in constants.CPP_VOID_ERROR_PREFIX_FUNCTIONS
+
+
+# mixes_command_and_query (micro-step 0.9, AD-002) ---------------------------
+
+def _mixes(source, fields):
+    """mixes_command_and_query of the single function defined by source."""
+    root = cppsyntax.parse(source).root
+    (node,) = cppmetrics.function_nodes(root)
+    return cppapi.mixes_command_and_query(node, frozenset(fields))
+
+
+@pytest.mark.parametrize("source", [
+    "class C { int n_; void set(int v) { n_ = v; } };",
+    "class C { int n_; int get() const { return n_; } };",
+    "class C { int n_; int get() { return n_; } };",
+    "class C { int n_; int peek() const { n_ = 1; return n_; } };",
+    "class C { int n_; esp_err_t set(int v) { n_ = v; return ESP_OK; } };",
+    "class C { int n_; std::expected<void, int> set(int v) { "
+    "n_ = v; return {}; } };",
+    "class C { int n_; ParseError set(int v) { n_ = v; return {}; } };",
+    "class C { int n_; C& operator=(const C& o) { n_ = o.n_; "
+    "return *this; } };",
+    "class C { int n_; C() { n_ = 0; } };",
+    "class C { int n_; int f() { int n_ = 0; n_ = 1; return n_; } };",
+], ids=[
+    "setter_void", "getter_const", "getter_plain", "const_writes_no_mutable",
+    "esp_err_setter", "expected_void_setter", "error_suffix_setter",
+    "assignment_operator_returns_this", "constructor",
+    "local_hides_field",
+])
+def test_command_or_query_only_is_not_mixed(source):
+    assert _mixes(source, {"n_"}) is False
+
+
+def test_increment_that_returns_the_new_value_mixes():
+    source = "class C { int n_; int next() { return ++n_; } };"
+    assert _mixes(source, {"n_"}) is True
+
+
+def test_bool_result_with_a_write_mixes():
+    source = "class C { int n_; bool bump() { n_++; return true; } };"
+    assert _mixes(source, {"n_"}) is True
+
+
+def test_write_through_this_mixes():
+    source = "class C { int n_; int next() { return ++this->n_; } };"
+    assert _mixes(source, set()) is True
+
+
+def test_mutable_member_written_in_const_method_mixes():
+    source = ("class C { mutable int c_; "
+              "int count() const { return ++c_; } };")
+    assert _mixes(source, {"c_"}) is True
+
+
+def test_out_of_line_method_that_writes_a_field_mixes():
+    source = "int C::next() { return ++n_; }"
+    assert _mixes(source, {"n_"}) is True
+
+
+# commented_code_lines (micro-step 0.9, CC-012) ------------------------------
+
+def _commented(text):
+    """commented_code_lines of a source text."""
+    root = cppsyntax.parse(text).root
+    return cppapi.commented_code_lines(root, text.encode("utf-8"))
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("// x = 1;", 1),
+    ("// return 0;", 1),
+    ("/* x = 1; */", 1),
+    ("/*\n * a = 1;\n * b = 2;\n */", 2),
+    ("// questo e' un commento", 0),
+    ("// Use the API; it is good", 0),
+    ("// x = 1", 0),
+    ("// int f() {", 0),
+    ("/// doc;", 0),
+    ("//! doc;", 0),
+    ("/** return x; */", 0),
+    ("// @code\n// int a = 1;\n// @endcode", 0),
+    ("// ```\n// int a = 1;\n// ```", 0),
+    ("// namespace foo }", 0),
+    ("// end of namespace foo }", 0),
+    ("// }", 0),
+])
+def test_commented_code_lines(text, expected):
+    assert _commented(text) == expected
+
+
+def test_const_method_returning_a_reference_is_const():
+    # Regression (micro-step 0.9): the declarator of a function that returns
+    # a reference is a reference_declarator that wraps the function declarator.
+    source = "class C { int n_; int& get() const { return n_; } };"
+    root = cppsyntax.parse(source).root
+    (node,) = cppmetrics.function_nodes(root)
+    assert cppmetrics.is_const_method(node) is True
+    assert cppmetrics.function_name(node) == "get"

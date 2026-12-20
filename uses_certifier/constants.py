@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C799-3577-8276-0655
+# uses-cert: stamp-file GOLD 2986-AF5D-9913-552C
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
@@ -178,3 +178,74 @@ CPP_VOID_ERROR_PREFIX_FUNCTIONS = frozenset({
     "esp_rom_software_reset_system",
     "esp_rom_install_uart_printf",
 })
+
+# C++ global state (micro-step 0.9): nodes and texts of declarations,
+# assignments and calls, and the scopes whose declarations are globals.
+CPP_TYPE_QUALIFIER_NODE = "type_qualifier"
+CPP_ASSIGNMENT_NODE = "assignment_expression"
+CPP_UPDATE_NODE = "update_expression"
+CPP_POINTER_DECLARATOR = "pointer_declarator"
+CPP_FIELD_IDENTIFIER_NODE = "field_identifier"
+CPP_ARGUMENT_FIELD = "argument"
+CPP_LEFT_FIELD = "left"
+CPP_FUNCTION_FIELD = "function"
+CPP_FIELD_NAME_FIELD = "field"
+CPP_TYPE_FIELD = "type"
+CPP_CONST_TEXT = b"const"
+CPP_CONSTEXPR_TEXT = b"constexpr"
+CPP_MUTABLE_TEXT = b"mutable"
+CPP_CONST_SPECIFIER_TEXTS = frozenset({CPP_CONST_TEXT, CPP_CONSTEXPR_TEXT})
+CPP_THIS_DEREF_TEXT = b"*this"
+# Member access and dereference: a write through these changes the object
+# that their argument names.
+CPP_ACCESS_NODES = frozenset({
+    "field_expression",
+    "subscript_expression",
+    "pointer_expression",
+})
+# Scopes whose declarations are file, namespace or extern variables.
+CPP_GLOBAL_SCOPE_NODES = frozenset({
+    "translation_unit",
+    "namespace_definition",
+    "linkage_specification",
+    "declaration_list",
+    "preproc_if",
+    "preproc_ifdef",
+    "preproc_else",
+    "preproc_elif",
+})
+# Methods of a global object that only read it: calling them is no write.
+CPP_READONLY_METHODS = frozenset({
+    "size", "empty", "begin", "end", "cbegin", "cend", "front", "back",
+    "at", "find", "count", "c_str", "data", "get", "load",
+})
+
+# C++ methods (micro-step 0.9, AD-002): return types that carry no value a
+# caller can use, and the operators that return *this by reference.
+CPP_STATUS_TYPES = frozenset({"esp_err_t", "esp_err", "err_t"})
+CPP_STATUS_SUFFIXES = ("Error", "Status")
+CPP_EXPECTED_VOID_PREFIX = "std::expected<void"
+CPP_OPERATOR_PREFIX = "operator"
+CPP_COMPARISON_OPERATORS = frozenset({
+    "operator==", "operator!=", "operator<=", "operator>=",
+})
+
+# C++ comments (micro-step 0.9, CC-012): markers of the code examples of
+# Doxygen and of Markdown, and the endings and prefixes of a code line.
+CPP_CODE_OPEN_MARKER = "@code"
+CPP_CODE_CLOSE_MARKER = "@endcode"
+CPP_CODE_FENCE = "```"
+CPP_CODE_LINE_ENDINGS = (";", "{", "}")
+CPP_NON_CODE_PREFIXES = ("namespace ", "end of ")
+
+# C++ overloads (micro-step 0.10): the signature of a definition is its
+# parameter types, normalised, then its const and ref-qualifiers.
+CPP_ELLIPSIS = "..."
+CPP_VOID_TYPE = "void"
+CPP_CONST_WORD = "const"
+CPP_REF_QUALIFIER_NODE = "ref_qualifier"
+CPP_ANGLE_OPEN = "<"
+CPP_ANGLE_CLOSE = ">"
+CPP_TOKEN_PATTERN = r"\w+|::|&&|\S"
+CPP_WORD_PATTERN = r"\w"
+CPP_DECLARATOR_MARKERS = "*&[]"

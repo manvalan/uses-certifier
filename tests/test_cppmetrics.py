@@ -80,8 +80,8 @@ def test_shapes_cpp_nesting_per_function():
     assert actual == [
         ("geo::Shape::area", 0),
         ("geo::Shape::scale", 3),
-        ("geo::Shape::write", 0),
-        ("geo::Shape::write", 0),
+        ("geo::Shape::write(int)", 0),
+        ("geo::Shape::write(const char*)", 0),
         ("geo::is_valid", 1),
         ("geo::configure_pin", 0),
         ("app_main", 0),
@@ -179,8 +179,8 @@ def test_shapes_cpp_return_and_boolean_counts_per_function():
     assert actual == [
         ("geo::Shape::area", 1, 0),
         ("geo::Shape::scale", 0, 0),
-        ("geo::Shape::write", 0, 0),
-        ("geo::Shape::write", 0, 0),
+        ("geo::Shape::write(int)", 0, 0),
+        ("geo::Shape::write(const char*)", 0, 0),
         ("geo::is_valid", 2, 1),
         ("geo::configure_pin", 0, 0),
         ("app_main", 0, 0),
@@ -279,8 +279,8 @@ def test_shapes_cpp_activated_objects_per_function():
     assert actual == [
         ("geo::Shape::area", 2),
         ("geo::Shape::scale", 4),
-        ("geo::Shape::write", 2),
-        ("geo::Shape::write", 1),
+        ("geo::Shape::write(int)", 2),
+        ("geo::Shape::write(const char*)", 1),
         ("geo::is_valid", 1),
         ("geo::configure_pin", 0),
         ("app_main", 0),
