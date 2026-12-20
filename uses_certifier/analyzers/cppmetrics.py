@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 613D-BA42-92FB-06C6
+# uses-cert: stamp-file GOLD F212-6E07-F3F1-DAF4
 """Metrics of C++ functions, measured on the tree-sitter tree.
 
 The nesting rules mirror uses_certifier.analyzers.pymetrics.max_nesting;
@@ -9,16 +9,24 @@ cppsyntax provides.
 from ..constants import (
     CPP_BLOCK_NODES,
     CPP_BOOL_TEXT,
+    CPP_CALL_NODE,
     CPP_CATCH_NODE,
+    CPP_DECLARATION_NODE,
+    CPP_FIELD_EXPRESSION,
     CPP_FUNCTION_DECLARATOR,
     CPP_FUNCTION_NODE,
+    CPP_IDENTIFIER_NODE,
     CPP_IF_NODE,
     CPP_OPAQUE_NODES,
     CPP_LOOP_NODES,
     CPP_PARAMETER_NODES,
     CPP_PLAIN_DECLARATORS,
+    CPP_RANGE_LOOP_NODE,
+    CPP_REFERENCE_DECLARATOR,
     CPP_RETURN_NODE,
+    CPP_STRUCTURED_BINDING_NODE,
     CPP_SWITCH_NODE,
+    CPP_THIS_NODE,
     CPP_TRY_NODE,
 )
 
@@ -187,3 +195,96 @@ def _is_boolean(parameter):
     if type_node is None or type_node.text != CPP_BOOL_TEXT:
         return False
     return declarator is None or declarator.type in CPP_PLAIN_DECLARATORS
+
+
+# uses-cert: stamp GOLD 85C4-C189-7BAA-822E
+def activated_objects(function):
+    """Number of distinct names a function activates.
+
+    Counts its parameters, every name declared in its body and the fields
+    used as this->field. Calls to this->method() do not count, and neither
+    do the names inside lambdas or nested functions, which are not walked.
+    """
+    body = function.child_by_field_name("body")
+    names = (_parameter_names(function) | _declared_names(body)
+             | _field_names(body))
+    return len(names)
+
+
+# uses-cert: stamp GOLD 333B-63EE-40F6-D638
+def _parameter_names(function):
+    """Names declared by the parameters; an unnamed parameter adds none."""
+    names = set()
+    for parameter in _parameter_nodes(function):
+        declarator = parameter.child_by_field_name("declarator")
+        names.update(_declarator_names(declarator))
+    return names
+
+
+# uses-cert: stamp GOLD 5EED-6DD5-990C-9A75
+def _declared_names(body):
+    """Names declared by the declarations of a body, outside lambdas."""
+    names = set()
+    for node in _own_nodes(body):
+        names.update(_declaration_names(node))
+    return names
+
+
+# uses-cert: stamp GOLD BD0C-C93C-2B7F-248F
+def _declaration_names(node):
+    """Names introduced by one declaration or range-for; none otherwise."""
+    if node.type == CPP_DECLARATION_NODE:
+        declarators = node.children_by_field_name("declarator")
+        return [name for declarator in declarators
+                for name in _declarator_names(declarator)]
+    if node.type == CPP_RANGE_LOOP_NODE:
+        return _declarator_names(node.child_by_field_name("declarator"))
+    return []
+
+
+# uses-cert: stamp GOLD 8B45-746D-BB12-EFA5
+def _declarator_names(node):
+    """Names declared by a declarator, through the wrappers around it."""
+    if node is None:
+        return []
+    if node.type == CPP_IDENTIFIER_NODE:
+        return [node.text.decode("utf-8")]
+    if node.type == CPP_STRUCTURED_BINDING_NODE:
+        return [child.text.decode("utf-8") for child in node.named_children
+                if child.type == CPP_IDENTIFIER_NODE]
+    return _declarator_names(_wrapped_declarator(node))
+
+
+# uses-cert: stamp GOLD 9B84-3D9C-CE21-3B3F
+def _wrapped_declarator(node):
+    """The declarator that a pointer, reference or function declarator
+    wraps. A reference declarator has no field name for it."""
+    if node.type == CPP_REFERENCE_DECLARATOR:
+        return node.named_children[0] if node.named_child_count else None
+    return node.child_by_field_name("declarator")
+
+
+# uses-cert: stamp GOLD DC1D-54C0-FFE7-1DD0
+def _field_names(body):
+    """The this->field accesses of a body, each name once."""
+    return {"this->" + node.child_by_field_name("field").text.decode("utf-8")
+            for node in _own_nodes(body) if _is_this_field(node)}
+
+
+# uses-cert: stamp GOLD 81BC-AE6B-E07D-380A
+def _is_this_field(node):
+    """True for a this->field access that is not the callee of a call."""
+    if node.type != CPP_FIELD_EXPRESSION:
+        return False
+    argument = node.child_by_field_name("argument")
+    if argument is None or argument.type != CPP_THIS_NODE:
+        return False
+    return not _is_callee(node)
+
+
+# uses-cert: stamp GOLD 10AF-A81D-08DD-39A8
+def _is_callee(node):
+    """True when the node is the function part of a call expression."""
+    parent = node.parent
+    return (parent is not None and parent.type == CPP_CALL_NODE
+            and parent.child_by_field_name("function") == node)

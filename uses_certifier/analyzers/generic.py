@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD FAC9-588D-3C8D-41D0
+# uses-cert: stamp-file GOLD C417-10B1-9DDC-6CF7
 """Analysis of other languages through lizard."""
 import re
 
@@ -61,13 +61,14 @@ def _add_cpp_metrics(module, functions, text):
             func.metrics.update(_node_metrics(node))
 
 
-# uses-cert: stamp GOLD 4625-DB37-09EF-5AEC
+# uses-cert: stamp GOLD B36D-9444-E043-76A4
 def _node_metrics(node):
     """Metrics of one C++ function measured on its syntax node."""
     return {
         "max_nesting": cppmetrics.max_nesting(node),
         "return_count": cppmetrics.return_count(node),
         "boolean_parameters": cppmetrics.boolean_parameters(node),
+        "activated_objects": cppmetrics.activated_objects(node),
     }
 
 

@@ -35,6 +35,7 @@ FUNCTION_KEYS = {
     "cyclomatic_complexity", "parameter_count", "length_lines",
     "max_line_width", "return_count", "boolean_parameters",
     "generic_name", "swallowed_errors", "magic_numbers", "max_nesting",
+    "activated_objects",
 }
 MODULE_KEYS = {"length_lines", "magic_numbers", "max_line_width",
                "todo_count"}

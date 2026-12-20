@@ -185,3 +185,67 @@ def test_shapes_cpp_return_and_boolean_counts_per_function():
         ("geo::is_valid", 2, 1),
         ("geo::configure_pin", 0, 0),
     ]
+
+
+ACTIVATED_OBJECT_CASES = [
+    ("empty_no_params", "void f() {}", 0),
+    ("two_params_one_local",
+     "void f(int a, int b) { int c = a + b; }", 3),
+    ("same_name_in_two_scopes",
+     "void f() { { int x = 1; } { int x = 2; } }", 1),
+    ("this_field_used_twice",
+     "class C { void f() { this->a = 1; g(this->a); } };", 1),
+    ("this_method_call_not_counted",
+     "class C { void f() { this->g(); } };", 0),
+    ("range_for_variable_counts",
+     "void f(std::vector<int> xs) { for (auto v : xs) {} }", 2),
+    ("if_initializer_counts", "void f() { if (int k = g(); k) {} }", 1),
+    ("for_initializer_counts",
+     "void f() { for (int i = 0; i < n; ++i) {} }", 1),
+    ("structured_binding_counts", "void f() { auto [u, v] = p; }", 2),
+    ("lambda_locals_not_counted",
+     "void f() { auto g = [](int a) { int b = a; }; }", 1),
+    ("unnamed_params_count_zero", "void f(int, bool) {}", 0),
+    ("pointer_and_reference_params",
+     "void f(int *p, bool &r) {}", 2),
+    ("pointer_local_counts", "void f() { int *q = nullptr; }", 1),
+    ("deref_this_field_not_counted",
+     "class C { void f() { (*this).a = 1; } };", 0),
+]
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [(text, expected) for _, text, expected in ACTIVATED_OBJECT_CASES],
+    ids=[name for name, _, _ in ACTIVATED_OBJECT_CASES],
+)
+def test_activated_objects(text, expected):
+    values = _values(text, cppmetrics.activated_objects)
+    assert values == [expected]
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="member names without this-> need the class declaration "
+           "(step 0.7)",
+)
+def test_activated_objects_of_out_of_line_member_is_one():
+    text = "int Foo::get() { return value_ + 1; }"
+    assert _values(text, cppmetrics.activated_objects) == [1]
+
+
+def test_shapes_cpp_activated_objects_per_function():
+    path = FIXTURES / "shapes.cpp"
+    module = analyzers.analyze(path, path.read_text(encoding="utf-8"),
+                               "shapes.cpp")
+    actual = [(f.qualname, f.metrics["activated_objects"])
+              for f in module.walk() if f.kind == "function"]
+    assert actual == [
+        ("app_main", 0),
+        ("geo::Shape::area", 0),
+        ("geo::Shape::scale", 2),
+        ("geo::Shape::write", 1),
+        ("geo::Shape::write", 1),
+        ("geo::is_valid", 1),
+        ("geo::configure_pin", 0),
+    ]

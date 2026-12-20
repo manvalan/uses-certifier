@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1D52-1C5F-6A83-2964
+# uses-cert: stamp-file GOLD 24A9-AAAE-84D3-AFB1
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
@@ -56,6 +56,15 @@ CPP_PARAMETER_NODES = frozenset({
 # Declarators that keep a parameter of plain type: a name or a reference.
 CPP_PLAIN_DECLARATORS = frozenset({"identifier", "reference_declarator"})
 CPP_BOOL_TEXT = b"bool"
+# Activated objects: declarations, identifiers and this->field accesses.
+CPP_DECLARATION_NODE = "declaration"
+CPP_RANGE_LOOP_NODE = "for_range_loop"
+CPP_IDENTIFIER_NODE = "identifier"
+CPP_STRUCTURED_BINDING_NODE = "structured_binding_declarator"
+CPP_REFERENCE_DECLARATOR = "reference_declarator"
+CPP_FIELD_EXPRESSION = "field_expression"
+CPP_CALL_NODE = "call_expression"
+CPP_THIS_NODE = "this"
 
 # C++ attribute macros of ESP-IDF: blanked before parsing, same length.
 ATTRIBUTE_MACROS = (
