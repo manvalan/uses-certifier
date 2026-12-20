@@ -1,9 +1,16 @@
-# uses-cert: stamp-file GOLD 5329-CD10-51E5-5E4E
+# uses-cert: stamp-file GOLD 72E0-1553-5BE5-D161
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
 of source where uses-rules CC-014 allows numeric literals.
 """
+
+# Exit codes of the command line; the build check reports a rules change
+# with its own code, apart from the plain failure.
+EXIT_OK, EXIT_FAILED, EXIT_USAGE = 0, 1, 2
+EXIT_RULES_CHANGED = 3
+# Certificates issued before this version may lack the rules digest.
+LEGACY_DIGEST_BEFORE = "0.7.0"
 
 # Scoring: points an element starts from before penalties.
 FULL_SCORE = 100

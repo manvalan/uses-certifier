@@ -1,11 +1,13 @@
-# uses-cert: stamp-file GOLD 95FD-A02F-4ABD-ED9F
+# uses-cert: stamp-file GOLD 71B2-2871-C5E5-E17E
 """Build-time check: do the sources match their certificate?
 
 The certificate is the JSON file and, when the project keeps them, the
 stamps written in the sources: both must match the current code. The
-check needs neither the rules nor a network: only the certificate, the
-sources and, for signed certificates, the key. Without the key the
-fingerprints are still compared, but the signatures cannot be checked.
+check also needs the current rules, whose digest must equal the one the
+certificate was issued with (see rules_check.py), and no network: the
+certificate, the sources, the rules and, for signed certificates, the key.
+Without the key the fingerprints are still compared, but the signatures
+cannot be checked.
 
 In migration mode only the files already certified at the required level
 are compared with the certificate; the others are reported as legacy.
