@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 706C-0FDC-AF77-F56B
+# uses-cert: stamp-file GOLD 2F01-16D9-A217-6A1D
 """Methods defined out of line in the sources paired with a header
 (micro-step 0.7C3).
 
@@ -19,7 +19,7 @@ from ..hashing import lines_digest
 from . import cppresolve, cppsyntax
 
 
-# uses-cert: stamp GOLD 90A6-A053-E198-1E1B
+# uses-cert: stamp GOLD C8FB-F990-8A96-F122
 @dataclass(frozen=True)
 class OutOfLineMethod:
     """A method defined in a source: where it starts, its cyclomatic
@@ -30,7 +30,7 @@ class OutOfLineMethod:
     source_hash: str
 
 
-# uses-cert: stamp GOLD FABA-FF75-636A-52CF
+# uses-cert: stamp GOLD 3939-33CE-36AB-5065
 def outofline_methods(class_qualname, header_path):
     """Methods defined out of line under a class of a header, taken from
     the sources that pair with the header, in path and line order."""
@@ -40,7 +40,7 @@ def outofline_methods(class_qualname, header_path):
     return methods
 
 
-# uses-cert: stamp GOLD 222C-EC2F-B11A-7D43
+# uses-cert: stamp GOLD AD44-8A2F-01BE-FD08
 def _methods_of_source(path, class_qualname):
     """Methods of one source defined under the class; none when the
     source cannot be read or does not parse."""
@@ -56,7 +56,7 @@ def _methods_of_source(path, class_qualname):
         key=lambda method: method.start_line)
 
 
-# uses-cert: stamp GOLD 3D83-832E-9631-3050
+# uses-cert: stamp GOLD 4C49-EBE6-DB7F-703B
 def _read_source(path):
     """Text of a source without its stamp lines, or None when unreadable."""
     try:
@@ -65,7 +65,7 @@ def _read_source(path):
         return None
 
 
-# uses-cert: stamp GOLD 6989-F561-EEB8-FFBE
+# uses-cert: stamp GOLD E207-D6A4-37BD-9445
 def _method(func, lines):
     """Out-of-line method of one lizard function, fingerprinted on its
     own lines."""
@@ -77,7 +77,7 @@ def _method(func, lines):
     )
 
 
-# uses-cert: stamp GOLD C5BC-2F02-A8FE-F107
+# uses-cert: stamp GOLD 7554-B281-3D33-3DF7
 def _owner(qualname):
     """Qualified name of the scope a function is defined in; empty when
     the function has none."""

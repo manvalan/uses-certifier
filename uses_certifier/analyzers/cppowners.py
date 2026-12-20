@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD DCD2-7513-2F22-FC5D
+# uses-cert: stamp-file GOLD 5661-098B-5775-91AC
 """Out-of-line C++ methods grouped under the class their header declares
 (micro-step 0.7C2).
 
@@ -17,7 +17,7 @@ from ..model import Entity
 from . import cppclasses, cppdocs, cppresolve, cppsyntax
 
 
-# uses-cert: stamp GOLD 40DC-931A-CADF-D05C
+# uses-cert: stamp GOLD 76CA-CC35-D982-5776
 @dataclass(frozen=True)
 class ClassDecl:
     """A class declared in a header: what the parser found and the
@@ -28,7 +28,7 @@ class ClassDecl:
     field_names: frozenset
 
 
-# uses-cert: stamp GOLD 6E7F-7A32-B8F9-EF3F
+# uses-cert: stamp GOLD 19B0-DA1D-D679-7A47
 def header_classes(path):
     """Classes declared in the header paired with a C++ source, by qualname.
 
@@ -43,7 +43,7 @@ def header_classes(path):
     return _declarations(header)
 
 
-# uses-cert: stamp GOLD 31C6-3A5E-814A-8535
+# uses-cert: stamp GOLD D655-4A0A-98FC-C4FA
 def _declarations(header):
     """Classes of a header file, by qualname; empty when it is unreadable
     or does not parse."""
@@ -63,7 +63,7 @@ def _declarations(header):
             for info in infos}
 
 
-# uses-cert: stamp GOLD E6D0-C991-789D-8C31
+# uses-cert: stamp GOLD A186-CDDA-B24E-4E9E
 def _declaration_digest(info, lines):
     """Fingerprint of the lines that declare a class in the header."""
     start = cppsyntax.declaration_start_row(info.node)
@@ -71,7 +71,7 @@ def _declaration_digest(info, lines):
     return lines_digest(lines[start - 1:end])
 
 
-# uses-cert: stamp GOLD 8BEA-3752-E69E-4001
+# uses-cert: stamp GOLD 8691-23C5-BF47-1E8A
 @dataclass(frozen=True)
 class CppSource:
     """A C++ source being analysed: its text, and the path that locates
@@ -81,7 +81,7 @@ class CppSource:
     path: object
 
 
-# uses-cert: stamp GOLD 96E4-71EE-5F12-3C46
+# uses-cert: stamp GOLD D0E0-D719-8994-4593
 def attach_methods(functions, declarations, module):
     """Split the functions of a source into the free ones and the class
     elements of the header classes they belong to.
@@ -93,7 +93,7 @@ def attach_methods(functions, declarations, module):
     return free, _owned_classes(groups, declarations, module)
 
 
-# uses-cert: stamp GOLD FADF-6882-EDF6-DFE5
+# uses-cert: stamp GOLD A1F3-77BF-8AF3-9C14
 def _group_by_owner(functions, declarations):
     """Free functions, and the functions grouped by the header class that
     owns them, by qualname."""
@@ -107,14 +107,14 @@ def _group_by_owner(functions, declarations):
     return free, groups
 
 
-# uses-cert: stamp GOLD E5E6-5C3A-6120-0F52
+# uses-cert: stamp GOLD 98AF-4387-CF0A-BEF1
 def _owned_classes(groups, declarations, module):
     """One class element for each header class that has methods here."""
     return [_class_element(methods, declarations[owner], module)
             for owner, methods in groups.items()]
 
 
-# uses-cert: stamp GOLD 92AA-ADA7-47E9-A398
+# uses-cert: stamp GOLD B1B9-0265-2B4F-022A
 def _owner(qualname):
     """Qualified name of the scope a function is defined in; empty when
     the function has none."""
@@ -122,7 +122,7 @@ def _owner(qualname):
     return head if separator else ""
 
 
-# uses-cert: stamp GOLD 99F9-057F-2693-F84C
+# uses-cert: stamp GOLD 303C-F5BA-5527-3DA4
 def _class_element(methods, decl, module):
     """Class element of a source for the methods of one header class.
 
@@ -146,7 +146,7 @@ def _class_element(methods, decl, module):
     )
 
 
-# uses-cert: stamp GOLD 0DA6-A04A-502C-37C4
+# uses-cert: stamp GOLD D36D-B0C6-BB60-A00C
 def owner_fields(declarations, qualname):
     """Data members of the header class that owns a function, found by the
     qualified name of the function; none when the owner is not a header

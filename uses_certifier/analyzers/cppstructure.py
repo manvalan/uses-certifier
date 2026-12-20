@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 793F-F702-1A17-25E2
+# uses-cert: stamp-file GOLD BD7F-234B-9E29-6DE3
 """Class elements of C++ modules, read on the syntax tree.
 
 Each class or struct with a body becomes an Entity of kind "class" whose
@@ -16,7 +16,7 @@ from ..model import Entity
 from . import cppclasses, cppdocs, cppowners, cppreverse, cppsyntax
 
 
-# uses-cert: stamp GOLD 8944-CCD8-430B-6377
+# uses-cert: stamp GOLD 5036-E78E-0077-C2F1
 def build_tree(module, functions, source):
     """Children of a C++ module: its class elements, each with the functions
     defined inside it, the class elements of the methods defined out of line
@@ -34,7 +34,7 @@ def build_tree(module, functions, source):
                   key=lambda entity: entity.first_line)
 
 
-# uses-cert: stamp GOLD B20C-EEAE-6319-56BC
+# uses-cert: stamp GOLD C496-5C7E-6124-3607
 def _add_outofline_methods(classes, path):
     """Under a header, fold in the methods that its sources define out of
     line; the other files keep their classes as they are."""
@@ -46,7 +46,7 @@ def _add_outofline_methods(classes, path):
             _fold_outofline(cls, methods)
 
 
-# uses-cert: stamp GOLD 448E-A2E7-DDE2-846B
+# uses-cert: stamp GOLD 8BD7-FC42-9D11-E4B7
 def _fold_outofline(cls, methods):
     """Add the complexity of out-of-line methods to a header class, and
     fingerprint the class with them, so that a change in a body reaches
@@ -57,7 +57,7 @@ def _fold_outofline(cls, methods):
         [cls.source_hash] + sorted(method.source_hash for method in methods))
 
 
-# uses-cert: stamp GOLD A340-7BBC-3749-7641
+# uses-cert: stamp GOLD A5E4-7319-90CA-B1A1
 def _class_elements(root, module, text):
     """Class elements of every class or struct with a body under root."""
     lines = text.splitlines()
@@ -65,7 +65,7 @@ def _class_elements(root, module, text):
     return [_class_entity(info, module, lines) for info in infos]
 
 
-# uses-cert: stamp GOLD 49C8-E49E-CA6B-9BC3
+# uses-cert: stamp GOLD 8235-96A9-9547-B3A3
 def _attach_functions(functions, classes):
     """Give each function to the innermost class that holds it; return the
     functions that no class holds."""
@@ -81,33 +81,33 @@ def _attach_functions(functions, classes):
     return free
 
 
-# uses-cert: stamp GOLD 7222-DA33-4A7F-3F5B
+# uses-cert: stamp GOLD 69E1-608D-E679-D300
 def _innermost(func, classes):
     """The class with the smallest line span that holds the function."""
     holders = [cls for cls in classes if _holds(cls, func)]
     return min(holders, key=_span, default=None)
 
 
-# uses-cert: stamp GOLD AA78-15C6-6A5A-378C
+# uses-cert: stamp GOLD 49D8-1E09-1006-4ED7
 def _holds(cls, func):
     """True when the function starts and ends inside the class lines."""
     return cls.start_line <= func.start_line and func.end_line <= cls.end_line
 
 
-# uses-cert: stamp GOLD BF47-2FC7-1077-84F6
+# uses-cert: stamp GOLD FC89-90BE-677F-155A
 def _span(cls):
     """Number of lines between the first and the last line of a class."""
     return cls.end_line - cls.start_line
 
 
-# uses-cert: stamp GOLD 4B01-86C0-F3B2-7557
+# uses-cert: stamp GOLD 8817-A690-F401-638E
 def _set_weighted_complexity(cls):
     """Sum of the cyclomatic complexity of the inline functions of a class."""
     cls.metrics["weighted_complexity"] = sum(
         child.metrics["cyclomatic_complexity"] for child in cls.children)
 
 
-# uses-cert: stamp GOLD 9C09-E20A-99FD-A5F5
+# uses-cert: stamp GOLD B876-8C71-D9DE-D471
 def _class_entity(info, module, lines):
     """Class element of one ClassInfo, measured on its declaration."""
     start = cppsyntax.declaration_start_row(info.node)

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 0218-CF87-0625-D264
+# uses-cert: stamp-file GOLD 58A0-138E-92BB-EDA8
 """Pairing of C++ headers and sources by file name and folder layout.
 
 Only the file system is consulted: no parsing. Two files pair when they
@@ -16,7 +16,7 @@ from ..constants import (
 )
 
 
-# uses-cert: stamp GOLD 4135-3AA3-3244-AE6B
+# uses-cert: stamp GOLD 03D2-6010-E025-DA3B
 def resolve_header(source_path, limit=None):
     """Return the header that pairs with a C++ source, or None.
 
@@ -36,7 +36,7 @@ def resolve_header(source_path, limit=None):
     return None
 
 
-# uses-cert: stamp GOLD C8A4-EA33-BF24-19F0
+# uses-cert: stamp GOLD 2EDC-D151-9B09-6349
 def resolve_sources(header_path):
     """Return the sources that pair with a C++ header, sorted.
 
@@ -51,19 +51,19 @@ def resolve_sources(header_path):
     return sorted(found)
 
 
-# uses-cert: stamp GOLD 28B1-1027-D9D7-11D8
+# uses-cert: stamp GOLD B084-6566-9F89-95E1
 def _bound(limit):
     """Resolved limit folder, or None when the search is not bounded."""
     return None if limit is None else Path(limit).resolve()
 
 
-# uses-cert: stamp GOLD B557-526B-82AA-E9BC
+# uses-cert: stamp GOLD 5CC5-80EC-1679-68CB
 def _is_within(folder, bound):
     """True when ``folder`` lies at or below ``bound`` (or there is none)."""
     return bound is None or folder == bound or bound in folder.parents
 
 
-# uses-cert: stamp GOLD 88D5-F77C-0F96-6236
+# uses-cert: stamp GOLD 5AC8-D211-ACC8-7270
 def _search_folders(folder, bound, name):
     """``folder``, then ``name`` folders of it and of its parents."""
     folders = [folder]
@@ -72,7 +72,7 @@ def _search_folders(folder, bound, name):
     return folders
 
 
-# uses-cert: stamp GOLD 6E60-3BD5-8CAF-206B
+# uses-cert: stamp GOLD 90D7-E82B-AB4F-F0AC
 def _ancestors(folder, bound):
     """``folder`` and its parents, up to the depth and the bound."""
     chain = []
@@ -85,7 +85,7 @@ def _ancestors(folder, bound):
     return chain
 
 
-# uses-cert: stamp GOLD 541A-BACA-DF5B-EF01
+# uses-cert: stamp GOLD 5D50-3BA2-ED8B-CAA9
 def _named_folders(base, name):
     """``base/name`` and its direct subfolders, sorted, if it exists."""
     folder = base / name
@@ -95,7 +95,7 @@ def _named_folders(base, name):
     return [folder, *subfolders]
 
 
-# uses-cert: stamp GOLD 3657-5599-726C-BD86
+# uses-cert: stamp GOLD 339F-34DA-2426-67FC
 def _named_files(folder, stem, suffixes):
     """Existing files ``folder/stem<suffix>``, in the order of suffixes."""
     candidates = (folder / (stem + suffix) for suffix in suffixes)

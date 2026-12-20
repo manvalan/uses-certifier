@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 0691-6428-3874-B91A
+# uses-cert: stamp-file GOLD C603-B88C-DA65-9B87
 """Analysis of other languages through lizard."""
 import re
 from dataclasses import dataclass
@@ -17,7 +17,7 @@ from .text import max_width, module_entity
 SEPARATOR = re.compile(r"::|\.")
 
 
-# uses-cert: stamp GOLD 99C8-B138-A0E5-D41C
+# uses-cert: stamp GOLD 2088-3461-4418-E19C
 @dataclass(frozen=True)
 class _CppFile:
     """A C++ source measured for its functions: the bytes of its text, the
@@ -29,20 +29,20 @@ class _CppFile:
     global_names: list
 
 
-# uses-cert: stamp GOLD 2C65-DBA7-69F0-75A3
+# uses-cert: stamp GOLD 5BE5-92E1-C849-90BC
 def supports(path):
     """True when lizard has a reader for the file extension."""
     return lizard.get_reader_for(str(path)) is not None
 
 
-# uses-cert: stamp GOLD 6316-AFBF-38D5-BF99
+# uses-cert: stamp GOLD 3162-0172-FC9C-E167
 def language_of(path):
     """Language name according to lizard (e.g. java, cpp, javascript)."""
     reader = lizard.get_reader_for(str(path))
     return reader.language_names[0] if reader else "unknown"
 
 
-# uses-cert: stamp GOLD 27FF-626E-EE52-1C35
+# uses-cert: stamp GOLD F73B-6B16-38E3-4240
 def analyze(path, text, relpath):
     """Analyse a non-Python source and return the module element."""
     module = module_entity(text, relpath, language_of(path))
@@ -60,14 +60,14 @@ def analyze(path, text, relpath):
     return module
 
 
-# uses-cert: stamp GOLD DCD2-6E09-08D5-7C1E
+# uses-cert: stamp GOLD 3088-7EA4-6D5A-99EC
 def _attach_cpp(module, functions, source):
     """Class elements and measured functions of a C++ module."""
     module.children = cppstructure.build_tree(module, functions, source)
     _add_cpp_metrics(module, functions, source)
 
 
-# uses-cert: stamp GOLD 9E97-0D4F-560B-A09F
+# uses-cert: stamp GOLD EF4C-E81D-C838-08C9
 def _name_cpp_overloads(module, text):
     """Name the C++ overloads by their parameter types.
 
@@ -84,7 +84,7 @@ def _name_cpp_overloads(module, text):
     cppidentity.name_overloads(pairs)
 
 
-# uses-cert: stamp GOLD 3E03-DF92-B677-299A
+# uses-cert: stamp GOLD D2AB-BA46-818D-3139
 def _signature_for(entity, nodes, source):
     """Signature of a function entity, or None when no node matches it."""
     node = _matching_node(nodes, entity)
@@ -93,7 +93,7 @@ def _signature_for(entity, nodes, source):
     return cppidentity.signature_of(node, source)
 
 
-# uses-cert: stamp GOLD 6287-A21A-80A6-478B
+# uses-cert: stamp GOLD 33C7-8D65-203A-6FD4
 def _add_cpp_metrics(module, functions, source):
     """Add max_nesting to the C++ functions, measured on the syntax tree.
 
@@ -111,14 +111,14 @@ def _add_cpp_metrics(module, functions, source):
     _measure_functions(functions, syntax.root, cpp_file)
 
 
-# uses-cert: stamp GOLD 9AF0-5FEB-C431-E47E
+# uses-cert: stamp GOLD 1098-AD1C-A6DE-2EA9
 def _cpp_file(source, global_names):
     """The bytes, path, header classes and mutable globals of a C++ source."""
     return _CppFile(source.text.encode("utf-8"), source.path,
                     cppowners.header_classes(source.path), global_names)
 
 
-# uses-cert: stamp GOLD C997-1419-6715-F8EF
+# uses-cert: stamp GOLD B068-6C65-C7DC-FF84
 def _measure_functions(functions, root, cpp_file):
     """Add the syntax metrics to each function that has a syntax node."""
     nodes = cppmetrics.function_nodes(root)
@@ -129,7 +129,7 @@ def _measure_functions(functions, root, cpp_file):
             func.metrics.update(_node_metrics(node, cpp_file, fields))
 
 
-# uses-cert: stamp GOLD 651B-B4BA-FCE8-FFF4
+# uses-cert: stamp GOLD A050-8A0C-D383-FD9D
 def _node_metrics(node, cpp_file, fields):
     """Metrics of one C++ function measured on its syntax node.
 
@@ -152,7 +152,7 @@ def _node_metrics(node, cpp_file, fields):
     }
 
 
-# uses-cert: stamp GOLD E1F0-AB38-C2DC-8D34
+# uses-cert: stamp GOLD 441F-BA9C-3BDA-E2D6
 def _fields_of(node, qualname, cpp_file):
     """Data members a C++ function can use: those of the class that holds
     it, or for an out-of-line definition those of its owner in the header."""
@@ -162,7 +162,7 @@ def _fields_of(node, qualname, cpp_file):
     return cppowners.owner_fields(cpp_file.declarations, qualname)
 
 
-# uses-cert: stamp GOLD A18E-D7DB-7DFD-3E4A
+# uses-cert: stamp GOLD 98A8-7F77-FB0E-2A90
 def _matching_node(nodes, func):
     """The syntax node of a lizard function, or None when not found.
 
@@ -179,7 +179,7 @@ def _matching_node(nodes, func):
                default=None)
 
 
-# uses-cert: stamp GOLD 7AB2-4517-DE7C-4AE9
+# uses-cert: stamp GOLD EB76-2F26-DB84-E3E7
 def _function(info, lines, module):
     """Function element from lizard's information."""
     span = lines[info.start_line - 1:info.end_line]
@@ -202,7 +202,7 @@ def _function(info, lines, module):
     return entity
 
 
-# uses-cert: stamp GOLD 7DF0-30DC-E401-AEF1
+# uses-cert: stamp GOLD 061D-AB29-D54D-05D9
 def _count_magic_numbers(module, functions, lines):
     """Magic numbers of every function and of the rest of the file."""
     for func in functions:
@@ -212,7 +212,7 @@ def _count_magic_numbers(module, functions, lines):
         lines, [(f.start_line, f.end_line) for f in functions])
 
 
-# uses-cert: stamp GOLD F6E6-FC9C-C5FC-4323
+# uses-cert: stamp GOLD EB95-E82E-635E-8E5D
 def _body_hash(span):
     """Fingerprint of a body on its non-blank lines without indentation,
     or "" when it is too short to count as duplication."""
@@ -222,7 +222,7 @@ def _body_hash(span):
     return lines_digest(lines)
 
 
-# uses-cert: stamp GOLD EE92-367D-B153-C5F8
+# uses-cert: stamp GOLD AEC2-39D0-82A5-3C90
 def _group_by_class(functions, module):
     """Group methods under classes derived from their qualified names."""
     classes, top = {}, []
@@ -236,7 +236,7 @@ def _group_by_class(functions, module):
                   for name, methods in classes.items()]
 
 
-# uses-cert: stamp GOLD 815F-AC7C-6E2E-630A
+# uses-cert: stamp GOLD 83ED-A4A4-FAB1-A039
 def _class(qualname, methods, module):
     """Synthetic class element rebuilt from its methods."""
     start = min(m.start_line for m in methods)
