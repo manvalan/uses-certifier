@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F212-6E07-F3F1-DAF4
+# uses-cert: stamp-file GOLD 086B-9BB0-C0C4-0869
 """Metrics of C++ functions, measured on the tree-sitter tree.
 
 The nesting rules mirror uses_certifier.analyzers.pymetrics.max_nesting;
@@ -71,20 +71,22 @@ def max_nesting(function):
     return _depth_of(function.child_by_field_name("body"), 0)
 
 
-# uses-cert: stamp GOLD F8FD-F14A-7256-B866
+# uses-cert: stamp GOLD E4D3-D142-7B30-1853
 def _depth_of(node, depth):
     """Deepest depth reached by a statement that sits at depth."""
     if node is None:
         return depth
     if node.type == CPP_IF_NODE:
-        return _if_depth(node, depth)
-    if node.type == CPP_TRY_NODE:
-        return _try_depth(node, depth)
-    if node.type in CPP_LOOP_NODES or node.type == CPP_SWITCH_NODE:
-        return _body_depth(node.child_by_field_name("body"), depth)
-    if node.type in CPP_BLOCK_NODES:
-        return _children_depth(node, depth)
-    return depth
+        deepest = _if_depth(node, depth)
+    elif node.type == CPP_TRY_NODE:
+        deepest = _try_depth(node, depth)
+    elif node.type in CPP_LOOP_NODES or node.type == CPP_SWITCH_NODE:
+        deepest = _body_depth(node.child_by_field_name("body"), depth)
+    elif node.type in CPP_BLOCK_NODES:
+        deepest = _children_depth(node, depth)
+    else:
+        deepest = depth
+    return deepest
 
 
 # uses-cert: stamp GOLD D575-9296-397E-9A78
