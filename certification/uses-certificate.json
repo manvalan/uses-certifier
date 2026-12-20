@@ -2,7 +2,7 @@
   "format": 3,
   "certifier": {
     "name": "uses-certifier",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "root": "..",
   "signed": false,
@@ -42,7 +42,7 @@
         2,
         5
       ],
-      "sha256": "0234ae85bbb850a756f3fb13cc3ea026b402e741bc5be0df7ad2f7a5021c83b9",
+      "sha256": "cb80b7385b272801d75b01cd074bb1aadc6f76a6134bf65352effb1f52e7fb30",
       "metrics": {
         "length_lines": 4,
         "max_line_width": 70,
@@ -55,7 +55,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4046-9C5B-7A2A-3CD8",
+      "stamp": "AF1D-3E01-7F84-31CE",
       "children": []
     },
     {
@@ -562,7 +562,7 @@
       "language": "python",
       "lines": [
         2,
-        316
+        336
       ],
       "sha256": "3b236f71ef3436b839281151d2ab1b8b5449d3e54e5aff36f5de5b983f87f102",
       "metrics": {
@@ -795,8 +795,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            124,
-            132
+            125,
+            133
           ],
           "sha256": "b60b92f38fa1c6641f7ef2f1ac34d9e948faff2e56ef64c035edbe14642e4834",
           "metrics": {
@@ -830,8 +830,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            135,
-            141
+            137,
+            143
           ],
           "sha256": "4badc346265d092c34f7c9d1d65d76684796a2a34b905e8f3014394715394f5a",
           "metrics": {
@@ -865,8 +865,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            144,
-            150
+            147,
+            153
           ],
           "sha256": "a1da186abd02e50c77f757651cea70602590162dd4e969d3ead54f1b2c6370f9",
           "metrics": {
@@ -900,8 +900,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            153,
-            159
+            157,
+            163
           ],
           "sha256": "ae8795b75cc223a5cefa0f044218a75e55c62d82f7d6f08517dff915b7aa3926",
           "metrics": {
@@ -935,8 +935,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            162,
-            168
+            167,
+            173
           ],
           "sha256": "357a2a1061fd6dcaac53f14ec3d4f4c8040b3c246fbdd892e2a034f1df714a1a",
           "metrics": {
@@ -970,8 +970,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            171,
-            177
+            177,
+            183
           ],
           "sha256": "d93dbd7b964927bf7cba0133ec07c5c97fbc01fa326dc3abcda56fba10ebb8a2",
           "metrics": {
@@ -1005,8 +1005,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            180,
-            187
+            187,
+            194
           ],
           "sha256": "b86e8be32fa0db532e4d30077e91da97e46649ee96d8a3024f77d7cb88279793",
           "metrics": {
@@ -1040,8 +1040,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            190,
-            198
+            198,
+            206
           ],
           "sha256": "4efb8173330568cf84da0d6928bc9c3736474530f0cc196863b7ecc67e78659a",
           "metrics": {
@@ -1075,8 +1075,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            201,
-            212
+            210,
+            221
           ],
           "sha256": "27762a3c2932984c00ee61092a429b51e71552dadf3f5e1be7f1599d1479844d",
           "metrics": {
@@ -1110,8 +1110,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            215,
-            220
+            225,
+            230
           ],
           "sha256": "401804ebd863e39a562df4f3eda299a576ab5e89ef4cf84890742f99699aa62b",
           "metrics": {
@@ -1145,8 +1145,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            223,
-            232
+            234,
+            243
           ],
           "sha256": "1e911346c7951ba12a208b791674c2a6ff1604dd2eb7a45fb9086c7931312c2c",
           "metrics": {
@@ -1180,8 +1180,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            235,
-            240
+            247,
+            252
           ],
           "sha256": "8851a889a326ba96b653cd0c829f0e4009b7e135d6acae21b08f6a898422d5e1",
           "metrics": {
@@ -1215,8 +1215,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            243,
-            247
+            256,
+            260
           ],
           "sha256": "d68310e96593c45afaca1915ef4ea4d4bf508388c0a4d55c039b3703187a917b",
           "metrics": {
@@ -1250,8 +1250,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            250,
-            264
+            264,
+            278
           ],
           "sha256": "a91b0c15a5708fbfd61ea51a4ecd9d5f4ea534d93059fd76d032a5f4beee6b63",
           "metrics": {
@@ -1285,8 +1285,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            267,
-            271
+            282,
+            286
           ],
           "sha256": "40fbfe49d5f575deb5204103e59a5398c4876ed98119595c5591c9498a4d6148",
           "metrics": {
@@ -1320,8 +1320,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            274,
-            280
+            290,
+            296
           ],
           "sha256": "3a0536d8c72d58c0967cb6c7200ed8c09822f5c3dbab93a9e73fa3c8924a9f77",
           "metrics": {
@@ -1355,8 +1355,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            283,
-            292
+            300,
+            309
           ],
           "sha256": "8f362f0300e7a91ed80053dd6895769684a0b9594bfd439e92ee17bf3e669ff8",
           "metrics": {
@@ -1390,8 +1390,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            295,
-            298
+            313,
+            316
           ],
           "sha256": "c5ae060f1edb90c06c1372e84c8539b774ddbd45eed5c92d3bdd3c0a009ea7ca",
           "metrics": {
@@ -1425,8 +1425,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            301,
-            308
+            320,
+            327
           ],
           "sha256": "b50bfda1dac030610eacb043668037015a07397198bf0042c5d007748a439d33",
           "metrics": {
@@ -1460,8 +1460,8 @@
           "path": "uses_certifier/analyzers/cppapi.py",
           "language": "python",
           "lines": [
-            311,
-            316
+            331,
+            336
           ],
           "sha256": "e98f22b97d5093174e757f2a16dc204f3dd6d64dd9ca550a34567e82a55ba521",
           "metrics": {
@@ -2833,8 +2833,8 @@
       "path": "uses_certifier/analyzers/cppglobals.py",
       "language": "python",
       "lines": [
-        1,
-        181
+        2,
+        197
       ],
       "sha256": "683793dd69dbcb38bf8c46d5060c8da5f47688c0a31f0af12f671c4f371ac89a",
       "metrics": {
@@ -2857,8 +2857,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            37,
-            44
+            39,
+            46
           ],
           "sha256": "0d9469756bd01c26d1d4ddde37a98ffaa7165b14561363782f3aec7aaf0cf654",
           "metrics": {
@@ -2892,8 +2892,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            47,
-            54
+            50,
+            57
           ],
           "sha256": "052fd10a9f8fb3939d858f73172af15ec428c716e8c507eaf5cbf14c61893f1d",
           "metrics": {
@@ -2927,8 +2927,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            57,
-            69
+            61,
+            73
           ],
           "sha256": "d56c295b079ce74d7916d0753922f734764729c26b868c9430a0cd07d3ec38bc",
           "metrics": {
@@ -2962,8 +2962,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            72,
-            82
+            77,
+            87
           ],
           "sha256": "c78b27c21a60824a0d2387ce9f3c727c5a082fe43d027c325c4d4e9f6c1e82aa",
           "metrics": {
@@ -2997,8 +2997,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            85,
-            92
+            91,
+            98
           ],
           "sha256": "e4cf3f7b3ee001a75531243a9e7b7e3f4b7085ac25c2686f1404ec676b6c6bfc",
           "metrics": {
@@ -3032,8 +3032,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            95,
-            100
+            102,
+            107
           ],
           "sha256": "e70506811b426cf5975abb701c278540260a9cd79560dc7429adb5ea8f894586",
           "metrics": {
@@ -3067,8 +3067,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            103,
-            112
+            111,
+            120
           ],
           "sha256": "62f21fd8b31c3133df5b6a31c6a170ed0218605170a49205329546081aa2fba9",
           "metrics": {
@@ -3102,8 +3102,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            115,
-            117
+            124,
+            126
           ],
           "sha256": "914407f0688bf450f9c13ef66801bb245b6d4f8952deec13084673ca54501d91",
           "metrics": {
@@ -3137,8 +3137,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            120,
-            124
+            130,
+            134
           ],
           "sha256": "049424200fe603185a2b9ddf8c52577a63ab5a1c8c923b17ad47c4afceb5b7bf",
           "metrics": {
@@ -3172,8 +3172,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            127,
-            132
+            138,
+            143
           ],
           "sha256": "e7f9f9a31189a8e90ef97eb4cc03062e7b9a8d1ced681bb7ebbf4d5fed6f2c62",
           "metrics": {
@@ -3207,8 +3207,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            135,
-            143
+            147,
+            155
           ],
           "sha256": "a956a34c9a2849154e4a786b961dd417e296c309e2f9b439a13b9a8240a271ad",
           "metrics": {
@@ -3242,8 +3242,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            146,
-            153
+            159,
+            166
           ],
           "sha256": "80ee846dc515907ab72c2b5af786ea00a125fd2469e81cd4e87dcf2b92888049",
           "metrics": {
@@ -3277,8 +3277,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            156,
-            167
+            170,
+            181
           ],
           "sha256": "c4edbf46040773bb763a676327e611ab5743f7e7ffa5e4689de692b10f37ea99",
           "metrics": {
@@ -3312,8 +3312,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            170,
-            174
+            185,
+            189
           ],
           "sha256": "80f10465fdfe372c858fe038bea04fea08d552b243f545a5eb15e8289b96960b",
           "metrics": {
@@ -3347,8 +3347,8 @@
           "path": "uses_certifier/analyzers/cppglobals.py",
           "language": "python",
           "lines": [
-            177,
-            181
+            193,
+            197
           ],
           "sha256": "77a30c4e77d5b065d0c21173d2bd78e15c34459ee480d4db2da21a0261094bfd",
           "metrics": {
@@ -3384,8 +3384,8 @@
       "path": "uses_certifier/analyzers/cppidentity.py",
       "language": "python",
       "lines": [
-        1,
-        159
+        2,
+        174
       ],
       "sha256": "4a30e1e5dd970a5623b5362cbf37bb8751e4aa3cf7c50b6245b84942da9a0e9f",
       "metrics": {
@@ -3408,8 +3408,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            32,
-            43
+            34,
+            45
           ],
           "sha256": "43585c76d2153eccbdf29b0018ca393e3ec33ebfa423f7f26b632c1793aacb57",
           "metrics": {
@@ -3443,8 +3443,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            46,
-            59
+            49,
+            62
           ],
           "sha256": "ce8d77cae327bc2167a469aebe057219c4124025d31533bab54231666acf981a",
           "metrics": {
@@ -3478,8 +3478,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            62,
-            68
+            66,
+            72
           ],
           "sha256": "adfef48d8e825e6bd61c4121f1cb5dd70bbae8bb99c32f67c77485945577033f",
           "metrics": {
@@ -3513,8 +3513,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            71,
-            73
+            76,
+            78
           ],
           "sha256": "34c5c0e4f01c3b67a7bf909a9e57a73cb10f2e0c6da5aa66660ed740fa5897e3",
           "metrics": {
@@ -3548,8 +3548,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            76,
-            82
+            82,
+            88
           ],
           "sha256": "8992fe36d013d6ecd576ec3483a3db562aaf0e6b2c2b3d29f43803d0a53d2f94",
           "metrics": {
@@ -3583,8 +3583,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            85,
-            92
+            92,
+            99
           ],
           "sha256": "220be9fdf48264c560c53e7c1fde694809d475c1c4369929f061a2367830f711",
           "metrics": {
@@ -3618,8 +3618,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            95,
-            103
+            103,
+            111
           ],
           "sha256": "bac12a96e45d3cf7586ca03661497257102316abd55ddcacac3fd4ce5534092d",
           "metrics": {
@@ -3653,8 +3653,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            106,
-            109
+            115,
+            118
           ],
           "sha256": "85a2434ac1637cc9f8b83d47df40eeb7991523b097dc937ecdb0a3211cc4cca1",
           "metrics": {
@@ -3688,8 +3688,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            112,
-            121
+            122,
+            131
           ],
           "sha256": "91951d6c533883170d881bddf3084c229d5fc5eefb4bec2373bd5918ed2ef9c2",
           "metrics": {
@@ -3723,8 +3723,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            124,
-            130
+            135,
+            141
           ],
           "sha256": "944328eae779dd46845a8a7bdcc2c0b2cc3a30681b8cdf8de7a7967629073db2",
           "metrics": {
@@ -3758,8 +3758,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            133,
-            139
+            145,
+            151
           ],
           "sha256": "5953189885eb43d1de375f1df627f290fee1e50a072411206fdb14e16970218c",
           "metrics": {
@@ -3793,8 +3793,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            142,
-            144
+            155,
+            157
           ],
           "sha256": "367f01e4860b5bc4eace5898c90c0afc113b193893ee3f579cf5b132549e6ed6",
           "metrics": {
@@ -3828,8 +3828,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            147,
-            151
+            161,
+            165
           ],
           "sha256": "3555477d69f9604fe4bf71a5acd184c3ff45d0299b105ddc4bbdcc063ca88d17",
           "metrics": {
@@ -3863,8 +3863,8 @@
           "path": "uses_certifier/analyzers/cppidentity.py",
           "language": "python",
           "lines": [
-            154,
-            159
+            169,
+            174
           ],
           "sha256": "0f96ae3de8f6f3a50ff77ce17bd822b45798704aba4ac5f583606df668c024d1",
           "metrics": {
@@ -3901,7 +3901,7 @@
       "language": "python",
       "lines": [
         2,
-        342
+        345
       ],
       "sha256": "c542338d2c486cd51cd774ca75e3b9a66896259e52def6629c1126091530ad08",
       "metrics": {
@@ -4799,8 +4799,8 @@
           "path": "uses_certifier/analyzers/cppmetrics.py",
           "language": "python",
           "lines": [
-            320,
-            324
+            321,
+            325
           ],
           "sha256": "7bb6988d61d1d2313f50c90780642a2fe5a28aeae60ecd783e30b6e7392beebe",
           "metrics": {
@@ -4834,8 +4834,8 @@
           "path": "uses_certifier/analyzers/cppmetrics.py",
           "language": "python",
           "lines": [
-            327,
-            333
+            329,
+            335
           ],
           "sha256": "faf87b4af6ff20f8909c6d5fdc2c72b0b53348dc1bdabbce3a55baeaa8c361ca",
           "metrics": {
@@ -4869,8 +4869,8 @@
           "path": "uses_certifier/analyzers/cppmetrics.py",
           "language": "python",
           "lines": [
-            336,
-            342
+            339,
+            345
           ],
           "sha256": "58d3a1885043be0f0884db11ee48fb594aee3d4fccfd84493e06e8f432fd82de",
           "metrics": {
@@ -6533,7 +6533,7 @@
       "language": "python",
       "lines": [
         2,
-        254
+        256
       ],
       "sha256": "e93b675e52a4ff7aeaf1dbbc2dc85f17457a5e4d1e63a2f57c60eba54f0c79a5",
       "metrics": {
@@ -6720,8 +6720,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            70,
-            83
+            71,
+            84
           ],
           "sha256": "9853dc6a7c4986278ee95c6cc9981350becda1ef6ee87e973ec607e22d577a4b",
           "metrics": {
@@ -6755,8 +6755,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            86,
-            91
+            88,
+            93
           ],
           "sha256": "ce0bf3df70bf32b52fdafb12c2282c087611865f38447257f8fa9de280d7ccd1",
           "metrics": {
@@ -6790,8 +6790,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            95,
-            109
+            97,
+            111
           ],
           "sha256": "1a3aaf0f26f417b6117894eea4b3944d9a2b32add68403540bc3846633e89399",
           "metrics": {
@@ -6825,8 +6825,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            113,
-            116
+            115,
+            118
           ],
           "sha256": "bdf56ab01e0333445e33021447809736de07d20419a55fa321c8e0320a1a1653",
           "metrics": {
@@ -6860,8 +6860,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            120,
-            127
+            122,
+            129
           ],
           "sha256": "2b3f4e483da116c0c42e690842f37364c20d5d374247b7c01c0f759a79da901a",
           "metrics": {
@@ -6895,8 +6895,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            131,
-            150
+            133,
+            152
           ],
           "sha256": "fabd560ff18e04ebd706560576fa7f4705a33c7498988dc50179f8381f2b12e9",
           "metrics": {
@@ -6930,8 +6930,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            154,
-            160
+            156,
+            162
           ],
           "sha256": "3eedf78885a9c544b8aa2ef094d49b1abf3be8715dc46c72ad703a94d24facca",
           "metrics": {
@@ -6965,8 +6965,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            164,
-            177
+            166,
+            179
           ],
           "sha256": "7ec8722505c65d0a76d7535d7a3558a380c2e30263567d84e7464121451ebccb",
           "metrics": {
@@ -7000,8 +7000,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            181,
-            200
+            183,
+            202
           ],
           "sha256": "35514b6ed232c32c4a2e1722514d744c57ebe44044c68cd90b9d1be0db195200",
           "metrics": {
@@ -7035,8 +7035,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            204,
-            210
+            206,
+            212
           ],
           "sha256": "fad2524ffcb365e778f875eb7f5f950aec6229d3f4d197a6ce819459ff4b8ab8",
           "metrics": {
@@ -7070,8 +7070,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            214,
-            220
+            216,
+            222
           ],
           "sha256": "bc3f4d334580c939d245aa8e06796e1003ea9e56c605d2021d92158fece6b9ed",
           "metrics": {
@@ -7105,8 +7105,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            224,
-            234
+            226,
+            236
           ],
           "sha256": "73022a6712bc4c188bc22622be60ac083ffa677773fba6d08afdc9da556a1adf",
           "metrics": {
@@ -7140,8 +7140,8 @@
           "path": "uses_certifier/analyzers/generic.py",
           "language": "python",
           "lines": [
-            238,
-            254
+            240,
+            256
           ],
           "sha256": "93a54cf43c2468810f076270746de7f8e8103e890f13d9710055c293f9874080",
           "metrics": {
@@ -17293,5 +17293,5 @@
       ]
     }
   ],
-  "certificate_id": "454C-396F-22C0-4DB9"
+  "certificate_id": "D7F7-FD80-4EE0-A67D"
 }
