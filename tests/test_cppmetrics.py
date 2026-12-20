@@ -1,0 +1,117 @@
+"""Tests for the C++ nesting metric measured on the tree-sitter tree.
+
+The rules mirror uses_certifier.analyzers.pymetrics.max_nesting: the
+function body is depth 0, every nested block adds one level, an else if
+stays at the level of its if, and nested functions, classes and lambdas
+are not traversed.
+"""
+from pathlib import Path
+
+import pytest
+
+import lizard
+
+from uses_certifier import analyzers
+from uses_certifier.analyzers import cppmetrics, cppsyntax
+
+FIXTURES = Path(__file__).parent / "fixtures" / "cpp"
+
+NESTING_CASES = [
+    ("flat", "void f() { x(); }", 0),
+    ("one_if", "void f() { if (a) { x(); } }", 1),
+    ("for_if_if", "void f() { for (int i = 0; i < n; ++i) "
+                  "{ if (a) { if (b) { x(); } } } }", 3),
+    ("else_if_chain", "void f() { if (a) {} else if (b) {} "
+                      "else if (c) {} }", 1),
+    ("if_else", "void f() { if (a) {} else { x(); } }", 1),
+    ("switch_if", "void f() { switch (k) { case 1: if (a) {} break; } }",
+     2),
+    ("default_if", "void f() { switch (k) { default: if (a) {} } }", 2),
+    ("try_if", "void f() { try { if (a) {} } catch (int e) {} }", 2),
+    ("catch_if", "void f() { try {} catch (int e) { if (a) {} } }", 2),
+    ("lambda_if_not_counted",
+     "void f() { auto g = [](int a) { if (a) {} }; }", 0),
+    ("braceless_if_in_if", "void f() { if (a) if (b) x(); }", 2),
+    ("while_do", "void f() { while (a) { do { x(); } while (b); } }", 2),
+    ("range_for_if", "void f() { for (auto v : xs) { if (v) {} } }", 2),
+    ("method_in_class_in_header",
+     "class A { public: void m() { if (a) { if (b) {} } } };", 2),
+    ("extern_c", 'extern "C" void app_main(void) '
+                 "{ for (;;) { if (x) {} } }", 2),
+]
+
+
+def _nesting_values(text):
+    root = cppsyntax.parse(text).root
+    return [cppmetrics.max_nesting(node)
+            for node in cppmetrics.function_nodes(root)]
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [(text, expected) for _, text, expected in NESTING_CASES],
+    ids=[name for name, _, _ in NESTING_CASES],
+)
+def test_max_nesting_of_each_construct(text, expected):
+    assert _nesting_values(text) == [expected]
+
+
+def test_function_nodes_finds_functions_in_scopes():
+    text = ("namespace n { void a() {} }\n"
+            "class C { void b() {} };\n"
+            'extern "C" void c() {}\n'
+            "template <typename T> T d(T v) { return v; }\n")
+    root = cppsyntax.parse(text).root
+    assert len(cppmetrics.function_nodes(root)) == 4
+
+
+def test_function_nodes_skips_functions_nested_in_functions():
+    text = "void outer() { auto g = [](int a) { return a; }; }\n"
+    root = cppsyntax.parse(text).root
+    assert len(cppmetrics.function_nodes(root)) == 1
+
+
+def test_shapes_cpp_nesting_per_function():
+    path = FIXTURES / "shapes.cpp"
+    module = analyzers.analyze(path, path.read_text(encoding="utf-8"),
+                               "shapes.cpp")
+    actual = [(f.qualname, f.metrics["max_nesting"])
+              for f in module.walk() if f.kind == "function"]
+    assert actual == [
+        ("app_main", 0),
+        ("geo::Shape::area", 0),
+        ("geo::Shape::scale", 3),
+        ("geo::Shape::write", 0),
+        ("geo::Shape::write", 0),
+        ("geo::is_valid", 1),
+        ("geo::configure_pin", 0),
+    ]
+
+
+def test_source_with_parse_errors_has_no_nesting_metric():
+    text = "void f() {\n  if (a) {\n    int x = ;\n  }\n}\n"
+    module = analyzers.analyze(Path("broken.cpp"), text, "broken.cpp")
+    assert module.metrics["parse_errors"] > 0
+    functions = [f for f in module.walk() if f.kind == "function"]
+    assert functions
+    assert all("max_nesting" not in f.metrics for f in functions)
+
+
+def test_agrees_with_lizard_nd_on_shapes_cpp():
+    """Comparison with lizard's ND extension (lizardnd, -END).
+
+    lizard reports max_nesting_depth for each function. On shapes.cpp the
+    values agree function by function, so no difference is documented.
+    Where they differ, the tree-sitter value is the one used.
+    """
+    path = FIXTURES / "shapes.cpp"
+    reports = list(lizard.analyze(
+        [str(path)], exts=lizard.get_extensions(["ND"])))
+    lizard_by_line = {fn.start_line: fn.max_nesting_depth
+                      for report in reports for fn in report.function_list}
+    module = analyzers.analyze(path, path.read_text(encoding="utf-8"),
+                               "shapes.cpp")
+    ours_by_line = {f.start_line: f.metrics["max_nesting"]
+                    for f in module.walk() if f.kind == "function"}
+    assert ours_by_line == lizard_by_line
+    assert sorted(ours_by_line.values()) == [0, 0, 0, 0, 0, 1, 3]

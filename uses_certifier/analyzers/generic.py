@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F9E7-DFCD-10BA-7C84
+# uses-cert: stamp-file GOLD 12A0-5DCF-C461-C1BC
 """Analysis of other languages through lizard."""
 import re
 
@@ -8,7 +8,7 @@ from .. import suppressions
 from ..constants import MIN_DUPLICATE_LINES
 from ..hashing import lines_digest
 from ..model import Entity
-from . import apimetrics, literals
+from . import apimetrics, cppmetrics, cppsyntax, literals
 from .text import max_width, module_entity
 
 SEPARATOR = re.compile(r"::|\.")
@@ -27,7 +27,7 @@ def language_of(path):
     return reader.language_names[0] if reader else "unknown"
 
 
-# uses-cert: stamp GOLD 11B9-03CD-850D-073C
+# uses-cert: stamp GOLD 9475-0073-3CB0-FAEF
 def analyze(path, text, relpath):
     """Analyse a non-Python source and return the module element."""
     module = module_entity(text, relpath, language_of(path))
@@ -38,7 +38,44 @@ def analyze(path, text, relpath):
     if module.language in literals.C_LIKE:
         _count_magic_numbers(module, functions, lines)
     module.children = _group_by_class(functions, module)
+    if module.language == "cpp":
+        _add_cpp_nesting(module, functions, text)
     return module
+
+
+# uses-cert: stamp GOLD 2E1E-8404-3F77-A2E2
+def _add_cpp_nesting(module, functions, text):
+    """Add max_nesting to the C++ functions, measured on the syntax tree.
+
+    A file with syntax errors gets no nesting metric: its tree is not
+    reliable, and the number of errors is reported instead.
+    """
+    syntax = cppsyntax.parse(text)
+    if syntax.errors:
+        module.metrics["parse_errors"] = len(syntax.errors)
+        return
+    nodes = cppmetrics.function_nodes(syntax.root)
+    for func in functions:
+        node = _matching_node(nodes, func)
+        if node is not None:
+            func.metrics["max_nesting"] = cppmetrics.max_nesting(node)
+
+
+# uses-cert: stamp GOLD A18E-D7DB-7DFD-3E4A
+def _matching_node(nodes, func):
+    """The syntax node of a lizard function, or None when not found.
+
+    The node must start on or before the first line of the function and
+    end on its last line. Of several candidates, the innermost one (the
+    one starting last) is taken.
+    """
+    candidates = [
+        node for node in nodes
+        if node.start_point.row + 1 <= func.start_line
+        and node.end_point.row + 1 == func.end_line
+    ]
+    return max(candidates, key=lambda node: node.start_point.row,
+               default=None)
 
 
 # uses-cert: stamp GOLD 7AB2-4517-DE7C-4AE9

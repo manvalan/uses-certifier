@@ -6,11 +6,12 @@ They are not a statement that the values are correct. A change that moves
 any of them makes a test fail, so the change is visible; update a value
 only after deciding that the new behaviour is intended.
 
+Nesting depth (``max_nesting``) is measured on the tree-sitter tree, see
+test_cppmetrics.py; Shape::scale nests for > if > if and gives 3.
+
 Known limits observed on these fixtures. Each one has a test that asserts
 the current behaviour, marked with a "LIMITE NOTO" comment:
 
-- nesting depth is not measured for C-like languages: ``max_nesting`` is
-  absent from the function metrics, although Shape::scale nests for > if > if;
 - class fields are not visible: no ``field_count`` metric on the class and
   no element for the fields;
 - a class declared only in a header is not seen: ``geo::Shape`` is declared
@@ -33,6 +34,7 @@ FIXTURES = Path(__file__).parent / "fixtures" / "cpp"
 FUNCTION_KEYS = {
     "cyclomatic_complexity", "parameter_count", "length_lines",
     "max_line_width", "generic_name", "swallowed_errors", "magic_numbers",
+    "max_nesting",
 }
 MODULE_KEYS = {"length_lines", "magic_numbers", "max_line_width",
                "todo_count"}
@@ -155,12 +157,12 @@ def test_cpp_module_metrics():
         assert module.metrics == metrics, name
 
 
-def test_limit_nesting_is_not_measured():
-    # LIMITE NOTO: il nesting non e' misurato per il C: manca la chiave
-    # max_nesting, anche se Shape::scale annida for > if > if.
+def test_cpp_nesting_is_measured_on_the_syntax_tree():
+    # Shape::scale annida for > if > if: profondita' 3. La misura viene
+    # dall'albero tree-sitter (cppmetrics), non da lizard.
     (scale,) = [f for f in _functions(_analyze("shapes.cpp"))
                 if f.qualname == "geo::Shape::scale"]
-    assert "max_nesting" not in scale.metrics
+    assert scale.metrics["max_nesting"] == 3
     assert scale.metrics["cyclomatic_complexity"] == 4
 
 
