@@ -1,10 +1,16 @@
-"""Characterization tests for the C++ analysis (micro-step 0.1).
+"""Characterization tests for the C++ analysis (micro-step 0.1, 0.7C1).
 
-The values asserted here are FROZEN: they are what uses-certifier produces
-today for the fixtures in tests/fixtures/cpp (shapes.hpp, shapes.cpp).
-They are not a statement that the values are correct. A change that moves
-any of them makes a test fail, so the change is visible; update a value
-only after deciding that the new behaviour is intended.
+The values asserted here are what uses-certifier produces for the
+fixtures in tests/fixtures/cpp (shapes.hpp, shapes.cpp). They are not a
+statement that the values are correct. A change that moves any of them
+makes a test fail, so the change is visible; update a value only after
+deciding that the new behaviour is intended.
+
+Since micro-step 0.7C1 the classes and structs are real elements read on
+the syntax tree (see test_cppstructure.py). The functions defined inside a
+class body are its children; the functions defined outside every class,
+such as the out-of-line definitions in shapes.cpp, are children of the
+module.
 
 Nesting depth (``max_nesting``) is measured on the tree-sitter tree, see
 test_cppmetrics.py; Shape::scale nests for > if > if and gives 3.
@@ -12,13 +18,8 @@ test_cppmetrics.py; Shape::scale nests for > if > if and gives 3.
 Known limits observed on these fixtures. Each one has a test that asserts
 the current behaviour, marked with a "LIMITE NOTO" comment:
 
-- class fields are not visible: no ``field_count`` metric on the class and
-  no element for the fields;
-- a class declared only in a header is not seen: ``geo::Shape`` is declared
-  in shapes.hpp, but only the definitions in shapes.cpp create its element,
-  and the declared-only methods are not elements of shapes.hpp;
-- a namespace is reported as a synthetic class (``geo``), because the
-  qualified name is split on ``::``;
+- out-of-line definitions (``geo::Shape::area`` in shapes.cpp) are not
+  grouped under their class: that is micro-step C2;
 - overloads keep the same qualname in ``analyze()``: both
   ``Shape::write`` entries are ``geo::Shape::write``; the ``#2`` suffix is
   added afterwards by ``certifier._number_duplicate_names``;
@@ -39,19 +40,21 @@ FUNCTION_KEYS = {
 }
 MODULE_KEYS = {"length_lines", "magic_numbers", "max_line_width",
                "todo_count"}
-CLASS_KEYS = {"method_count", "weighted_complexity", "length_lines"}
+CLASS_KEYS = {"field_count", "method_count", "weighted_complexity",
+              "length_lines", "has_docstring", "is_public",
+              "undocumented_public_members"}
 
 # (qualname, cyclomatic_complexity, parameter_count, length_lines,
 #  max_line_width), in walk order; the two Shape::write are kept apart
-# by position.
+# by position. Out-of-line definitions are children of the module.
 CPP_FUNCTIONS = [
-    ("app_main", 1, 0, 1, 33),
     ("geo::Shape::area", 1, 0, 3, 26),
     ("geo::Shape::scale", 4, 1, 9, 38),
     ("geo::Shape::write", 1, 1, 3, 30),
     ("geo::Shape::write", 1, 1, 3, 37),
     ("geo::is_valid", 2, 1, 6, 28),
     ("geo::configure_pin", 1, 0, 4, 32),
+    ("app_main", 1, 0, 1, 33),
 ]
 
 
@@ -73,15 +76,13 @@ def test_cpp_source_tree():
     module = _analyze("shapes.cpp")
     assert [(e.kind, e.qualname) for e in module.walk()] == [
         ("module", "shapes.cpp"),
-        ("function", "app_main"),
-        ("class", "geo::Shape"),
         ("function", "geo::Shape::area"),
         ("function", "geo::Shape::scale"),
         ("function", "geo::Shape::write"),
         ("function", "geo::Shape::write"),
-        ("class", "geo"),
         ("function", "geo::is_valid"),
         ("function", "geo::configure_pin"),
+        ("function", "app_main"),
     ]
 
 
@@ -89,7 +90,8 @@ def test_cpp_header_tree():
     module = _analyze("shapes.hpp")
     assert [(e.kind, e.qualname) for e in module.walk()] == [
         ("module", "shapes.hpp"),
-        ("class", "geo"),
+        ("class", "geo::Shape"),
+        ("class", "geo::Point"),
         ("function", "geo::manhattan"),
     ]
 
@@ -128,27 +130,28 @@ def test_cpp_header_function_metrics():
     assert manhattan.metrics["max_line_width"] == 54
 
 
-def test_cpp_synthetic_class_metrics():
-    classes = _classes(_analyze("shapes.cpp"))
-    actual = [(c.qualname, c.synthetic, c.metrics) for c in classes]
-    assert actual == [
-        ("geo::Shape", True, {"method_count": 4,
-                              "weighted_complexity": 7,
-                              "length_lines": 21}),
-        ("geo", True, {"method_count": 2,
-                       "weighted_complexity": 3,
-                       "length_lines": 11}),
-    ]
-    for cls in classes:
-        assert set(cls.metrics) == CLASS_KEYS, cls.qualname
+def test_cpp_source_has_no_class_element():
+    # shapes.cpp has no class body: the Shape methods are defined out of
+    # line, so no class element is created from them.
+    assert _classes(_analyze("shapes.cpp")) == []
 
 
 def test_cpp_header_class_metrics():
-    (geo,) = _classes(_analyze("shapes.hpp"))
-    assert geo.synthetic is True
-    assert geo.metrics == {"method_count": 1,
-                           "weighted_complexity": 1,
-                           "length_lines": 3}
+    classes = {c.qualname: c for c in _classes(_analyze("shapes.hpp"))}
+    assert set(classes) == {"geo::Shape", "geo::Point"}
+    for cls in classes.values():
+        assert set(cls.metrics) == CLASS_KEYS, cls.qualname
+        assert cls.synthetic is False
+    assert classes["geo::Shape"].metrics == {
+        "field_count": 3, "method_count": 2, "weighted_complexity": 0,
+        "length_lines": 11, "has_docstring": True, "is_public": True,
+        "undocumented_public_members": 3,
+    }
+    assert classes["geo::Point"].metrics == {
+        "field_count": 2, "method_count": 0, "weighted_complexity": 0,
+        "length_lines": 4, "has_docstring": False, "is_public": True,
+        "undocumented_public_members": 2,
+    }
 
 
 def test_cpp_module_metrics():
@@ -173,33 +176,31 @@ def test_cpp_nesting_is_measured_on_the_syntax_tree():
     assert scale.metrics["cyclomatic_complexity"] == 4
 
 
-def test_limit_class_fields_are_not_visible():
-    # LIMITE NOTO: i campi della classe non sono visibili: nessuna
-    # field_count e nessun elemento per i campi (width, height, colour).
-    shape = _classes(_analyze("shapes.cpp"))[0]
-    assert shape.qualname == "geo::Shape"
-    assert "field_count" not in shape.metrics
-    assert shape.children and all(
-        c.kind == "function" for c in shape.children)
+def test_header_class_fields_are_counted_and_not_children():
+    # Micro-step 0.7C1: i campi della classe sono contati (width, height,
+    # colour) e la classe non ha figli, perche' i suoi metodi sono solo
+    # dichiarati.
+    shape = {c.qualname: c for c in _classes(_analyze("shapes.hpp"))}
+    cls = shape["geo::Shape"]
+    assert cls.metrics["field_count"] == 3
+    assert cls.children == []
 
 
-def test_limit_class_declared_only_in_header_is_not_seen():
-    # LIMITE NOTO: geo::Shape e' dichiarata in shapes.hpp ma non ha un
-    # elemento li': la classe nasce solo dalle definizioni in shapes.cpp;
-    # area e scale, dichiarate senza corpo, non sono elementi dell'header.
+def test_header_class_is_an_element_but_declared_methods_are_not():
+    # Micro-step 0.7C1: geo::Shape ha il suo elemento nell'header; area e
+    # scale sono solo dichiarate, quindi non sono elementi.
     module = _analyze("shapes.hpp")
     qualnames = {e.qualname for e in module.walk()}
-    assert "geo::Shape" not in qualnames
+    assert "geo::Shape" in qualnames
     assert "geo::Shape::area" not in qualnames
     assert "geo::Shape::scale" not in qualnames
 
 
-def test_limit_namespace_is_reported_as_a_class():
-    # LIMITE NOTO: il namespace geo diventa una classe sintetica, perche'
-    # il nome qualificato viene spezzato su "::".
-    classes = {c.qualname: c for c in _classes(_analyze("shapes.cpp"))}
-    assert classes["geo"].synthetic is True
-    assert classes["geo"].metrics["method_count"] == 2
+def test_namespace_is_not_a_class_element():
+    # Micro-step 0.7C1: il namespace geo non e' piu' una classe sintetica.
+    for name in ("shapes.cpp", "shapes.hpp"):
+        names = {c.qualname for c in _classes(_analyze(name))}
+        assert "geo" not in names, name
 
 
 def test_limit_overloads_share_one_qualname_in_analyze():
@@ -226,8 +227,7 @@ def test_limit_global_variable_and_macro_are_not_elements():
     # macro (ESP_ERROR_CHECK, gpio_set_level) non sono espanse e
     # ESP_ERROR_CHECK non conta come ramo: configure_pin resta a 1.
     module = _analyze("shapes.cpp")
-    assert {e.kind for e in module.walk()} == {"module", "class",
-                                                "function"}
+    assert {e.kind for e in module.walk()} == {"module", "function"}
     assert all("g_counter" not in e.qualname for e in module.walk())
     (configure_pin,) = [f for f in _functions(module)
                         if f.name == "configure_pin"]

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD FF48-8AE9-DEC8-8F49
+# uses-cert: stamp-file GOLD 4442-F430-9D4F-9C75
 """Analysis of other languages through lizard."""
 import re
 
@@ -8,7 +8,8 @@ from .. import suppressions
 from ..constants import MIN_DUPLICATE_LINES
 from ..hashing import lines_digest
 from ..model import Entity
-from . import apimetrics, cppdocs, cppmetrics, cppsyntax, literals
+from . import (apimetrics, cppdocs, cppmetrics, cppstructure, cppsyntax,
+               literals)
 from .text import max_width, module_entity
 
 SEPARATOR = re.compile(r"::|\.")
@@ -27,7 +28,7 @@ def language_of(path):
     return reader.language_names[0] if reader else "unknown"
 
 
-# uses-cert: stamp GOLD C562-1E51-5174-DD12
+# uses-cert: stamp GOLD 6F91-0871-8948-60C5
 def analyze(path, text, relpath):
     """Analyse a non-Python source and return the module element."""
     module = module_entity(text, relpath, language_of(path))
@@ -37,9 +38,11 @@ def analyze(path, text, relpath):
                  for f in result.function_list]
     if module.language in literals.C_LIKE:
         _count_magic_numbers(module, functions, lines)
-    module.children = _group_by_class(functions, module)
     if module.language == "cpp":
+        module.children = cppstructure.build_tree(module, functions, text)
         _add_cpp_metrics(module, functions, text)
+    else:
+        module.children = _group_by_class(functions, module)
     return module
 
 
