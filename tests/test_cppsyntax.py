@@ -22,12 +22,34 @@ def test_valid_snippets_have_no_errors():
         assert cppsyntax.parse_error_count(text) == 0, name
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="tree-sitter-cpp does not know the ESP-IDF IRAM_ATTR macro",
-)
 def test_iram_attr_macro_has_no_errors():
     assert cppsyntax.parse_error_count("void IRAM_ATTR isr(void) {}") == 0
+
+
+ATTRIBUTE_POSITION_SNIPPETS = [
+    "void IRAM_ATTR f(void) {}",
+    "static int DRAM_ATTR x = 1;",
+    "static int RTC_DATA_ATTR y = 2;",
+    "static int RTC_NOINIT_ATTR z;",
+    "static int EXT_RAM_BSS_ATTR w;",
+    "NOINLINE_ATTR void g(void) {}",
+    "FORCE_INLINE_ATTR void h(void) {}",
+]
+
+
+@pytest.mark.parametrize("text", ATTRIBUTE_POSITION_SNIPPETS)
+def test_every_esp_idf_attribute_macro_is_accepted(text):
+    assert cppsyntax.parse_error_count(text) == 0, text
+
+
+def test_unknown_macro_in_attribute_position_still_fails():
+    assert cppsyntax.parse_error_count("void MY_UNKNOWN_ATTR f(void) {}") > 0
+
+
+def test_attribute_macro_keeps_error_line_numbers():
+    text = "void IRAM_ATTR f(void) {}\n\nint a = ;\n"
+    lines = [line for line, _ in cppsyntax.parse(text).errors]
+    assert lines == [3]
 
 
 def test_broken_code_reports_errors():

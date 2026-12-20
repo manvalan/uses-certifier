@@ -1,15 +1,18 @@
-# uses-cert: stamp-file GOLD F95B-4FE6-76DF-59E8
+# uses-cert: stamp-file GOLD 2D92-C9CE-ED52-E10B
 """C++ syntax trees built with tree-sitter.
 
 This is the only module of the project that imports tree_sitter. The
 rest of the project works with the Syntax objects and the helper
 functions defined here.
 """
+import re
 from dataclasses import dataclass
 from typing import Iterator
 
 import tree_sitter_cpp
 from tree_sitter import Language, Node, Parser
+
+from ..constants import ATTRIBUTE_MACROS
 
 ERROR_NODE_TYPE = "ERROR"
 MISSING_PREFIX = "MISSING"
@@ -17,6 +20,9 @@ SHORT_TEXT_WORDS = 2
 
 LANGUAGE = Language(tree_sitter_cpp.language())
 PARSER = Parser(LANGUAGE)
+ATTRIBUTE_PATTERN = re.compile(
+    r"\b(?:" + "|".join(ATTRIBUTE_MACROS) + r")\b"
+)
 
 
 # uses-cert: stamp GOLD B9E6-2C25-4AE2-8CE6
@@ -32,10 +38,10 @@ class Syntax:
     errors: list[tuple[int, str]]
 
 
-# uses-cert: stamp GOLD AAD9-0A22-DA32-D5F1
+# uses-cert: stamp GOLD 1FF5-F741-23E8-0338
 def parse(text: str) -> Syntax:
     """Parse C++ source text and collect its syntax errors."""
-    source = text.encode("utf-8")
+    source = _blank_attribute_macros(text).encode("utf-8")
     root = PARSER.parse(source).root_node
     errors = [
         (node.start_point.row + 1, _describe(node, source))
@@ -43,6 +49,16 @@ def parse(text: str) -> Syntax:
         if _is_error(node)
     ]
     return Syntax(root=root, errors=errors)
+
+
+# uses-cert: stamp GOLD 5103-7F7C-C10D-D310
+def _blank_attribute_macros(text: str) -> str:
+    """Replace ESP-IDF attribute macros with spaces of the same length.
+
+    Blanking keeps every line and column unchanged, so the error
+    positions still match the original source.
+    """
+    return ATTRIBUTE_PATTERN.sub(lambda match: " " * len(match.group()), text)
 
 
 # uses-cert: stamp GOLD 955D-7356-8383-FB50
