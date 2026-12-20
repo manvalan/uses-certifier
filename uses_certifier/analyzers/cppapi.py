@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 8979-25ED-0E0E-C775
+# uses-cert: stamp-file GOLD 81D2-231F-9DAA-1453
 """Swallowed errors of C++ functions, measured on the tree-sitter tree.
 
 A swallowed error is one of three things in the body of a function:
@@ -49,10 +49,9 @@ from ..constants import (
     CPP_TYPE_FIELD,
     CPP_TYPE_QUALIFIER_NODE,
     CPP_UPDATE_NODE,
-    CPP_VOID_ERROR_PREFIX_FUNCTIONS,
     CPP_VOID_TEXT,
 )
-from . import cppclasses, cppmetrics, cppsyntax
+from . import cppclasses, cppmetrics, cppsyntax, espidf
 from .cppmetrics import own_nodes
 
 
@@ -108,7 +107,7 @@ def _void_cast_value(cast):
     return cast.child_by_field_name(CPP_CAST_VALUE_FIELD)
 
 
-# uses-cert: stamp GOLD 65B8-2BFC-0EE0-6FD9
+# uses-cert: stamp GOLD 6765-1F11-DEF6-869E
 def _is_error_call(node):
     """True for a call of an ESP-IDF function that returns an error code."""
     if node is None or node.type != CPP_CALL_NODE:
@@ -118,7 +117,7 @@ def _is_error_call(node):
         return False
     text = name.text.decode("utf-8")
     return (text.startswith(CPP_ERROR_PREFIXES)
-            and text not in CPP_VOID_ERROR_PREFIX_FUNCTIONS)
+            and text not in espidf.void_functions())
 
 
 # uses-cert: stamp GOLD 4AEC-A52B-78DF-8EBC

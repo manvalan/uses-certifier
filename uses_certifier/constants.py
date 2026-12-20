@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 2986-AF5D-9913-552C
+# uses-cert: stamp-file GOLD 5329-CD10-51E5-5E4E
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
@@ -136,48 +136,12 @@ CPP_VOID_TEXT = b"void"
 # Name prefixes of ESP-IDF functions that return an error code (esp_err_t).
 CPP_ERROR_PREFIXES = ("esp_", "nvs_", "gpio_", "i2c_", "spi_", "uart_",
                       "i2s_")
-# ESP-IDF functions with a name of CPP_ERROR_PREFIXES that return void, so
-# that ignoring their result is not an error. Each one was read on the
-# Espressif documentation, ESP-IDF v5.1 and v5.1.5 (docs.espressif.com,
-# esp-idf/en/v5.1 and esp-idf/en/v5.1.5 pages): system/misc_system_api,
-# system/log, system/sleep_modes and system/internal-unstable.
-CPP_VOID_ERROR_PREFIX_FUNCTIONS = frozenset({
-    # misc_system_api (v5.1.5)
-    "esp_restart",
-    "esp_system_abort",
-    "esp_chip_info",
-    "esp_cpu_stall",
-    "esp_cpu_unstall",
-    "esp_cpu_reset",
-    "esp_cpu_wait_for_intr",
-    "esp_cpu_set_cycle_count",
-    "esp_cpu_intr_set_ivt_addr",
-    "esp_cpu_intr_set_handler",
-    "esp_cpu_intr_enable",
-    "esp_cpu_intr_disable",
-    "esp_cpu_intr_edge_ack",
-    "esp_cpu_configure_region_protection",
-    "esp_cpu_dbgr_break",
-    # log (v5.1.5)
-    "esp_log_write",
-    "esp_log_writev",
-    "esp_log_level_set",
-    # sleep_modes (v5.1)
-    "esp_deep_sleep",
-    "esp_deep_sleep_start",
-    "esp_deep_sleep_deregister_hook",
-    "esp_wake_deep_sleep",
-    "esp_set_deep_sleep_wake_stub",
-    "esp_set_deep_sleep_wake_stub_default_entry",
-    "esp_default_wake_deep_sleep",
-    "esp_deep_sleep_disable_rom_logging",
-    "esp_sleep_config_gpio_isolate",
-    "esp_sleep_enable_gpio_switch",
-    # internal-unstable (v5.1)
-    "esp_rom_delay_us",
-    "esp_rom_software_reset_system",
-    "esp_rom_install_uart_printf",
-})
+# C++ ESP-IDF void functions: the list of error-prefix functions that
+# return void lives in a data file generated from the ESP-IDF headers (see
+# uses_certifier/analyzers/espidf.py), not in a constant of this file.
+CPP_DATA_DIR = "data"
+CPP_VOID_FUNCTIONS_FILE = "esp_idf_void_functions.txt"
+CPP_DATA_COMMENT = "#"
 
 # C++ global state (micro-step 0.9): nodes and texts of declarations,
 # assignments and calls, and the scopes whose declarations are globals.

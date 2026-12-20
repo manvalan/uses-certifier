@@ -20,4 +20,4 @@ uses-certifier = "uses_certifier.cli:main"
 include = ["uses_certifier*"]
 
 [tool.setuptools.package-data]
-uses_certifier = ["templates/*", "cmake/*"]
+uses_certifier = ["templates/*", "cmake/*", "data/*"]

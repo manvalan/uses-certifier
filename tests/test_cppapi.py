@@ -8,7 +8,7 @@ not walked.
 """
 import pytest
 
-from uses_certifier.analyzers import cppapi, cppsyntax, cppmetrics
+from uses_certifier.analyzers import cppapi, cppsyntax, cppmetrics, espidf
 
 
 def _swallowed(body):
@@ -42,6 +42,7 @@ DISCARDED_ERROR_CASES = [
     ("lambda_call_not_counted",
      "auto g = [](){ gpio_set_level(1, 0); };", 0),
     ("cast_of_variable_not_counted", "(void)text;", 0),
+    ("known_void_function_with_arguments", 'esp_system_abort("x");', 0),
 ]
 
 
@@ -77,13 +78,13 @@ def test_function_without_errors_has_none():
     assert _swallowed("int a = 1; x();") == 0
 
 
-def test_error_prefixes_and_void_functions_are_constants():
+def test_error_prefixes_are_constants():
     from uses_certifier import constants
 
     assert constants.CPP_ERROR_PREFIXES == (
         "esp_", "nvs_", "gpio_", "i2c_", "spi_", "uart_", "i2s_")
-    assert "esp_restart" in constants.CPP_VOID_ERROR_PREFIX_FUNCTIONS
-    assert "esp_wifi_stop" not in constants.CPP_VOID_ERROR_PREFIX_FUNCTIONS
+    assert "esp_restart" in espidf.void_functions()
+    assert "esp_wifi_stop" not in espidf.void_functions()
 
 
 # mixes_command_and_query (micro-step 0.9, AD-002) ---------------------------

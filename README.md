@@ -417,6 +417,12 @@ methods, so changing either side invalidates the other in `check`.
 Overloads are told apart by signature (`Shape::write(int)`) only when the
 name repeats; identical signatures get `#2`.
 
+The functions that return `void` (so ignoring them is fine) are listed in
+`uses_certifier/data/esp_idf_void_functions.txt`, 1402 names read from the
+public headers of ESP-IDF v6.1.1 (return type exactly `void`; names also
+declared with another return type are left out). Regenerate the list when
+the ESP-IDF version changes.
+
 ESP-IDF attribute macros (`IRAM_ATTR`, `DRAM_ATTR`, `RTC_DATA_ATTR`,
 `RTC_NOINIT_ATTR`, `EXT_RAM_BSS_ATTR`, `NOINLINE_ATTR`, `FORCE_INLINE_ATTR`)
 are blanked before parsing; any other unknown macro in that position is a
