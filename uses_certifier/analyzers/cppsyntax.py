@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 2D92-C9CE-ED52-E10B
+# uses-cert: stamp-file GOLD AE5E-CF88-A29A-9443
 """C++ syntax trees built with tree-sitter.
 
 This is the only module of the project that imports tree_sitter. The
@@ -12,7 +12,7 @@ from typing import Iterator
 import tree_sitter_cpp
 from tree_sitter import Language, Node, Parser
 
-from ..constants import ATTRIBUTE_MACROS
+from ..constants import ATTRIBUTE_MACROS, CPP_TEMPLATE_NODE
 
 ERROR_NODE_TYPE = "ERROR"
 MISSING_PREFIX = "MISSING"
@@ -81,6 +81,15 @@ def walk(node: Node) -> Iterator[Node]:
 def node_text(node: Node, source_bytes: bytes) -> str:
     """Return the source text covered by a syntax node."""
     return source_bytes[node.start_byte:node.end_byte].decode("utf-8")
+
+
+# uses-cert: stamp GOLD 8003-07C5-FAC1-A0E6
+def declaration_start_row(node: Node) -> int:
+    """Line (from 1) where a class starts: the template declaring it, when
+    there is one, otherwise the class itself."""
+    while node.parent is not None and node.parent.type == CPP_TEMPLATE_NODE:
+        node = node.parent
+    return node.start_point.row + 1
 
 
 # uses-cert: stamp GOLD 4F92-C458-827D-B81B

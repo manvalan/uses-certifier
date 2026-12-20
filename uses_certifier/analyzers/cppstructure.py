@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 82B8-A410-6640-7197
+# uses-cert: stamp-file GOLD A97D-6788-1FFA-9511
 """Class elements of C++ modules, read on the syntax tree.
 
 Each class or struct with a body becomes an Entity of kind "class" whose
@@ -10,23 +10,26 @@ Only C++ modules use this module; the other languages group their methods
 by qualified name in generic.py.
 """
 from .. import suppressions
-from ..constants import CPP_SCOPE_SEPARATOR, CPP_TEMPLATE_NODE
+from ..constants import CPP_SCOPE_SEPARATOR
 from ..hashing import lines_digest
 from ..model import Entity
-from . import cppclasses, cppsyntax
+from . import cppclasses, cppowners, cppsyntax
 
 
-# uses-cert: stamp GOLD D3F4-9F0E-8B29-7D7D
-def build_tree(module, functions, text):
+# uses-cert: stamp GOLD FCFC-4956-CD71-7969
+def build_tree(module, functions, source):
     """Children of a C++ module: its class elements, each with the functions
-    defined inside it, and the functions outside every class, in source
-    order."""
-    syntax = cppsyntax.parse(text)
+    defined inside it, the class elements of the methods defined out of line
+    under the classes of the paired header, and the functions outside every
+    class, in source order."""
+    syntax = cppsyntax.parse(source.text)
     if syntax.errors:
         return list(functions)
-    classes = _class_elements(syntax.root, module, text)
-    free = _attach_functions(functions, classes)
-    return sorted(free + classes, key=lambda entity: entity.first_line)
+    classes = _class_elements(syntax.root, module, source.text)
+    unowned, owned = cppowners.attach_methods(
+        functions, cppowners.header_classes(source.path), module)
+    return sorted(_attach_functions(unowned, classes) + classes + owned,
+                  key=lambda entity: entity.first_line)
 
 
 # uses-cert: stamp GOLD A340-7BBC-3749-7641
@@ -79,10 +82,10 @@ def _set_weighted_complexity(cls):
         child.metrics["cyclomatic_complexity"] for child in cls.children)
 
 
-# uses-cert: stamp GOLD EC63-28DB-54EB-97C8
+# uses-cert: stamp GOLD 9C09-E20A-99FD-A5F5
 def _class_entity(info, module, lines):
     """Class element of one ClassInfo, measured on its declaration."""
-    start = _start_row(info.node)
+    start = cppsyntax.declaration_start_row(info.node)
     end = info.node.end_point.row + 1
     span = lines[start - 1:end]
     return Entity(
@@ -100,12 +103,3 @@ def _class_entity(info, module, lines):
             "undocumented_public_members": info.undocumented_public_members,
         },
     )
-
-
-# uses-cert: stamp GOLD BFA8-FC05-9634-2813
-def _start_row(node):
-    """Row where a class starts: the template declaring it, when there is
-    one, otherwise the class itself."""
-    while node.parent is not None and node.parent.type == CPP_TEMPLATE_NODE:
-        node = node.parent
-    return node.start_point.row + 1

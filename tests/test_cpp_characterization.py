@@ -8,9 +8,11 @@ deciding that the new behaviour is intended.
 
 Since micro-step 0.7C1 the classes and structs are real elements read on
 the syntax tree (see test_cppstructure.py). The functions defined inside a
-class body are its children; the functions defined outside every class,
-such as the out-of-line definitions in shapes.cpp, are children of the
-module.
+class body are its children. Since micro-step 0.7C2 the out-of-line
+definitions whose owner is a class of the paired header (shapes.hpp for
+shapes.cpp) are grouped under a synthetic class element of the source (see
+test_cppowners.py); the other functions, such as is_valid, are children of
+the module.
 
 Nesting depth (``max_nesting``) is measured on the tree-sitter tree, see
 test_cppmetrics.py; Shape::scale nests for > if > if and gives 3.
@@ -18,8 +20,6 @@ test_cppmetrics.py; Shape::scale nests for > if > if and gives 3.
 Known limits observed on these fixtures. Each one has a test that asserts
 the current behaviour, marked with a "LIMITE NOTO" comment:
 
-- out-of-line definitions (``geo::Shape::area`` in shapes.cpp) are not
-  grouped under their class: that is micro-step C2;
 - overloads keep the same qualname in ``analyze()``: both
   ``Shape::write`` entries are ``geo::Shape::write``; the ``#2`` suffix is
   added afterwards by ``certifier._number_duplicate_names``;
@@ -46,7 +46,8 @@ CLASS_KEYS = {"field_count", "method_count", "weighted_complexity",
 
 # (qualname, cyclomatic_complexity, parameter_count, length_lines,
 #  max_line_width), in walk order; the two Shape::write are kept apart
-# by position. Out-of-line definitions are children of the module.
+# by position. The four Shape methods are children of the synthetic class
+# geo::Shape (0.7C2); is_valid and configure_pin are children of the module.
 CPP_FUNCTIONS = [
     ("geo::Shape::area", 1, 0, 3, 26),
     ("geo::Shape::scale", 4, 1, 9, 38),
@@ -76,6 +77,7 @@ def test_cpp_source_tree():
     module = _analyze("shapes.cpp")
     assert [(e.kind, e.qualname) for e in module.walk()] == [
         ("module", "shapes.cpp"),
+        ("class", "geo::Shape"),
         ("function", "geo::Shape::area"),
         ("function", "geo::Shape::scale"),
         ("function", "geo::Shape::write"),
@@ -130,10 +132,17 @@ def test_cpp_header_function_metrics():
     assert manhattan.metrics["max_line_width"] == 54
 
 
-def test_cpp_source_has_no_class_element():
-    # shapes.cpp has no class body: the Shape methods are defined out of
-    # line, so no class element is created from them.
-    assert _classes(_analyze("shapes.cpp")) == []
+def test_cpp_source_groups_methods_under_the_header_class():
+    # Micro-step 0.7C2: shapes.cpp has no class body, but shapes.hpp declares
+    # geo::Shape. The four Shape methods become the children of a synthetic
+    # class element, which measures only its length (21 lines: 7 to 27).
+    (cls,) = _classes(_analyze("shapes.cpp"))
+    assert cls.qualname == "geo::Shape"
+    assert cls.synthetic is True
+    assert cls.metrics == {"length_lines": 21}
+    assert [c.qualname for c in cls.children] == [
+        "geo::Shape::area", "geo::Shape::scale",
+        "geo::Shape::write", "geo::Shape::write"]
 
 
 def test_cpp_header_class_metrics():
@@ -227,7 +236,7 @@ def test_limit_global_variable_and_macro_are_not_elements():
     # macro (ESP_ERROR_CHECK, gpio_set_level) non sono espanse e
     # ESP_ERROR_CHECK non conta come ramo: configure_pin resta a 1.
     module = _analyze("shapes.cpp")
-    assert {e.kind for e in module.walk()} == {"module", "function"}
+    assert {e.kind for e in module.walk()} == {"module", "class", "function"}
     assert all("g_counter" not in e.qualname for e in module.walk())
     (configure_pin,) = [f for f in _functions(module)
                         if f.name == "configure_pin"]
