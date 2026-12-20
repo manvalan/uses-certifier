@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD CB3B-2651-A0CC-169D
+# uses-cert: stamp-file GOLD 15C3-7CAA-79CD-4864
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
@@ -85,6 +85,22 @@ CPP_DOC_AFTER_PREFIXES = ("///<", "//!<", "/**<", "/*!<")
 # Documentation placed after a node, on its last line.
 CPP_DOC_TRAILING_PREFIXES = ("///<", "//!<")
 CPP_EMPTY_BLOCK_COMMENT = "/**/"
+# Classes: the nodes of class and struct definitions, the member list of a
+# body, and the nodes that declare a member (a data member or a method).
+CPP_CLASS_BODY_FIELD = "body"
+CPP_NAME_FIELD = "name"
+CPP_DECLARATOR_FIELD = "declarator"
+CPP_MEMBER_DECLARATION_NODES = frozenset({"field_declaration", "declaration"})
+CPP_SCOPE_NODES = frozenset({
+    CPP_NAMESPACE_NODE,
+    CPP_CLASS_NODE,
+    CPP_STRUCT_NODE,
+})
+CPP_DECLARATOR_WRAPPERS = frozenset({
+    "pointer_declarator",
+    "reference_declarator",
+})
+CPP_SCOPE_SEPARATOR = "::"
 # Files whose definitions can be public declarations.
 HEADER_SUFFIXES = (".h", ".hpp", ".hh", ".hxx")
 
@@ -98,3 +114,10 @@ ATTRIBUTE_MACROS = (
     "NOINLINE_ATTR",
     "FORCE_INLINE_ATTR",
 )
+
+# C++ header and source lookup: source extensions, the folder names that
+# hold headers and sources, and how many parents the search climbs.
+CPP_SOURCE_SUFFIXES = (".cpp", ".cc", ".cxx", ".c")
+CPP_INCLUDE_DIR = "include"
+CPP_SOURCE_DIR = "src"
+CPP_HEADER_SEARCH_DEPTH = 2

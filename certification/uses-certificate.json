@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 39
+      "gold": 41
     },
     "function": {
-      "gold": 317
+      "gold": 341
     },
     "class": {
-      "gold": 20
+      "gold": 21
     }
   },
   "failures": {},
@@ -551,6 +551,616 @@
           "level": "gold",
           "certified": true,
           "stamp": "4F9F-CDCD-79AA-F44D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "uses_certifier/analyzers/cppclasses.py",
+      "path": "uses_certifier/analyzers/cppclasses.py",
+      "language": "python",
+      "lines": [
+        1,
+        191
+      ],
+      "sha256": "173e9c6790f872320bd3f131067c170e21b7a0de22d4d4703973b91a21cd772c",
+      "metrics": {
+        "length_lines": 191,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B35D-ECD8-EEF2-945C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "ClassInfo",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            33,
+            50
+          ],
+          "sha256": "a1f4c01ffdf0a83969327e7f50bcde85b4b6e8d65ea3ccdb2bcf3ac0c18acca2",
+          "metrics": {
+            "length_lines": 17,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 7,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E895-1CE4-6A7F-18B2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "classes",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            53,
+            60
+          ],
+          "sha256": "eaf51d2b649a00d49f519c66100b6e57cdffcc744cd12d58387c24285f9270d4",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "42FC-8540-237B-40DD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_has_body",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            63,
+            66
+          ],
+          "sha256": "9f7a853a7c085e98225d9df7c506220d4f6223d6665f81a68a48ad716161bb93",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C6EC-A7BE-65EC-D3A7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_class_info",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            69,
+            81
+          ],
+          "sha256": "89703367b248803ed33f34aceea046fe849f789d1100ec48e3bbbea68fa68310",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 13,
+            "max_line_width": 70,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A3B6-4963-AD41-7ABB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_members",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            84,
+            91
+          ],
+          "sha256": "a3431fe5c5d134d8ea295e8a93097545ab113a4d50704f32b8f889ec98ed3642",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 74,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4359-67CD-C4E9-5E01",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_unwrap",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            94,
+            98
+          ],
+          "sha256": "d27e5c18d4536f642b99d5090ae278471f8ba1861d13d03916e98b419fa8573f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 5,
+            "max_line_width": 65,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8513-5C71-F8E6-49BD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_is_member",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            101,
+            108
+          ],
+          "sha256": "30fed5a77ac63ac18f8aa52d1b7d401d77a525f73deaf0b1f69a490838772788",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 1,
+            "return_count": 3,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 71,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F466-2322-5AEE-73FC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_is_method",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            111,
+            116
+          ],
+          "sha256": "12023c01cac45bd265f456819063751347ecb8a8fdb8918e4b4cc3b1f72fa5ac",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 1,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 71,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DC06-8DC9-C545-15A0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_wraps_function",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            119,
+            126
+          ],
+          "sha256": "1c9cfe7bb056fb2e71ff4b1f54e09858bf4495cd523e5dad1fb446671628727e",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 1,
+            "return_count": 3,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 71,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FEFD-8C5A-3B7E-7579",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_declarator_count",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            129,
+            131
+          ],
+          "sha256": "3fca9697264e4b47f44332fdf2e4f30dd1ae3caef9f1fcdfed8a5751abef57db",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 3,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "72BC-25EF-424B-F492",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_field_count",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            134,
+            140
+          ],
+          "sha256": "8d33138c48a86469ef4c7af43f6b6bf3be6e3137a29fd5127b82dd9382ff8ecd",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 1,
+            "return_count": 3,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "51FA-96A3-E73D-8C2C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_is_static",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            143,
+            147
+          ],
+          "sha256": "531d1049c1a481382f7cc19333860e5c77f4e5829db3a8b54d9c5c0045582cb6",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 5,
+            "max_line_width": 65,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DD6B-D41B-ABD0-76E7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_undocumented",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            150,
+            153
+          ],
+          "sha256": "64b216f82f68b0e9b3c7837e931cf829e40a709d8f6d80647c1baf08447484a6",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 76,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AE4E-3F08-2697-8970",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_is_undocumented_public",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            156,
+            159
+          ],
+          "sha256": "80b00530517fc602d99407f00dba85e4c13d94e5b9781b5cd2415775d8abc0a2",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 59,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "381A-9380-78FF-F962",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_holder",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            162,
+            171
+          ],
+          "sha256": "046a54e94d20959247ba5b9ca03ccd51ccea0f54a8f39fb47105bb08550db4a5",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 2,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3F55-2ADA-7DB3-2083",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_qualname",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            174,
+            183
+          ],
+          "sha256": "24e388889b41b466e6c13ea94642da9b58f981be080091270366218a22ba3e2f",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 2,
+            "activated_objects": 4,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FBEA-6A28-7F4B-D3BC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_scope_name",
+          "path": "uses_certifier/analyzers/cppclasses.py",
+          "language": "python",
+          "lines": [
+            186,
+            191
+          ],
+          "sha256": "d16847e6b0855f4c21b5e68ef2d6f9764244a14774879765828748a31c841946",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 2,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4285-9D4C-C823-A3C9",
           "children": []
         }
       ]
@@ -1933,6 +2543,312 @@
           "level": "gold",
           "certified": true,
           "stamp": "10AF-A81D-08DD-39A8",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "uses_certifier/analyzers/cppresolve.py",
+      "path": "uses_certifier/analyzers/cppresolve.py",
+      "language": "python",
+      "lines": [
+        1,
+        93
+      ],
+      "sha256": "a904c230c63da054f33b40dac0909487f70a2f6e2ac7569b611e7473ef26d126",
+      "metrics": {
+        "length_lines": 93,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0218-CF87-0625-D264",
+      "children": [
+        {
+          "kind": "function",
+          "name": "resolve_header",
+          "path": "uses_certifier/analyzers/cppresolve.py",
+          "language": "python",
+          "lines": [
+            18,
+            34
+          ],
+          "sha256": "36cbf4c46e65cd1d2da0aee3ebd7680af18332e583c702c36e62d129a6943814",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 2,
+            "activated_objects": 6,
+            "return_count": 3,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 17,
+            "max_line_width": 73,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4135-3AA3-3244-AE6B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "resolve_sources",
+          "path": "uses_certifier/analyzers/cppresolve.py",
+          "language": "python",
+          "lines": [
+            37,
+            48
+          ],
+          "sha256": "1f13db8a6016d4a227ce349b98cfa515693491c2cdae67b9cc5ed8b761d042c1",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 4,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 12,
+            "max_line_width": 76,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C8A4-EA33-BF24-19F0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_bound",
+          "path": "uses_certifier/analyzers/cppresolve.py",
+          "language": "python",
+          "lines": [
+            51,
+            53
+          ],
+          "sha256": "1271a0225d8a16959389b1d343e4cf50020c639ff9ccbb8e7ab36c71062c0e78",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 3,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "28B1-1027-D9D7-11D8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_is_within",
+          "path": "uses_certifier/analyzers/cppresolve.py",
+          "language": "python",
+          "lines": [
+            56,
+            58
+          ],
+          "sha256": "08b50ff078b3cf2942c7b91b83b56aabe96a149403aac30cdbc8b8d412e71743",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 3,
+            "max_line_width": 77,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B557-526B-82AA-E9BC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_search_folders",
+          "path": "uses_certifier/analyzers/cppresolve.py",
+          "language": "python",
+          "lines": [
+            61,
+            66
+          ],
+          "sha256": "e213dd40a321c7c9bbb99a22edce70dbd1bddce03e2a70b73b0cd3620af1f1b1",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 69,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "88D5-F77C-0F96-6236",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_ancestors",
+          "path": "uses_certifier/analyzers/cppresolve.py",
+          "language": "python",
+          "lines": [
+            69,
+            78
+          ],
+          "sha256": "c859a67bc3e0cd955d4c81558e4e47c35447d4ddc470e77f9a81a858bcf222cc",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 2,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 10,
+            "max_line_width": 68,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6E60-3BD5-8CAF-206B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_named_folders",
+          "path": "uses_certifier/analyzers/cppresolve.py",
+          "language": "python",
+          "lines": [
+            81,
+            87
+          ],
+          "sha256": "66577cb553fa1cc7bef7d24ab209e11e2d05528c3a0b38e20056707813c89520",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 4,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "541A-BACA-DF5B-EF01",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_named_files",
+          "path": "uses_certifier/analyzers/cppresolve.py",
+          "language": "python",
+          "lines": [
+            90,
+            93
+          ],
+          "sha256": "1b77d99d281c136b355178712ece7c66008886ea098cd66638b6f37025f45950",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 4,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3657-5599-726C-BD86",
           "children": []
         }
       ]
@@ -8351,12 +9267,12 @@
       "language": "python",
       "lines": [
         2,
-        100
+        123
       ],
-      "sha256": "d61ebe4c4d2d4e4c5371e1e09a4df8c9fa7ba0bca906f93334760e2e9ac39ec0",
+      "sha256": "1c8a96f6c3d6c2fa2ece53f73ac6fd3a1a20f66b129bb3528ce746e8da6f93dd",
       "metrics": {
-        "length_lines": 99,
-        "max_line_width": 76,
+        "length_lines": 122,
+        "max_line_width": 78,
         "todo_count": 0,
         "has_docstring": true,
         "commented_code_lines": 0,
@@ -8366,7 +9282,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CB3B-2651-A0CC-169D",
+      "stamp": "15C3-7CAA-79CD-4864",
       "children": []
     },
     {
@@ -12765,5 +13681,5 @@
       ]
     }
   ],
-  "certificate_id": "9582-7492-9505-9A9A"
+  "certificate_id": "1627-0F04-02A4-714A"
 }
