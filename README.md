@@ -147,7 +147,9 @@ uses-certifier guide . > CERTIFICATION.md
 1. **Analysis.** Python is read through its AST. Other languages (C, C++,
    C#, Java, JavaScript, TypeScript, Go, Rust, Kotlin, Swift, PHP, Ruby,
    Scala, Lua...) through [lizard](https://github.com/terryyin/lizard).
-   Every element gets the metrics listed in the uses-rules README.
+   C and C++ add a syntax tree read with tree-sitter (see
+   [C++ analysis](#c-analysis)). Every element gets the metrics listed in
+   the uses-rules README.
 2. **Rules.** Each rule compares a metric with a threshold. Every
    violation costs 20 points (error), 7 (warning) or 2 (info), starting
    from 100.
@@ -389,11 +391,57 @@ report into the job summary and leaves the issued certificate in
 `$RUNNER_TEMP/uses-certificate.json` (it never overwrites the committed
 one). If uses-rules is private, pass a `token` with read access to it.
 
+## C++ analysis
+
+C and C++ sources are read twice: lizard gives complexity, parameters and
+lengths, tree-sitter (`tree-sitter-cpp`) gives the structure. Only
+`analyzers/cppsyntax.py` imports tree-sitter.
+
+| Metric | What it counts |
+| --- | --- |
+| `max_nesting` | block depth, same constructs as Python (`else if` stays at the level of its `if`; lambdas and nested functions are not entered) |
+| `return_count`, `boolean_parameters` | `return` statements; parameters of type `bool`, `const bool`, `bool&` (not `bool*`, `std::vector<bool>`, `std::optional<bool>`) |
+| `activated_objects` | parameters, names declared in the body, fields used (`this->x` and bare names declared in the class) |
+| `has_docstring`, `is_public` | Doxygen comment (`///`, `//!`, `/** */`, `/*! */`) before the declaration; in sources nothing is public, in headers only what is outside `private`/`protected`, anonymous namespaces and file-level `static` |
+| `field_count`, `method_count`, `undocumented_public_members`, `weighted_complexity` | classes and structs read from the header; `weighted_complexity` adds the out-of-line methods found in the matching sources |
+| `swallowed_errors` | empty `catch`, ESP-IDF calls (`esp_`, `nvs_`, `gpio_`, `i2c_`, `spi_`, `uart_`, `i2s_`) used as a statement or cast to `void`; `ESP_ERROR_CHECK*` counts as handled |
+| `global_statements`, `mutable_globals` | writes to mutable file/namespace variables and non-const `static` locals; number of mutable globals |
+| `mixes_command_and_query` | non-const method that modifies members and returns a useful value (error statuses and `*this` operators excepted) |
+| `commented_code_lines` | `//` and `/* */` lines that parse as C++ and end in `;`, `{` or `}` |
+| `parse_errors` | syntax errors; a file with errors gets no tree metrics, so it cannot reach a level |
+
+Header and source files are paired by name (same folder, `include/`, `src/`,
+two levels up). The fingerprint of an out-of-line method includes the class
+declaration it uses, and the class fingerprint includes its out-of-line
+methods, so changing either side invalidates the other in `check`.
+Overloads are told apart by signature (`Shape::write(int)`) only when the
+name repeats; identical signatures get `#2`.
+
+ESP-IDF attribute macros (`IRAM_ATTR`, `DRAM_ATTR`, `RTC_DATA_ATTR`,
+`RTC_NOINIT_ATTR`, `EXT_RAM_BSS_ATTR`, `NOINLINE_ATTR`, `FORCE_INLINE_ATTR`)
+are blanked before parsing; any other unknown macro in that position is a
+syntax error on purpose.
+
+Known limits:
+
+- A header is matched by fully qualified class name; `Shape::area` written
+  without its `geo::` namespace does not attach to `geo::Shape`.
+- A header more than two folder levels away is not found.
+- The class fingerprint covers the class declaration lines only; a method
+  defined out of line inside a header does not receive the class fields.
+- `bool` through a `typedef` or `using` alias is not recognised.
+- Functions that return `std::expected` or similar outside the ESP-IDF
+  prefixes are not seen by `swallowed_errors`; use `[[nodiscard]]` and
+  `-Werror=unused-result`.
+- Rule CC-001 asks for at most 3 arguments: a function with 4 drops to
+  Silver, so the certifier itself uses parameter objects.
+
 ## Approximations
 
 - With lizard, classes are rebuilt from method names (`Class::method`,
   `Class.method`) and get no inline stamp. Nesting, activated objects,
-  docstrings, flag arguments and fields are computed for Python only.
+  docstrings, flag arguments and fields are computed for Python and C++
+  only (C++ through tree-sitter, see below).
 - **Activated objects** (Python): parameters, local variables and `self`
   fields used by the method. Comprehension variables and calls to `self`
   methods do not count.
