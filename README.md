@@ -76,6 +76,8 @@ The rules are looked up in this order: `--rules`, `USES_RULES_PATH`,
 `fetch-rules` (`~/.cache/uses-certifier/uses-rules`, or
 `USES_RULES_CACHE`).
 
+`--ref` accepts a branch, a tag or a commit SHA; pin a SHA for reproducible builds.
+
 **A new project.** From the project root:
 
 ```bash
