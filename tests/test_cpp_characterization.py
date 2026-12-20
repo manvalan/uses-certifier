@@ -114,7 +114,8 @@ def test_cpp_function_metric_keys_and_defaults():
         assert set(function.metrics) == FUNCTION_KEYS, function.qualname
         assert function.metrics["magic_numbers"] == 0
         assert function.metrics["generic_name"] is False
-        assert function.metrics["swallowed_errors"] == 0
+        assert function.metrics["swallowed_errors"] == (
+            1 if function.qualname == "geo::configure_pin" else 0)
         # Definitions in a source file are never public (micro-step 0.6).
         assert function.metrics["is_public"] is False
         assert function.metrics["has_docstring"] is False

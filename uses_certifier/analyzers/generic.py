@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 7894-E31D-92EE-C4DA
+# uses-cert: stamp-file GOLD 624E-EABC-E25D-F7C5
 """Analysis of other languages through lizard."""
 import re
 from dataclasses import dataclass
@@ -9,8 +9,8 @@ from .. import suppressions
 from ..constants import MIN_DUPLICATE_LINES
 from ..hashing import lines_digest
 from ..model import Entity
-from . import (apimetrics, cppclasses, cppdocs, cppmetrics, cppowners,
-               cppstructure, cppsyntax, literals)
+from . import (apimetrics, cppapi, cppclasses, cppdocs, cppmetrics,
+               cppowners, cppstructure, cppsyntax, literals)
 from .text import max_width, module_entity
 
 SEPARATOR = re.compile(r"::|\.")
@@ -96,7 +96,7 @@ def _measure_functions(functions, root, cpp_file):
             func.metrics.update(_node_metrics(node, cpp_file, fields))
 
 
-# uses-cert: stamp GOLD C116-8F22-CEC9-6673
+# uses-cert: stamp GOLD 6ECB-C56B-D9ED-EB19
 def _node_metrics(node, cpp_file, fields):
     """Metrics of one C++ function measured on its syntax node.
 
@@ -106,6 +106,7 @@ def _node_metrics(node, cpp_file, fields):
     return {
         "max_nesting": cppmetrics.max_nesting(node),
         "return_count": cppmetrics.return_count(node),
+        "swallowed_errors": cppapi.swallowed_errors(node),
         "boolean_parameters": cppmetrics.boolean_parameters(node),
         "activated_objects": cppmetrics.activated_objects(node, fields),
         "has_docstring": cppdocs.has_doc_before(node, cpp_file.raw),

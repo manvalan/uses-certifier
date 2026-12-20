@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD A155-FC8C-8386-6DDF
+# uses-cert: stamp-file GOLD C799-3577-8276-0655
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
@@ -125,3 +125,56 @@ CPP_HEADER_SEARCH_DEPTH = 2
 CPP_NAME_NODES = frozenset({"identifier", "field_identifier"})
 # Prefix that names a data member reached through this.
 CPP_THIS_PREFIX = "this->"
+# Swallowed errors: syntax nodes of a statement, a cast and a block.
+CPP_EXPRESSION_STATEMENT = "expression_statement"
+CPP_CAST_NODE = "cast_expression"
+CPP_CAST_TYPE_FIELD = "type"
+CPP_CAST_VALUE_FIELD = "value"
+CPP_TYPE_DESCRIPTOR_NODE = "type_descriptor"
+CPP_BODY_NODE = "compound_statement"
+CPP_VOID_TEXT = b"void"
+# Name prefixes of ESP-IDF functions that return an error code (esp_err_t).
+CPP_ERROR_PREFIXES = ("esp_", "nvs_", "gpio_", "i2c_", "spi_", "uart_",
+                      "i2s_")
+# ESP-IDF functions with a name of CPP_ERROR_PREFIXES that return void, so
+# that ignoring their result is not an error. Each one was read on the
+# Espressif documentation, ESP-IDF v5.1 and v5.1.5 (docs.espressif.com,
+# esp-idf/en/v5.1 and esp-idf/en/v5.1.5 pages): system/misc_system_api,
+# system/log, system/sleep_modes and system/internal-unstable.
+CPP_VOID_ERROR_PREFIX_FUNCTIONS = frozenset({
+    # misc_system_api (v5.1.5)
+    "esp_restart",
+    "esp_system_abort",
+    "esp_chip_info",
+    "esp_cpu_stall",
+    "esp_cpu_unstall",
+    "esp_cpu_reset",
+    "esp_cpu_wait_for_intr",
+    "esp_cpu_set_cycle_count",
+    "esp_cpu_intr_set_ivt_addr",
+    "esp_cpu_intr_set_handler",
+    "esp_cpu_intr_enable",
+    "esp_cpu_intr_disable",
+    "esp_cpu_intr_edge_ack",
+    "esp_cpu_configure_region_protection",
+    "esp_cpu_dbgr_break",
+    # log (v5.1.5)
+    "esp_log_write",
+    "esp_log_writev",
+    "esp_log_level_set",
+    # sleep_modes (v5.1)
+    "esp_deep_sleep",
+    "esp_deep_sleep_start",
+    "esp_deep_sleep_deregister_hook",
+    "esp_wake_deep_sleep",
+    "esp_set_deep_sleep_wake_stub",
+    "esp_set_deep_sleep_wake_stub_default_entry",
+    "esp_default_wake_deep_sleep",
+    "esp_deep_sleep_disable_rom_logging",
+    "esp_sleep_config_gpio_isolate",
+    "esp_sleep_enable_gpio_switch",
+    # internal-unstable (v5.1)
+    "esp_rom_delay_us",
+    "esp_rom_software_reset_system",
+    "esp_rom_install_uart_printf",
+})
