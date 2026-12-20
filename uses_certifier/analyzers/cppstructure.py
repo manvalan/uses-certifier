@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD A97D-6788-1FFA-9511
+# uses-cert: stamp-file GOLD 793F-F702-1A17-25E2
 """Class elements of C++ modules, read on the syntax tree.
 
 Each class or struct with a body becomes an Entity of kind "class" whose
@@ -13,10 +13,10 @@ from .. import suppressions
 from ..constants import CPP_SCOPE_SEPARATOR
 from ..hashing import lines_digest
 from ..model import Entity
-from . import cppclasses, cppowners, cppsyntax
+from . import cppclasses, cppdocs, cppowners, cppreverse, cppsyntax
 
 
-# uses-cert: stamp GOLD FCFC-4956-CD71-7969
+# uses-cert: stamp GOLD 8944-CCD8-430B-6377
 def build_tree(module, functions, source):
     """Children of a C++ module: its class elements, each with the functions
     defined inside it, the class elements of the methods defined out of line
@@ -28,8 +28,33 @@ def build_tree(module, functions, source):
     classes = _class_elements(syntax.root, module, source.text)
     unowned, owned = cppowners.attach_methods(
         functions, cppowners.header_classes(source.path), module)
-    return sorted(_attach_functions(unowned, classes) + classes + owned,
+    unowned = _attach_functions(unowned, classes)
+    _add_outofline_methods(classes, source.path)
+    return sorted(unowned + classes + owned,
                   key=lambda entity: entity.first_line)
+
+
+# uses-cert: stamp GOLD B20C-EEAE-6319-56BC
+def _add_outofline_methods(classes, path):
+    """Under a header, fold in the methods that its sources define out of
+    line; the other files keep their classes as they are."""
+    if not cppdocs.is_header(path):
+        return
+    for cls in classes:
+        methods = cppreverse.outofline_methods(cls.qualname, path)
+        if methods:
+            _fold_outofline(cls, methods)
+
+
+# uses-cert: stamp GOLD 448E-A2E7-DDE2-846B
+def _fold_outofline(cls, methods):
+    """Add the complexity of out-of-line methods to a header class, and
+    fingerprint the class with them, so that a change in a body reaches
+    the class."""
+    cls.metrics["weighted_complexity"] += sum(
+        method.cyclomatic_complexity for method in methods)
+    cls.source_hash = lines_digest(
+        [cls.source_hash] + sorted(method.source_hash for method in methods))
 
 
 # uses-cert: stamp GOLD A340-7BBC-3749-7641

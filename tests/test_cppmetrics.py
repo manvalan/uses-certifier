@@ -224,14 +224,48 @@ def test_activated_objects(text, expected):
     assert values == [expected]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="member names without this-> need the class declaration "
-           "(step 0.7)",
+FIELD_CASES = [
+    ("bare_field_counts_one", "int Foo::get() { return value_; }",
+     {"value_"}, 1),
+    ("out_of_line_member_is_one",
+     "int Foo::get() { return value_ + 1; }", {"value_"}, 1),
+    ("param_shadows_field", "int Foo::get(int value_) { return value_; }",
+     {"value_"}, 1),
+    ("local_shadows_field",
+     "int Foo::get() { int value_ = 1; return value_; }", {"value_"}, 1),
+    ("bare_and_this_same_name",
+     "int Foo::get() { return this->a + a; }", {"a"}, 1),
+    ("two_distinct_fields", "int Foo::get() { return a + b + a; }",
+     {"a", "b"}, 2),
+    ("param_and_field", "int Foo::set(int v) { return v + a; }",
+     {"a"}, 2),
+    ("member_access_not_counted", "int Foo::get() { return obj.a; }",
+     {"a"}, 0),
+    ("called_name_not_counted", "int Foo::get() { return a(); }",
+     {"a"}, 0),
+    ("field_in_lambda_not_counted",
+     "int Foo::get() { auto g = [this]() { return a; }; return 0; }",
+     {"a"}, 1),
+    ("no_fields_no_change", "int Foo::get() { return a; }", set(), 0),
+]
+
+
+@pytest.mark.parametrize(
+    "text, fields, expected",
+    [(text, fields, expected) for _, text, fields, expected in FIELD_CASES],
+    ids=[name for name, _, _, _ in FIELD_CASES],
 )
+def test_bare_field_names_count_as_this_fields(text, fields, expected):
+    values = _values(text, lambda node: cppmetrics.activated_objects(
+        node, frozenset(fields)))
+    assert values == [expected]
+
+
 def test_activated_objects_of_out_of_line_member_is_one():
     text = "int Foo::get() { return value_ + 1; }"
-    assert _values(text, cppmetrics.activated_objects) == [1]
+    values = _values(text, lambda node: cppmetrics.activated_objects(
+        node, frozenset({"value_"})))
+    assert values == [1]
 
 
 def test_shapes_cpp_activated_objects_per_function():
@@ -240,10 +274,12 @@ def test_shapes_cpp_activated_objects_per_function():
                                "shapes.cpp")
     actual = [(f.qualname, f.metrics["activated_objects"])
               for f in module.walk() if f.kind == "function"]
+    # The fields of Shape (width, height, colour) are wired in from the
+    # header, so area, scale and write(int) use them as activated objects.
     assert actual == [
-        ("geo::Shape::area", 0),
-        ("geo::Shape::scale", 2),
-        ("geo::Shape::write", 1),
+        ("geo::Shape::area", 2),
+        ("geo::Shape::scale", 4),
+        ("geo::Shape::write", 2),
         ("geo::Shape::write", 1),
         ("geo::is_valid", 1),
         ("geo::configure_pin", 0),

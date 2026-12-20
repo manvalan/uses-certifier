@@ -45,6 +45,48 @@ def test_field_count(text, expected):
     assert _only(text).field_count == expected
 
 
+FIELD_NAME_CASES = [
+    ("struct S { int x; int y; };", {"x", "y"}),
+    ("struct S { int a, b; };", {"a", "b"}),
+    ("struct S { static constexpr int K = 1; };", set()),
+    ("struct S { static const int K = 2; };", set()),
+    ("struct S { const int x; };", {"x"}),
+    ("struct S { constexpr int x = 3; };", {"x"}),
+    ("struct S { char* name_; };", {"name_"}),
+    ("struct S { int buf_[4]; };", {"buf_"}),
+    ("struct S { int& ref_; };", {"ref_"}),
+    ("struct S { int *a, b; };", {"a", "b"}),
+    ("struct S { void f(); int x; };", {"x"}),
+]
+
+
+def _names_of(text):
+    info = _only(text)
+    return cppclasses.field_names(info.node, text.encode("utf-8"))
+
+
+@pytest.mark.parametrize("text, expected", FIELD_NAME_CASES)
+def test_field_names(text, expected):
+    assert _names_of(text) == frozenset(expected)
+
+
+@pytest.mark.parametrize("text", [text for text, _ in FIELD_NAME_CASES])
+def test_field_names_count_as_field_count(text):
+    info = _only(text)
+    names = cppclasses.field_names(info.node, text.encode("utf-8"))
+    assert len(names) == info.field_count
+
+
+def test_field_names_of_shapes_fixture_match_field_count():
+    text = SHAPES.read_text(encoding="utf-8")
+    shape, point = _classes(text)
+    source = text.encode("utf-8")
+    assert cppclasses.field_names(shape.node, source) == {
+        "width", "height", "colour"}
+    assert len(cppclasses.field_names(point.node, source)) == (
+        point.field_count)
+
+
 def test_declared_methods_are_counted_in_all_forms():
     text = ("class A { public: void f(); int g() const; A(); ~A();"
             " void h() {} void d() = default; A(const A&) = delete; };")

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 15C3-7CAA-79CD-4864
+# uses-cert: stamp-file GOLD A155-FC8C-8386-6DDF
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
@@ -121,3 +121,7 @@ CPP_SOURCE_SUFFIXES = (".cpp", ".cc", ".cxx", ".c")
 CPP_INCLUDE_DIR = "include"
 CPP_SOURCE_DIR = "src"
 CPP_HEADER_SEARCH_DEPTH = 2
+# Names a C++ declarator or an identifier expression can carry.
+CPP_NAME_NODES = frozenset({"identifier", "field_identifier"})
+# Prefix that names a data member reached through this.
+CPP_THIS_PREFIX = "this->"

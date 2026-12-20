@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 7108-0733-D2A3-DF3A
+# uses-cert: stamp-file GOLD DCD2-7513-2F22-FC5D
 """Out-of-line C++ methods grouped under the class their header declares
 (micro-step 0.7C2).
 
@@ -17,7 +17,7 @@ from ..model import Entity
 from . import cppclasses, cppdocs, cppresolve, cppsyntax
 
 
-# uses-cert: stamp GOLD 83E8-CAF9-5303-BFF8
+# uses-cert: stamp GOLD 40DC-931A-CADF-D05C
 @dataclass(frozen=True)
 class ClassDecl:
     """A class declared in a header: what the parser found and the
@@ -25,6 +25,7 @@ class ClassDecl:
 
     info: cppclasses.ClassInfo
     digest: str
+    field_names: frozenset
 
 
 # uses-cert: stamp GOLD 6E7F-7A32-B8F9-EF3F
@@ -42,7 +43,7 @@ def header_classes(path):
     return _declarations(header)
 
 
-# uses-cert: stamp GOLD D79B-C147-28FA-3D34
+# uses-cert: stamp GOLD 31C6-3A5E-814A-8535
 def _declarations(header):
     """Classes of a header file, by qualname; empty when it is unreadable
     or does not parse."""
@@ -54,8 +55,11 @@ def _declarations(header):
     if syntax.errors:
         return {}
     lines = text.splitlines()
-    infos = cppclasses.classes(syntax.root, text.encode("utf-8"))
-    return {info.qualname: ClassDecl(info, _declaration_digest(info, lines))
+    source = text.encode("utf-8")
+    infos = cppclasses.classes(syntax.root, source)
+    return {info.qualname: ClassDecl(
+                info, _declaration_digest(info, lines),
+                cppclasses.field_names(info.node, source))
             for info in infos}
 
 
@@ -140,3 +144,12 @@ def _class_element(methods, decl, module):
         children=methods,
         metrics={"length_lines": end - start + 1},
     )
+
+
+# uses-cert: stamp GOLD 0DA6-A04A-502C-37C4
+def owner_fields(declarations, qualname):
+    """Data members of the header class that owns a function, found by the
+    qualified name of the function; none when the owner is not a header
+    class."""
+    decl = declarations.get(_owner(qualname))
+    return frozenset() if decl is None else decl.field_names

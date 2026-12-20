@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 086B-9BB0-C0C4-0869
+# uses-cert: stamp-file GOLD BD4A-333E-F301-1ABA
 """Metrics of C++ functions, measured on the tree-sitter tree.
 
 The nesting rules mirror uses_certifier.analyzers.pymetrics.max_nesting;
@@ -27,6 +27,7 @@ from ..constants import (
     CPP_STRUCTURED_BINDING_NODE,
     CPP_SWITCH_NODE,
     CPP_THIS_NODE,
+    CPP_THIS_PREFIX,
     CPP_TRY_NODE,
 )
 
@@ -199,17 +200,20 @@ def _is_boolean(parameter):
     return declarator is None or declarator.type in CPP_PLAIN_DECLARATORS
 
 
-# uses-cert: stamp GOLD 85C4-C189-7BAA-822E
-def activated_objects(function):
+# uses-cert: stamp GOLD 064B-175C-577F-DAA4
+def activated_objects(function, fields=frozenset()):
     """Number of distinct names a function activates.
 
     Counts its parameters, every name declared in its body and the fields
     used as this->field. Calls to this->method() do not count, and neither
     do the names inside lambdas or nested functions, which are not walked.
+    A bare name that is one of fields (the data members of its class) is
+    the same field as this->name, unless a parameter or a local hides it.
     """
     body = function.child_by_field_name("body")
-    names = (_parameter_names(function) | _declared_names(body)
-             | _field_names(body))
+    local = _parameter_names(function) | _declared_names(body)
+    names = (local | _field_names(body)
+             | _bare_field_names(body, frozenset(fields) - local))
     return len(names)
 
 
@@ -266,11 +270,30 @@ def _wrapped_declarator(node):
     return node.child_by_field_name("declarator")
 
 
-# uses-cert: stamp GOLD DC1D-54C0-FFE7-1DD0
+# uses-cert: stamp GOLD FEAF-FC91-1FA7-159A
 def _field_names(body):
     """The this->field accesses of a body, each name once."""
-    return {"this->" + node.child_by_field_name("field").text.decode("utf-8")
+    return {CPP_THIS_PREFIX
+            + node.child_by_field_name("field").text.decode("utf-8")
             for node in _own_nodes(body) if _is_this_field(node)}
+
+
+# uses-cert: stamp GOLD 1A76-BACF-9A9F-78B1
+def _bare_field_names(body, fields):
+    """this->name for each bare identifier of a body that names a field."""
+    return {CPP_THIS_PREFIX + name for name in _bare_identifiers(body)
+            if name in fields}
+
+
+# uses-cert: stamp GOLD 7451-BBCD-5BD0-AC42
+def _bare_identifiers(body):
+    """Names of the plain identifiers of a body that are not callees.
+
+    A field access such as x.name has a field identifier, not an
+    identifier, so it is not listed.
+    """
+    return {node.text.decode("utf-8") for node in _own_nodes(body)
+            if node.type == CPP_IDENTIFIER_NODE and not _is_callee(node)}
 
 
 # uses-cert: stamp GOLD 81BC-AE6B-E07D-380A

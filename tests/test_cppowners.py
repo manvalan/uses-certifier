@@ -216,4 +216,4 @@ def test_changed_body_invalidates_only_its_method_and_class(
     path = _issue(root, rulebook)
     (root / "foo.cpp").write_text(SOURCE.replace("a_ = 1;", "a_ = 2;"))
     assert set(_check(path).invalid) == {
-        "foo.cpp:foo.cpp", "foo.cpp:Foo", "foo.cpp:Foo::bar"}
+        "foo.cpp:foo.cpp", "foo.cpp:Foo", "foo.cpp:Foo::bar", "foo.hpp:Foo"}

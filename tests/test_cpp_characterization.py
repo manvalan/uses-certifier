@@ -152,7 +152,7 @@ def test_cpp_header_class_metrics():
         assert set(cls.metrics) == CLASS_KEYS, cls.qualname
         assert cls.synthetic is False
     assert classes["geo::Shape"].metrics == {
-        "field_count": 3, "method_count": 2, "weighted_complexity": 0,
+        "field_count": 3, "method_count": 2, "weighted_complexity": 7,
         "length_lines": 11, "has_docstring": True, "is_public": True,
         "undocumented_public_members": 3,
     }
@@ -241,3 +241,23 @@ def test_limit_global_variable_and_macro_are_not_elements():
     (configure_pin,) = [f for f in _functions(module)
                         if f.name == "configure_pin"]
     assert configure_pin.metrics["cyclomatic_complexity"] == 1
+
+
+def test_cpp_activated_objects_with_header_fields():
+    """Values after the header fields are wired into the functions (0.7D).
+
+    Shape's fields width, height and colour count when a method of Shape
+    uses them bare: area uses two, scale four (factor, i, width, height),
+    write(int) two (value, colour). is_valid is free, so it sees no fields.
+    """
+    actual = [(f.qualname, f.metrics["activated_objects"])
+              for f in _functions(_analyze("shapes.cpp"))]
+    assert actual == [
+        ("geo::Shape::area", 2),
+        ("geo::Shape::scale", 4),
+        ("geo::Shape::write", 2),
+        ("geo::Shape::write", 1),
+        ("geo::is_valid", 1),
+        ("geo::configure_pin", 0),
+        ("app_main", 0),
+    ]

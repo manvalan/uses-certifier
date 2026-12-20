@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD B35D-ECD8-EEF2-945C
+# uses-cert: stamp-file GOLD B5BA-3673-28C4-FFAF
 """Classes and structs of C++ source, read on the tree-sitter tree.
 
 Each class or struct with a body becomes a ClassInfo: its scoped name,
@@ -21,6 +21,7 @@ from ..constants import (
     CPP_FUNCTION_NODE,
     CPP_MEMBER_DECLARATION_NODES,
     CPP_NAME_FIELD,
+    CPP_NAME_NODES,
     CPP_SCOPE_NODES,
     CPP_SCOPE_SEPARATOR,
     CPP_STATIC_TEXT,
@@ -207,3 +208,50 @@ def _scope_name(node):
         return ""
     name = node.child_by_field_name(CPP_NAME_FIELD)
     return "" if name is None else name.text.decode("utf-8")
+
+
+# uses-cert: stamp GOLD 677D-E8CD-DA33-EF82
+def field_names(node, source):
+    """Names of the data members of a class node, the ones field_count
+    counts. The source is the bytes the tree was parsed from."""
+    members = _members(node.child_by_field_name(CPP_CLASS_BODY_FIELD))
+    return frozenset(name for _, inner in members
+                     for name in _member_names(inner, source))
+
+
+# uses-cert: stamp GOLD B5A1-1FA4-CC0D-9DC1
+def enclosing_class(node):
+    """The innermost class or struct with a body that holds node, or None."""
+    scope = node.parent
+    while scope is not None and not _has_body(scope):
+        scope = scope.parent
+    return scope
+
+
+# uses-cert: stamp GOLD 1750-90D1-E972-6CF3
+def _member_names(node, source):
+    """Names declared by a member; none for a method or a static member."""
+    if _field_count(node) == 0:
+        return []
+    declarators = node.children_by_field_name(CPP_DECLARATOR_FIELD)
+    return [_declarator_name(declarator, source)
+            for declarator in declarators]
+
+
+# uses-cert: stamp GOLD 26A0-9339-56C0-169A
+def _declarator_name(node, source):
+    """The name a declarator declares, through the declarators around it."""
+    if node.type in CPP_NAME_NODES:
+        return cppsyntax.node_text(node, source)
+    inner = _wrapped_declarator(node)
+    return "" if inner is None else _declarator_name(inner, source)
+
+
+# uses-cert: stamp GOLD D227-672E-BBC5-047B
+def _wrapped_declarator(node):
+    """The declarator that a pointer, array or reference declarator wraps;
+    None when there is none."""
+    inner = node.child_by_field_name(CPP_DECLARATOR_FIELD)
+    if inner is not None:
+        return inner
+    return node.named_children[0] if node.named_child_count else None
