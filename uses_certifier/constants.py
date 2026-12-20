@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 72E0-1553-5BE5-D161
+# uses-cert: stamp-file GOLD 0605-3541-A7FB-2004
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
@@ -220,3 +220,7 @@ CPP_ANGLE_CLOSE = ">"
 CPP_TOKEN_PATTERN = r"\w+|::|&&|\S"
 CPP_WORD_PATTERN = r"\w"
 CPP_DECLARATOR_MARKERS = "*&[]"
+
+# Rules fetch: a --ref that is a commit SHA, abbreviated or full, in hex.
+COMMIT_SHA_PATTERN = r"[0-9a-f]{7,40}"
+FULL_SHA_LENGTH = 40
