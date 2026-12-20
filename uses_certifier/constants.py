@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 24A9-AAAE-84D3-AFB1
+# uses-cert: stamp-file GOLD CB3B-2651-A0CC-169D
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
@@ -65,6 +65,28 @@ CPP_REFERENCE_DECLARATOR = "reference_declarator"
 CPP_FIELD_EXPRESSION = "field_expression"
 CPP_CALL_NODE = "call_expression"
 CPP_THIS_NODE = "this"
+# Documentation and visibility: comments, the scopes that set the access
+# of a member, and the storage class that keeps a free function in its file.
+CPP_COMMENT_NODE = "comment"
+CPP_TEMPLATE_NODE = "template_declaration"
+CPP_NAMESPACE_NODE = "namespace_definition"
+CPP_CLASS_NODE = "class_specifier"
+CPP_STRUCT_NODE = "struct_specifier"
+CPP_MEMBER_LIST_NODE = "field_declaration_list"
+CPP_ACCESS_NODE = "access_specifier"
+CPP_STORAGE_CLASS_NODE = "storage_class_specifier"
+CPP_STATIC_TEXT = b"static"
+CPP_PUBLIC_TEXT = b"public"
+# Doxygen comments that document the node below them.
+CPP_DOC_ABOVE_PREFIXES = ("///", "//!", "/**", "/*!")
+# Comments that document what stands before them on the same line: they
+# are not documentation of the node below, even when they start with ///.
+CPP_DOC_AFTER_PREFIXES = ("///<", "//!<", "/**<", "/*!<")
+# Documentation placed after a node, on its last line.
+CPP_DOC_TRAILING_PREFIXES = ("///<", "//!<")
+CPP_EMPTY_BLOCK_COMMENT = "/**/"
+# Files whose definitions can be public declarations.
+HEADER_SUFFIXES = (".h", ".hpp", ".hh", ".hxx")
 
 # C++ attribute macros of ESP-IDF: blanked before parsing, same length.
 ATTRIBUTE_MACROS = (

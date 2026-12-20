@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C417-10B1-9DDC-6CF7
+# uses-cert: stamp-file GOLD FF48-8AE9-DEC8-8F49
 """Analysis of other languages through lizard."""
 import re
 
@@ -8,7 +8,7 @@ from .. import suppressions
 from ..constants import MIN_DUPLICATE_LINES
 from ..hashing import lines_digest
 from ..model import Entity
-from . import apimetrics, cppmetrics, cppsyntax, literals
+from . import apimetrics, cppdocs, cppmetrics, cppsyntax, literals
 from .text import max_width, module_entity
 
 SEPARATOR = re.compile(r"::|\.")
@@ -43,7 +43,7 @@ def analyze(path, text, relpath):
     return module
 
 
-# uses-cert: stamp GOLD 291F-BC54-6A22-3DC1
+# uses-cert: stamp GOLD BD1E-833E-0DED-F7FC
 def _add_cpp_metrics(module, functions, text):
     """Add max_nesting to the C++ functions, measured on the syntax tree.
 
@@ -58,17 +58,25 @@ def _add_cpp_metrics(module, functions, text):
     for func in functions:
         node = _matching_node(nodes, func)
         if node is not None:
-            func.metrics.update(_node_metrics(node))
+            func.metrics.update(
+                _node_metrics(node, text.encode("utf-8"), module.path))
 
 
-# uses-cert: stamp GOLD B36D-9444-E043-76A4
-def _node_metrics(node):
-    """Metrics of one C++ function measured on its syntax node."""
+# uses-cert: stamp GOLD 93B8-1287-6838-A545
+def _node_metrics(node, source, path):
+    """Metrics of one C++ function measured on its syntax node.
+
+    is_public counts only for a definition in a header: a definition in a
+    source file is never a public declaration.
+    """
     return {
         "max_nesting": cppmetrics.max_nesting(node),
         "return_count": cppmetrics.return_count(node),
         "boolean_parameters": cppmetrics.boolean_parameters(node),
         "activated_objects": cppmetrics.activated_objects(node),
+        "has_docstring": cppdocs.has_doc_before(node, source),
+        "is_public": (cppdocs.is_header(path)
+                      and cppdocs.is_public_declaration(node)),
     }
 
 

@@ -35,7 +35,7 @@ FUNCTION_KEYS = {
     "cyclomatic_complexity", "parameter_count", "length_lines",
     "max_line_width", "return_count", "boolean_parameters",
     "generic_name", "swallowed_errors", "magic_numbers", "max_nesting",
-    "activated_objects",
+    "activated_objects", "has_docstring", "is_public",
 }
 MODULE_KEYS = {"length_lines", "magic_numbers", "max_line_width",
                "todo_count"}
@@ -111,11 +111,17 @@ def test_cpp_function_metric_keys_and_defaults():
         assert function.metrics["magic_numbers"] == 0
         assert function.metrics["generic_name"] is False
         assert function.metrics["swallowed_errors"] == 0
+        # Definitions in a source file are never public (micro-step 0.6).
+        assert function.metrics["is_public"] is False
+        assert function.metrics["has_docstring"] is False
 
 
 def test_cpp_header_function_metrics():
     (manhattan,) = _functions(_analyze("shapes.hpp"))
     assert set(manhattan.metrics) == FUNCTION_KEYS
+    # Inline in the named namespace geo, with no comment above it.
+    assert manhattan.metrics["has_docstring"] is False
+    assert manhattan.metrics["is_public"] is True
     assert manhattan.metrics["cyclomatic_complexity"] == 1
     assert manhattan.metrics["parameter_count"] == 2
     assert manhattan.metrics["length_lines"] == 3
