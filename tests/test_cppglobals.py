@@ -66,6 +66,8 @@ def test_mutable_globals_are_listed(source, expected):
     "thread_local const int t = 1;",
     "const int& r = a;",
     "const int* const p = 0;",
+    "constexpr const char *p = \"x\";",
+    "char * const q = 0;",
     "int f(int);",
     "void g() {}",
     "typedef int T;",
