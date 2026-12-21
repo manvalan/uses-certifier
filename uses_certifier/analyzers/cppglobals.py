@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 706E-544B-0F6F-1D9D
+# uses-cert: stamp-file GOLD 2D61-F520-28FF-5827
 """Global state of C++ sources, read on the tree-sitter tree.
 
 mutable_globals lists the mutable variables of file, namespace and extern
@@ -15,6 +15,7 @@ from ..constants import (
     CPP_ASSIGNMENT_NODE,
     CPP_CALL_NODE,
     CPP_CONST_SPECIFIER_TEXTS,
+    CPP_CONSTEXPR_TEXT,
     CPP_DECLARATION_NODE,
     CPP_DECLARATOR_FIELD,
     CPP_FIELD_EXPRESSION,
@@ -73,16 +74,14 @@ def _global_declarations(root):
     return found
 
 
-# uses-cert: stamp GOLD 7FA2-6710-EBAC-C9CA
+# uses-cert: stamp GOLD 6DED-6454-E0E7-1487
 def _mutable_names(declaration):
     """Names of the mutable variables that one declaration introduces."""
-    const_type = _has_const_specifier(declaration)
     names = []
     for declarator in declaration.children_by_field_name(
             CPP_DECLARATOR_FIELD):
         name = _variable_name(declarator)
-        if name is not None and (not const_type
-                                 or _has_mutable_pointer(declarator)):
+        if name is not None and not _is_read_only(declaration, declarator):
             names.append(name)
     return names
 
@@ -107,17 +106,37 @@ def _inner_declarator(node):
     return node.child_by_field_name(CPP_DECLARATOR_FIELD)
 
 
-# uses-cert: stamp GOLD 159C-AE1C-2A76-B550
-def _has_mutable_pointer(declarator):
-    """True when a pointer in the declarator chain can itself change: a
-    pointer without const, so that ``const T* p`` is mutable."""
+# uses-cert: stamp GOLD 4293-C533-8903-1ACA
+def _is_read_only(declaration, declarator):
+    """True when the variable cannot change. A constexpr declaration is
+    read-only; a pointer is read-only when its own const (``T* const p``)
+    says so, whatever the pointee is; otherwise the const of the
+    declaration decides, so that ``const T* p`` is mutable."""
+    if _is_constexpr(declaration):
+        return True
+    pointer = _outer_pointer(declarator)
+    if pointer is not None:
+        return _is_const_qualified(pointer)
+    return _has_const_specifier(declaration)
+
+
+# uses-cert: stamp GOLD 4064-7B41-EF9B-3F08
+def _is_constexpr(declaration):
+    """True when the declaration carries the constexpr specifier."""
+    return any(child.type == CPP_TYPE_QUALIFIER_NODE
+               and child.text == CPP_CONSTEXPR_TEXT
+               for child in declaration.children)
+
+
+# uses-cert: stamp GOLD 5A89-661A-7889-24A4
+def _outer_pointer(declarator):
+    """The pointer declarator closest to the variable name, or None."""
     node = declarator
     while node is not None and node.type != CPP_IDENTIFIER_NODE:
-        if (node.type == CPP_POINTER_DECLARATOR
-                and not _is_const_qualified(node)):
-            return True
+        if node.type == CPP_POINTER_DECLARATOR:
+            return node
         node = _inner_declarator(node)
-    return False
+    return None
 
 
 # uses-cert: stamp GOLD BBD6-5DDD-7E4C-336D
