@@ -367,6 +367,15 @@ class Rule:
 Suppressed violations stay in the certificate with `"suppressed": true`,
 so they remain visible in review.
 
+## Which files are certified
+
+Every supported source under the project is certified, except hidden
+folders, the paths in `exclude` and *build trees*: folders that hold
+`CMakeCache.txt`, `build.ninja` or a `CMakeFiles` folder. Each skipped build
+tree is named on stderr (`skipped build tree: <path>`). `.gitignore` is
+deliberately not read: ignoring a source would hide it from the check.
+Build outside the source tree when you can.
+
 ## Project configuration
 
 A `.uses-certifier.yaml` file in the project root picks the rulesets,

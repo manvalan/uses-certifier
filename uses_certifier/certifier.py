@@ -1,10 +1,11 @@
-# uses-cert: stamp-file GOLD 2148-EFC3-BC2F-DE72
+# uses-cert: stamp-file GOLD C8DB-8BDD-9F16-5767
 """Certification of a tree of sources."""
 import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import analyzers, duplicates, evaluator, markers
+from . import analyzers, buildtrees, duplicates, evaluator, markers
 from .model import NOT_CERTIFIED
 from .scoring import Scorer
 
@@ -120,10 +121,22 @@ def discover(root, config):
             yield path, relpath
 
 
-# uses-cert: stamp GOLD 3948-ABFC-AC53-99E8
+# uses-cert: stamp GOLD A755-E706-D1AF-B5BF
 def _walk(root):
-    """Every file under root, skipping hidden folders."""
+    """Every file under root, skipping hidden folders and the build trees,
+    which are named on stderr."""
     for folder, dirs, files in os.walk(root):
-        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        dirs[:] = [d for d in dirs if not d.startswith(".")
+                   and not _skipped_build_tree(root, Path(folder) / d)]
         for name in files:
             yield Path(folder) / name
+
+
+# uses-cert: stamp GOLD 2358-16FC-9837-D1B6
+def _skipped_build_tree(root, folder):
+    """True, after naming it on stderr, for a build tree."""
+    if not buildtrees.is_build_tree(folder):
+        return False
+    relative = folder.relative_to(root).as_posix()
+    print(f"skipped build tree: {relative}", file=sys.stderr)
+    return True
