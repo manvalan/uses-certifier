@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 19F8-9DD2-57A7-DD14
+# uses-cert: stamp-file GOLD 1445-3B4E-11BE-1639
 """Data structures shared by the certifier."""
 from dataclasses import dataclass, field
 from typing import Any, Optional
@@ -47,7 +47,7 @@ class Violation:
     suppressed: bool = False
 
 
-# uses-cert: stamp GOLD CF1E-C7BE-E76F-E3ED
+# uses-cert: stamp GOLD B133-5A30-C096-5831
 # uses-cert: ignore[CC-008] data holder for the certificate
 @dataclass
 class Entity:
@@ -78,11 +78,13 @@ class Entity:
     synthetic: bool = False
     body_hash: str = ""
 
-    # uses-cert: stamp GOLD FCC4-DC5E-A0F5-37E7
+    # uses-cert: stamp GOLD 74CF-A088-1E79-0B51
     @property
     def is_public(self):
-        """True when the name does not start with an underscore."""
-        return not self.name.startswith("_")
+        """True when the is_public metric says so, when an analyser measured
+        it (C++ declarations in headers). Otherwise, true when the name does
+        not start with an underscore."""
+        return self.metrics.get("is_public", not self.name.startswith("_"))
 
     # uses-cert: stamp GOLD 7161-611F-212E-3905
     def walk(self):

@@ -9,6 +9,12 @@ from uses_certifier import config, rules
 RULES = Path(__file__).parent / "fixtures" / "rules"
 
 
+@pytest.fixture(autouse=True)
+def rules_location(monkeypatch):
+    """Commands that look for the rules (check, cmake) find the test ones."""
+    monkeypatch.setenv(rules.ENV_VAR, str(RULES))
+
+
 @pytest.fixture
 def rulebook():
     """Test rules."""

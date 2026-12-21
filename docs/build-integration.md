@@ -1,8 +1,9 @@
 # Build integration
 
 `uses-certifier check` compares the sources with the committed
-`certification/uses-certificate.json`. It needs no rules and no network, runs in well
-under a second on typical projects, and exits with code 1 when:
+`certification/uses-certificate.json`. It needs the current rules (the same
+lookup as `certify`) but no network, runs in well under a second on typical
+projects, and exits with code 1 when:
 
 - a method, class or file changed after it was certified (`INVALID`),
 - new code is not in the certificate (`UNCERTIFIED`),
