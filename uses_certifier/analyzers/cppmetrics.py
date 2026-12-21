@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 85F4-CD9E-0DBF-51AE
+# uses-cert: stamp-file GOLD 9274-EFDB-A1B7-6BDB
 """Metrics of C++ functions, measured on the tree-sitter tree.
 
 The nesting rules mirror uses_certifier.analyzers.pymetrics.max_nesting;
@@ -34,7 +34,7 @@ from ..constants import (
 )
 
 
-# uses-cert: stamp GOLD EEE2-E2C4-3DB9-E09F
+# uses-cert: stamp GOLD 5A05-C647-0109-2B2E
 def function_nodes(root):
     """Every function definition under root, in source order.
 
@@ -52,7 +52,7 @@ def function_nodes(root):
     return found
 
 
-# uses-cert: stamp GOLD 50CA-7200-77A5-543D
+# uses-cert: stamp GOLD 0438-70AE-18FE-BBF1
 def max_nesting(function):
     """Deepest block nesting of a function definition node.
 
@@ -74,7 +74,7 @@ def max_nesting(function):
     return _depth_of(function.child_by_field_name("body"), 0)
 
 
-# uses-cert: stamp GOLD E4D3-D142-7B30-1853
+# uses-cert: stamp GOLD 3AB2-38C3-BBBE-E58C
 def _depth_of(node, depth):
     """Deepest depth reached by a statement that sits at depth."""
     if node is None:
@@ -92,7 +92,7 @@ def _depth_of(node, depth):
     return deepest
 
 
-# uses-cert: stamp GOLD D575-9296-397E-9A78
+# uses-cert: stamp GOLD F004-AD80-6EEE-30D8
 def _body_depth(body, depth):
     """Depth reached inside a nested body, one level deeper than depth."""
     if body is None:
@@ -100,14 +100,14 @@ def _body_depth(body, depth):
     return _depth_of(body, depth + 1)
 
 
-# uses-cert: stamp GOLD B8F6-D4C7-B7CF-DED1
+# uses-cert: stamp GOLD C67E-4B88-EB53-4DF4
 def _children_depth(node, depth):
     """Deepest depth among the children of a block at the same depth."""
     return max((_depth_of(child, depth) for child in node.children),
                default=depth)
 
 
-# uses-cert: stamp GOLD CCBA-BECE-6087-62BA
+# uses-cert: stamp GOLD D172-80CB-820C-FB40
 def _if_depth(node, depth):
     """Deepest depth of an if statement with its optional else."""
     deepest = _body_depth(node.child_by_field_name("consequence"), depth)
@@ -117,7 +117,7 @@ def _if_depth(node, depth):
     return max(deepest, _else_depth(alternative, depth))
 
 
-# uses-cert: stamp GOLD 3E5D-CBDC-CCDE-3AC8
+# uses-cert: stamp GOLD F643-8000-1957-B6D0
 def _else_depth(clause, depth):
     """Depth reached by an else clause: an else if stays at depth."""
     statement = clause.named_children[0]
@@ -126,7 +126,7 @@ def _else_depth(clause, depth):
     return _body_depth(statement, depth)
 
 
-# uses-cert: stamp GOLD 8122-98F9-F122-49B2
+# uses-cert: stamp GOLD D21F-AE92-C21B-8D3D
 def _try_depth(node, depth):
     """Deepest depth of a try statement and of its catch clauses."""
     bodies = [node.child_by_field_name("body")]
@@ -136,7 +136,7 @@ def _try_depth(node, depth):
     return max(_body_depth(body, depth) for body in bodies)
 
 
-# uses-cert: stamp GOLD 810D-CEF7-FDB9-B102
+# uses-cert: stamp GOLD 1BFE-6611-A1CE-79F9
 def return_count(function):
     """Number of return statements of a function definition node.
 
@@ -148,7 +148,7 @@ def return_count(function):
                if node.type == CPP_RETURN_NODE)
 
 
-# uses-cert: stamp GOLD FC87-FDBB-BE76-D832
+# uses-cert: stamp GOLD 5833-5E5F-6FF8-7AB0
 def boolean_parameters(function):
     """Number of parameters of a function definition node of type bool.
 
@@ -159,7 +159,7 @@ def boolean_parameters(function):
     return sum(1 for node in _parameter_nodes(function) if _is_boolean(node))
 
 
-# uses-cert: stamp GOLD 75C8-F296-4B8A-56DF
+# uses-cert: stamp GOLD AA2E-DD0C-B590-06AC
 def own_nodes(root):
     """Nodes under root, depth first, without entering opaque nodes."""
     stack = [] if root is None else [root]
@@ -170,7 +170,7 @@ def own_nodes(root):
             stack.extend(node.children)
 
 
-# uses-cert: stamp GOLD D8AA-ECC0-3D29-04ED
+# uses-cert: stamp GOLD F3E6-845A-460F-41B3
 def _parameter_nodes(function):
     """Parameter declarations of the parameter list of the function."""
     declarator = _function_declarator(function)
@@ -181,7 +181,7 @@ def _parameter_nodes(function):
             if child.type in CPP_PARAMETER_NODES]
 
 
-# uses-cert: stamp GOLD 5153-5A8B-EC96-4940
+# uses-cert: stamp GOLD B52F-EDD5-8BB9-F8CD
 def _function_declarator(function):
     """The function declarator, found through pointer or reference
     declarators that wrap it, or None when there is none."""
@@ -191,7 +191,7 @@ def _function_declarator(function):
     return node
 
 
-# uses-cert: stamp GOLD A5FD-369D-190A-5ED5
+# uses-cert: stamp GOLD 5C05-4C68-09A3-9D12
 def _is_boolean(parameter):
     """True for a parameter of plain type bool: not a pointer, an array or
     a function."""
@@ -202,7 +202,7 @@ def _is_boolean(parameter):
     return declarator is None or declarator.type in CPP_PLAIN_DECLARATORS
 
 
-# uses-cert: stamp GOLD 064B-175C-577F-DAA4
+# uses-cert: stamp GOLD F933-4085-B878-AE34
 def activated_objects(function, fields=frozenset()):
     """Number of distinct names a function activates.
 
@@ -219,7 +219,7 @@ def activated_objects(function, fields=frozenset()):
     return len(names)
 
 
-# uses-cert: stamp GOLD 333B-63EE-40F6-D638
+# uses-cert: stamp GOLD DD01-8A45-4590-3A76
 def _parameter_names(function):
     """Names declared by the parameters; an unnamed parameter adds none."""
     names = set()
@@ -229,7 +229,7 @@ def _parameter_names(function):
     return names
 
 
-# uses-cert: stamp GOLD FE6A-44AF-5172-B857
+# uses-cert: stamp GOLD BB34-191C-6194-7230
 def _declared_names(body):
     """Names declared by the declarations of a body, outside lambdas."""
     names = set()
@@ -238,7 +238,7 @@ def _declared_names(body):
     return names
 
 
-# uses-cert: stamp GOLD BD0C-C93C-2B7F-248F
+# uses-cert: stamp GOLD 2E57-5124-DA55-D6C0
 def _declaration_names(node):
     """Names introduced by one declaration or range-for; none otherwise."""
     if node.type == CPP_DECLARATION_NODE:
@@ -250,7 +250,7 @@ def _declaration_names(node):
     return []
 
 
-# uses-cert: stamp GOLD 8B45-746D-BB12-EFA5
+# uses-cert: stamp GOLD D68D-56F9-5972-BB64
 def _declarator_names(node):
     """Names declared by a declarator, through the wrappers around it."""
     if node is None:
@@ -263,7 +263,7 @@ def _declarator_names(node):
     return _declarator_names(_wrapped_declarator(node))
 
 
-# uses-cert: stamp GOLD 9B84-3D9C-CE21-3B3F
+# uses-cert: stamp GOLD 1A20-EBCD-4795-4543
 def _wrapped_declarator(node):
     """The declarator that a pointer, reference or function declarator
     wraps. A reference declarator has no field name for it."""
@@ -272,7 +272,7 @@ def _wrapped_declarator(node):
     return node.child_by_field_name("declarator")
 
 
-# uses-cert: stamp GOLD CCFA-0308-4307-3493
+# uses-cert: stamp GOLD 8AF9-58CD-B8DE-40A9
 def _field_names(body):
     """The this->field accesses of a body, each name once."""
     return {CPP_THIS_PREFIX
@@ -280,14 +280,14 @@ def _field_names(body):
             for node in own_nodes(body) if _is_this_field(node)}
 
 
-# uses-cert: stamp GOLD 1A76-BACF-9A9F-78B1
+# uses-cert: stamp GOLD 38DD-5EC9-EAED-FB21
 def _bare_field_names(body, fields):
     """this->name for each bare identifier of a body that names a field."""
     return {CPP_THIS_PREFIX + name for name in _bare_identifiers(body)
             if name in fields}
 
 
-# uses-cert: stamp GOLD D3EA-DDA8-0BA5-88A3
+# uses-cert: stamp GOLD 06F8-9665-7A60-A0B4
 def _bare_identifiers(body):
     """Names of the plain identifiers of a body that are not callees.
 
@@ -298,7 +298,7 @@ def _bare_identifiers(body):
             if node.type == CPP_IDENTIFIER_NODE and not _is_callee(node)}
 
 
-# uses-cert: stamp GOLD 81BC-AE6B-E07D-380A
+# uses-cert: stamp GOLD F516-2845-0DCF-6B5C
 def _is_this_field(node):
     """True for a this->field access that is not the callee of a call."""
     if node.type != CPP_FIELD_EXPRESSION:
@@ -309,7 +309,7 @@ def _is_this_field(node):
     return not _is_callee(node)
 
 
-# uses-cert: stamp GOLD 10AF-A81D-08DD-39A8
+# uses-cert: stamp GOLD 27B6-8B66-3DE8-E420
 def _is_callee(node):
     """True when the node is the function part of a call expression."""
     parent = node.parent
@@ -317,7 +317,7 @@ def _is_callee(node):
             and parent.child_by_field_name("function") == node)
 
 
-# uses-cert: stamp GOLD F628-A3DB-D507-C918
+# uses-cert: stamp GOLD 0FBD-0E2C-42CB-498B
 def local_names(function):
     """Names of the parameters and of the declarations of a function body:
     the names that hide a global or a field of the same name."""
@@ -325,7 +325,7 @@ def local_names(function):
     return _parameter_names(function) | _declared_names(body)
 
 
-# uses-cert: stamp GOLD 8331-E05B-5E51-1149
+# uses-cert: stamp GOLD 1B2B-6894-BA3D-4FA3
 def is_const_method(function):
     """True when the function declarator ends with the const qualifier."""
     declarator = _function_declarator(function)
@@ -335,7 +335,7 @@ def is_const_method(function):
         for child in declarator.children)
 
 
-# uses-cert: stamp GOLD 753E-77F1-16B5-B4E6
+# uses-cert: stamp GOLD 8726-C809-AA49-BB5D
 def function_name(function):
     """Text of the name a function is declared with, such as operator=
     or C::next; an empty string when the declarator has no name."""

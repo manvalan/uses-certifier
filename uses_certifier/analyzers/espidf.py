@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 9D26-5D48-A938-8AD3
+# uses-cert: stamp-file GOLD 2B40-C14C-0070-DDE0
 """ESP-IDF functions that return void, read from the data file of the package.
 
 The file holds one function name per line, generated from the public headers
@@ -12,21 +12,21 @@ from pathlib import Path
 from .. import constants
 
 
-# uses-cert: stamp GOLD 2009-5E77-A503-3000
+# uses-cert: stamp GOLD 397F-8E99-10C8-013B
 @functools.cache
 def void_functions():
     """Names of the ESP-IDF functions known to return void."""
     return _read_names(_data_path())
 
 
-# uses-cert: stamp GOLD 7F1F-1F97-DC38-2317
+# uses-cert: stamp GOLD 7E81-4137-FF80-4650
 def _data_path():
     """Path of the void-functions data file inside the package."""
     package = Path(__file__).resolve().parent.parent
     return package / constants.CPP_DATA_DIR / constants.CPP_VOID_FUNCTIONS_FILE
 
 
-# uses-cert: stamp GOLD 5FCE-6A36-45F9-1AB5
+# uses-cert: stamp GOLD 12B8-B40E-1101-3359
 def _read_names(path):
     """The function names of a data file; an empty set when it is missing."""
     if not path.is_file():
@@ -36,7 +36,7 @@ def _read_names(path):
                      if _is_name_line(name))
 
 
-# uses-cert: stamp GOLD 135E-6B14-AA74-8121
+# uses-cert: stamp GOLD 29DB-DB51-202D-8F35
 def _is_name_line(line):
     """True for a line that holds a function name, not a comment or blank."""
     return bool(line) and not line.startswith(constants.CPP_DATA_COMMENT)

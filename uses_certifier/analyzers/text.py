@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 7AC1-BFBD-334F-AEAF
+# uses-cert: stamp-file GOLD F8B1-211C-896F-969F
 """Text metrics shared by every language."""
 # uses-cert: ignore-file[CC-010] this file looks for exactly those words
 import re
@@ -10,19 +10,19 @@ from ..model import Entity
 TODO = re.compile(r"\b(TODO|FIXME|XXX)\b")
 
 
-# uses-cert: stamp GOLD F236-0D93-4CC8-16E9
+# uses-cert: stamp GOLD 1B62-F231-B0F0-864D
 def max_width(lines):
     """Width of the longest line."""
     return max((len(line.rstrip("\r\n")) for line in lines), default=0)
 
 
-# uses-cert: stamp GOLD 6BFA-A56B-CD53-37B2
+# uses-cert: stamp GOLD 3E15-F195-B89E-F50F
 def todo_count(lines):
     """Number of lines containing TODO, FIXME or XXX."""
     return sum(1 for line in lines if TODO.search(line))
 
 
-# uses-cert: stamp GOLD 643D-2196-540B-48B1
+# uses-cert: stamp GOLD 58CA-270A-3E2F-2792
 def module_entity(text, relpath, language):
     """Element representing the whole source file."""
     lines = text.splitlines()

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD CA15-B654-3E09-0EA8
+# uses-cert: stamp-file GOLD 01CF-FEF0-0FF0-1C46
 """Score, level and stamp code of every element."""
 from collections import Counter
 
@@ -6,34 +6,34 @@ from .constants import FULL_SCORE
 from .model import NOT_CERTIFIED
 
 
-# uses-cert: stamp GOLD F334-5944-C125-E38B
+# uses-cert: stamp GOLD 96B4-79BA-EA0D-70CB
 class Scorer:
     """Assigns scores, levels and stamps according to certification.yaml."""
 
-    # uses-cert: stamp GOLD 73FF-C4E3-9D8C-5452
+    # uses-cert: stamp GOLD 5242-2CAB-85E9-8B1F
     def __init__(self, certification, rules_digest, signer):
         self.certification = certification
         self.rules_digest = rules_digest
         self.signer = signer
 
-    # uses-cert: stamp GOLD 122B-47D6-62FE-62FB
+    # uses-cert: stamp GOLD 812F-43FF-230F-BDAB
     @property
     def levels(self):
         """Level definitions, best first."""
         return self.certification.get("levels", [])
 
-    # uses-cert: stamp GOLD 520C-D440-A0C9-8277
+    # uses-cert: stamp GOLD 5CE1-0744-55AB-0B7C
     def order(self, level_id):
         """Rank of the level: lower is better."""
         ids = [level["id"] for level in self.levels]
         return ids.index(level_id) if level_id in ids else len(ids)
 
-    # uses-cert: stamp GOLD BB36-E581-B3FC-1A18
+    # uses-cert: stamp GOLD 882E-D70A-2E39-4ACB
     def worst(self, levels):
         """The worst level of a list."""
         return max(levels, key=self.order)
 
-    # uses-cert: stamp GOLD 68FE-ABDD-E310-BD23
+    # uses-cert: stamp GOLD 6DA9-C7B3-A71A-648A
     def score_tree(self, entity):
         """Stamp the element after stamping its children."""
         for child in entity.children:
@@ -45,7 +45,7 @@ class Scorer:
         entity.stamp = self.signer.stamp(
             entity, self.rules_digest, entity.level)
 
-    # uses-cert: stamp GOLD 2BD4-A5F1-406D-9C98
+    # uses-cert: stamp GOLD F3D9-21A2-A6CE-03CD
     def _score(self, violations):
         """Points left after penalties, never below zero."""
         scoring = self.certification.get("scoring", {})
@@ -53,7 +53,7 @@ class Scorer:
         lost = sum(penalties.get(v.severity, 0) for v in violations)
         return max(scoring.get("start", FULL_SCORE) - lost, 0)
 
-    # uses-cert: stamp GOLD C338-CBE8-D111-4FDE
+    # uses-cert: stamp GOLD 1046-1298-3930-3C6C
     def _level(self, score, violations):
         """First level satisfied by the score and the violations."""
         counts = Counter(v.severity for v in violations)
@@ -62,7 +62,7 @@ class Scorer:
                 return level["id"]
         return NOT_CERTIFIED
 
-    # uses-cert: stamp GOLD A860-E93D-98B9-16FD
+    # uses-cert: stamp GOLD F2EC-F30D-0BBE-15B7
     @staticmethod
     def _satisfies(level, score, counts):
         """True when the element is within the level's limits."""
@@ -72,7 +72,7 @@ class Scorer:
                      for sev, key in limits.items())
         return within and score >= level.get("min_score", 0)
 
-    # uses-cert: stamp GOLD F692-D4E2-FF4C-82C6
+    # uses-cert: stamp GOLD D94F-429A-5611-B829
     def label(self, level_id):
         """Readable label of the level."""
         for level in self.levels:

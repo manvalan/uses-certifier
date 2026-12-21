@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 448F-4844-63CE-5C95
+# uses-cert: stamp-file GOLD 0F99-5EFA-7A50-32DB
 """JSON certificate: every element's stamp with its fingerprint.
 
 The certificate is reproducible: the same sources, rules and key always
@@ -14,7 +14,7 @@ from .constants import CERTIFICATE_FORMAT
 from .model import NOT_CERTIFIED
 
 
-# uses-cert: stamp GOLD 5679-2FA5-ADA4-866D
+# uses-cert: stamp GOLD 5ED1-A024-7DE8-DFD2
 def build(cert, root="."):
     """Certificate structure, ready for JSON; root as seen from the
     certificate's folder."""
@@ -35,7 +35,7 @@ def build(cert, root="."):
     return data
 
 
-# uses-cert: stamp GOLD 4497-0569-C0C7-1245
+# uses-cert: stamp GOLD 3938-F85E-595A-782B
 def certificate_id(data, signer):
     """Code of the whole certificate: binds every stamp, rules and level."""
     stamps = [e["stamp"] for f in data["files"] for e in walk(f)]
@@ -43,7 +43,7 @@ def certificate_id(data, signer):
                        data["level"], *stamps)
 
 
-# uses-cert: stamp GOLD 1D0E-CED8-0A75-2E27
+# uses-cert: stamp GOLD 4039-7378-C1A4-E155
 def walk(item):
     """An element of the certificate and all its descendants."""
     yield item
@@ -51,7 +51,7 @@ def walk(item):
         yield from walk(child)
 
 
-# uses-cert: stamp GOLD E0BC-8DC7-6510-5A82
+# uses-cert: stamp GOLD 9D0A-3720-4528-EBAB
 def summary(cert):
     """Element count by kind and level."""
     counts = {}
@@ -61,7 +61,7 @@ def summary(cert):
     return counts
 
 
-# uses-cert: stamp GOLD 49C1-24D7-8A6E-B6F8
+# uses-cert: stamp GOLD A3F9-4CFD-143D-2D9E
 def entity_dict(entity):
     """An element with children, metrics, violations and stamp."""
     return {
@@ -76,13 +76,13 @@ def entity_dict(entity):
     }
 
 
-# uses-cert: stamp GOLD C7AF-350D-0F39-E9DB
+# uses-cert: stamp GOLD E7DF-45C1-7F4D-0EAA
 def write(cert, path):
     """Write the certificate to a file; return its data."""
     return save(build_for(cert, path), path)
 
 
-# uses-cert: stamp GOLD 8227-B66A-8303-2412
+# uses-cert: stamp GOLD 7B12-614C-4F23-382B
 def build_for(cert, path):
     """Certificate structure for a file at path (root relative to it)."""
     folder = Path(path).resolve().parent
@@ -90,7 +90,7 @@ def build_for(cert, path):
     return build(cert, root.as_posix())
 
 
-# uses-cert: stamp GOLD A5B4-79E3-1DA4-A338
+# uses-cert: stamp GOLD C0BA-651A-1CB6-3A27
 def save(data, path):
     """Write certificate data to a file; return it."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -100,14 +100,14 @@ def save(data, path):
     return data
 
 
-# uses-cert: stamp GOLD 1389-E425-997F-81BA
+# uses-cert: stamp GOLD F05F-906A-913F-CB7B
 def read(path):
     """Read a certificate from a file."""
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
 
 
-# uses-cert: stamp GOLD D43C-871E-7AD7-2764
+# uses-cert: stamp GOLD CA77-6CED-A524-5F97
 def sources_root(path, data):
     """Folder of the certified sources, from the certificate's location."""
     return Path(path).resolve().parent / data["root"]

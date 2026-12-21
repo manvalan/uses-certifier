@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD DDB2-8220-132F-46A6
+# uses-cert: stamp-file GOLD F846-85D9-3479-EF8C
 """uses-cert comment markers: suppression directives and stamp lines."""
 import re
 
@@ -9,14 +9,14 @@ STAMP = re.compile(
     r"\s+(?P<code>[0-9A-F-]+)")
 
 
-# uses-cert: stamp GOLD DEB6-68EA-C160-6A55
+# uses-cert: stamp GOLD 3AA1-5866-3DF3-FADF
 def kind(line):
     """Marker kind on the line (ignore, stamp...) or None."""
     match = MARKER.search(line)
     return match.group(1) if match and _is_comment(line, match) else None
 
 
-# uses-cert: stamp GOLD B692-6029-E5F7-931A
+# uses-cert: stamp GOLD 65BE-9031-879C-FE63
 def _is_comment(line, match):
     """True when the marker sits in a comment.
 
@@ -29,13 +29,13 @@ def _is_comment(line, match):
     return any(before.endswith(opener) for opener in OPENERS)
 
 
-# uses-cert: stamp GOLD B514-D3E2-BDEE-0C5E
+# uses-cert: stamp GOLD CC65-FEFF-6778-0CA3
 def is_stamp(line):
     """True for a stamp line written by the certifier."""
     return kind(line) in ("stamp", "stamp-file")
 
 
-# uses-cert: stamp GOLD 184E-144A-40F7-972A
+# uses-cert: stamp GOLD 09EB-F685-2674-DBFC
 def parse_stamp(line):
     """(kind, level, code) of a stamp line, or None."""
     match = STAMP.search(line)
@@ -45,14 +45,14 @@ def parse_stamp(line):
             match.group("code"))
 
 
-# uses-cert: stamp GOLD 3030-058C-45CD-EE28
+# uses-cert: stamp GOLD 4BC2-F8B8-BADF-4251
 def strip_stamps(text):
     """The source without stamp lines: what the certifier analyses."""
     lines = text.splitlines(keepends=True)
     return "".join(line for line in lines if not is_stamp(line))
 
 
-# uses-cert: stamp GOLD 47BC-74F6-4595-D7EF
+# uses-cert: stamp GOLD 6DA4-91E4-AAF4-76B0
 def block_above(lines, first_line):
     """0-based index where the marker block right above a line begins."""
     index = first_line - 1
@@ -61,7 +61,7 @@ def block_above(lines, first_line):
     return index
 
 
-# uses-cert: stamp GOLD A913-83DF-EC19-76F2
+# uses-cert: stamp GOLD 2C14-B48E-762C-6BCC
 def line_map(text):
     """Original 1-based number of each line of the stamp-free source."""
     lines = text.splitlines()
