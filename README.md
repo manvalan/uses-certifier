@@ -224,8 +224,11 @@ committed with the sources, never scattered among them (the location can
 be changed with `certificate:` in `.uses-certifier.yaml`, or by giving
 `--certificate` a path). For every file, class and method it records metrics,
 violations, score, level, SHA-256 fingerprint and stamp code. The
-certificate itself has a `certificate_id` that binds every stamp, the
-rules and the level: changing anything in the file breaks it.
+certificate itself has a `certificate_id` computed from its whole
+content, valid for that certificate only: changing anything in the file
+breaks it. (Certificates issued before version 0.8.0, `format` 3, have a
+code that covers only the stamps, the rules and the level; it stays valid
+until the project is certified again.)
 
 The certificate is **reproducible**: the same method, class and file with
 the same rules (and key) always get the same code, and the whole file is
@@ -261,6 +264,10 @@ The function adds the `uses_certification` target, which runs
 `uses-certifier check` on every build, and makes every executable and
 library of the project (in all subdirectories, including targets defined
 after the call) depend on it. When the check fails nothing compiles.
+The module also lists the sources those targets compile, and the check
+fails on any of them that the certificate does not cover, such as a file
+excluded in the configuration or outside the project folder; see
+[what is compiled](docs/build-integration.md#what-is-compiled).
 Configuration fails when `uses-certifier` is not installed, and there is
 no option to turn the check off. Optional arguments (`TARGET`,
 `PROJECT_DIR`, `CERTIFICATE`, `AUTHORIZATIONS`, `MIN_LEVEL`, `GUARD`) and
@@ -415,6 +422,11 @@ lengths, tree-sitter (`tree-sitter-cpp`) gives the structure. Only
 | `commented_code_lines` | `//` and `/* */` lines that parse as C++ and end in `;`, `{` or `}` |
 | `parse_errors` | syntax errors; a file with errors gets no tree metrics, so it cannot reach a level |
 
+Extensions read as C++: `.c .cc .cpp .cxx .c++`, headers `.h .hh .hpp
+.hxx .h++`, inline files `.ipp .inl .tpp .txx`, modules `.ixx .cppm .ccm
+.cxxm .c++m .mpp`. A `.inc` file is not read, because many hold data or
+assembly.
+
 Header and source files are paired by name (same folder, `include/`, `src/`,
 two levels up). The fingerprint of an out-of-line method includes the class
 declaration it uses, and the class fingerprint includes its out-of-line
@@ -435,6 +447,13 @@ syntax error on purpose.
 
 Known limits:
 
+- The syntax tree does not accept every valid construct: C++20 module
+  declarations (`export module m;`) and a cast to a built-in type inside
+  braces (`f({long(x), y})`) are reported as syntax errors (CC-016). Write
+  the cast as `static_cast<long>(x)`; a module file needs an
+  authorization.
+- A method of a class template defined out of line (`Square<T>::area`) is
+  certified in its own file but does not enter the fingerprint of the class.
 - A header is matched by fully qualified class name; `Shape::area` written
   without its `geo::` namespace does not attach to `geo::Shape`.
 - A header more than two folder levels away is not found.
@@ -502,6 +521,7 @@ records the problems found adopting the certifier on a real project.
 | `scoring.py`, `signing.py` | score, level and stamp code |
 | `markers.py`, `suppressions.py`, `stamper.py` | stamp and ignore comments in the sources |
 | `certificate.py`, `check.py`, `verify.py` | JSON certificate, build check, stamp verification |
+| `compiled.py` | sources compiled by the CMake targets and not certified |
 | `authorization.py`, `migration.py` | authorizations and file-by-file migration |
 | `cmake/` | CMake module (`UsesCertifier.cmake`) |
 | `init.py`, `guide.py`, `rules_cache.py`, `templates/` | project setup, agent guide, rules download |

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1BED-AAAA-E40E-5C78
+# uses-cert: stamp-file GOLD DC9F-F4F1-F0CF-DDCD
 """Command line interface: certify, stamp, verify, check, rules."""
 import argparse
 import os
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import __version__, certificate, certifier, config, rules, signing
 from . import authorization, guide, migration, rules_cache, stamper, verify
-from . import rules_gate
+from . import compiled, rules_gate
 from .check import check, empty_certificate
 from .constants import EXIT_FAILED, EXIT_OK, EXIT_USAGE
 from .init import init_project
@@ -99,7 +99,7 @@ def _add_check(sub):
     cmd.set_defaults(handler=run_check)
 
 
-# uses-cert: stamp GOLD 888A-6A2C-1FD0-8BD6
+# uses-cert: stamp GOLD EC7E-2E74-E1EE-F1D7
 def _check_options(cmd):
     """Options shared by check and authorize."""
     cmd.add_argument("--rules", help="clone of uses-rules (or USES_RULES_PATH)")
@@ -110,6 +110,7 @@ def _check_options(cmd):
     cmd.add_argument("--authorizations",
                      help="code allowed to build without a valid "
                           f"certificate (default: {config.AUTHORIZATIONS})")
+    cmd.add_argument("--compiled", help="sources listed by the CMake module")
 
 
 # uses-cert: stamp GOLD B431-3B94-8507-8049
@@ -399,7 +400,7 @@ def _checked(path, args):
     return gate.admit(result), granted
 
 
-# uses-cert: stamp GOLD 6F97-1E3C-869E-1594
+# uses-cert: stamp GOLD 8B10-2B05-F7E0-A27F
 def _unauthorized_check(path, args):
     """(check result before the authorizations, project, sources root)."""
     data, root = _read_certificate(path, getattr(args, "root", None))
@@ -409,6 +410,8 @@ def _unauthorized_check(path, args):
     policy = migration.Policy.of(project, getattr(args, "min_level", None))
     result = check(data, certifier.discover(root, project),
                    signing.load(args.key_file), policy)
+    if getattr(args, "compiled", None):
+        compiled.report(result, args.compiled, (root, data))
     return result, project, root
 
 

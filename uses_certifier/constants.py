@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 6641-967A-C238-C7B9
+# uses-cert: stamp-file GOLD A313-C5AB-C3A7-2C74
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
@@ -21,7 +21,10 @@ PERCENT = 100.0
 MIN_DUPLICATE_LINES = 6
 
 # Certificate and stamp codes.
-CERTIFICATE_FORMAT = 3
+CERTIFICATE_FORMAT = 4
+# From this format on, the certificate code covers the whole content;
+# before, it covered only the stamps, the rules and the level.
+FULL_CONTENT_FORMAT = 4
 CODE_GROUPS = 4
 CODE_GROUP_SIZE = 4
 
@@ -109,7 +112,7 @@ CPP_DECLARATOR_WRAPPERS = frozenset({
 })
 CPP_SCOPE_SEPARATOR = "::"
 # Files whose definitions can be public declarations.
-HEADER_SUFFIXES = (".h", ".hpp", ".hh", ".hxx")
+HEADER_SUFFIXES = (".h", ".hpp", ".hh", ".hxx", ".h++")
 
 # C++ attribute macros of ESP-IDF: blanked before parsing, same length.
 ATTRIBUTE_MACROS = (
@@ -124,7 +127,16 @@ ATTRIBUTE_MACROS = (
 
 # C++ header and source lookup: source extensions, the folder names that
 # hold headers and sources, and how many parents the search climbs.
-CPP_SOURCE_SUFFIXES = (".cpp", ".cc", ".cxx", ".c")
+CPP_INLINE_SUFFIXES = (".ipp", ".inl", ".tpp", ".txx")
+CPP_MODULE_SUFFIXES = (".ixx", ".cppm", ".ccm", ".cxxm", ".c++m", ".mpp")
+CPP_SOURCE_SUFFIXES = (".cpp", ".cc", ".cxx", ".c", ".c++",
+                       *CPP_INLINE_SUFFIXES, *CPP_MODULE_SUFFIXES)
+CPP_SUFFIXES = frozenset(HEADER_SUFFIXES + CPP_SOURCE_SUFFIXES)
+# lizard picks its reader by extension and does not know them all: every
+# C++ source is given to it under this one.
+CPP_READER_SUFFIX = ".cpp"
+# Sources that a CMake target can compile: C, C++, Objective-C and CUDA.
+COMPILED_SUFFIXES = CPP_SUFFIXES | {".m", ".mm", ".cu"}
 CPP_INCLUDE_DIR = "include"
 CPP_SOURCE_DIR = "src"
 CPP_HEADER_SEARCH_DEPTH = 2

@@ -91,3 +91,51 @@ def test_authorized_code_builds_and_is_reported(cpp_project):
     code, output = build(folder)
     assert code == 0, output
     assert "AUTHORIZED   invalid lib/greet.cpp:greet: hotfix" in output
+
+
+def add_compiled(root, folder, source):
+    """Make the demo program compile one more source; configure again."""
+    path = root / source
+    path.parent.mkdir(exist_ok=True)
+    path.write_text("int extra()\n{\n    return 1;\n}\n")
+    top = root / "CMakeLists.txt"
+    top.write_text(top.read_text() +
+                   f"target_sources(demo PRIVATE {source})\n")
+    subprocess.run([CMAKE, folder], check=True, capture_output=True)
+
+
+@pytest.mark.parametrize("source", ["vendor/v.cpp", "../outside.cpp"])
+def test_compiled_code_outside_the_certificate_fails(cpp_project, source):
+    root, folder = cpp_project
+    config = root / ".uses-certifier.yaml"
+    config.write_text(config.read_text() + "exclude: ['vendor/*']\n")
+    add_compiled(root, folder, source)
+    code, output = build(folder)
+    assert code != 0
+    assert f"UNCERTIFIED  {source}" in output
+    assert not list(folder.rglob("demo"))
+
+
+def test_generated_and_object_library_sources_build(cpp_project):
+    root, folder = cpp_project
+    (root / "CMakeLists.txt").write_text(
+        (root / "CMakeLists.txt").read_text() + """
+file(WRITE ${CMAKE_BINARY_DIR}/made.cpp "int made() { return 0; }")
+add_library(parts OBJECT ${CMAKE_BINARY_DIR}/made.cpp)
+target_sources(demo PRIVATE $<TARGET_OBJECTS:parts>
+               $<$<CONFIG:Debug>:debug_only.cpp>)
+""")
+    subprocess.run([CMAKE, folder], check=True, capture_output=True)
+    code, output = build(folder)
+    assert code == 0, output
+
+
+@pytest.mark.skipif(not shutil.which("ninja"), reason="needs ninja")
+def test_multi_config_generators_are_checked(cpp_project, tmp_path_factory):
+    root, _ = cpp_project
+    folder = tmp_path_factory.mktemp("multi")
+    subprocess.run([CMAKE, "-S", root, "-B", folder, "-G",
+                    "Ninja Multi-Config"], check=True, capture_output=True)
+    assert build(folder)[0] == 0
+    add_compiled(root, folder, "../outside.cpp")
+    assert build(folder)[0] != 0
