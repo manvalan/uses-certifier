@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 9E4A-5422-6CDE-85E7
+# uses-cert: stamp-file GOLD 1BED-AAAA-E40E-5C78
 """Command line interface: certify, stamp, verify, check, rules."""
 import argparse
 import os
@@ -16,6 +16,7 @@ from .model import NOT_CERTIFIED
 from .reporters import FORMATS
 from .reporters.common import everything, with_violations
 from .reporters.console import summary
+from .reporters.verification import print_verify
 
 
 # uses-cert: stamp GOLD F2A8-F4CA-930B-E291
@@ -354,14 +355,14 @@ def _to_stamp(cert, project):
             if migration.at_level(m.level, wanted, levels)]
 
 
-# uses-cert: stamp GOLD 5D8A-196B-EBD3-6264
+# uses-cert: stamp GOLD A733-C240-7BCA-4132
 def run_verify(args):
     """Check stamps in the sources or in a JSON certificate."""
     if args.path.endswith(".json"):
         return _check_certificate(args.path, args)
     _, cert = _certify(args)
     result = verify.verify_inline(cert, cert.root)
-    _print_verify(result)
+    print_verify(result)
     return EXIT_OK if result.ok else EXIT_FAILED
 
 
@@ -380,11 +381,11 @@ def _default_certificate(args):
     return config.load(".", args.config).certificate_path(".")
 
 
-# uses-cert: stamp GOLD 261F-F812-EF8E-89FF
+# uses-cert: stamp GOLD 302B-0D08-26FF-E9FD
 def _check_certificate(path, args):
     """Check sources against a certificate and print the outcome."""
     result, _ = _checked(path, args)
-    _print_verify(result)
+    print_verify(result)
     return EXIT_OK if result.ok else EXIT_FAILED
 
 
@@ -443,33 +444,6 @@ def _no_certificate(path, project):
     print(f"note: no certificate {path} yet: every file is uncertified "
           "and builds only when authorized")
     return empty_certificate()
-
-
-# uses-cert: stamp GOLD 64DC-2D88-AEF6-71B5
-def _print_notes(result):
-    """Notes and whole-certificate problems of a verification."""
-    for note in result.notes:
-        print(f"note: {note}")
-    if not result.certificate_ok:
-        print("CERTIFICATE ID DOES NOT MATCH ITS CONTENT")
-    if not result.coverage_ok:
-        print("MIGRATION COVERAGE BELOW THE REQUIRED MINIMUM")
-
-
-# uses-cert: stamp GOLD C73E-6B6A-EE7F-9405
-def _print_verify(result):
-    """Print the outcome of a verification."""
-    _print_notes(result)
-    for kind, name, grant in result.authorized:
-        print(f"AUTHORIZED   {kind} {name}: {grant.describe()}")
-    for kind, names in result.problems.items():
-        for name in names:
-            print(f"{kind.upper():<12} {name}")
-    counts = ", ".join(f"{kind}: {len(names)}"
-                       for kind, names in result.problems.items())
-    status = "OK" if result.ok else "FAILED"
-    print(f"Certification check {status}. Valid: {result.valid}, {counts}, "
-          f"authorized: {len(result.authorized)}")
 
 
 # uses-cert: stamp GOLD F8A8-AC03-EF1B-2E4E
