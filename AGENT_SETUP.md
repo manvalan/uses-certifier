@@ -95,3 +95,6 @@ the project level, what you changed to get there, every element still
 below Gold, every exclusion and suppression with its reason, the design
 principles the code still does not follow, and how the build now runs
 the check.
+
+From then on, every change to the project follows
+[AGENT_INSTRUCTIONS.md](AGENT_INSTRUCTIONS.md).
