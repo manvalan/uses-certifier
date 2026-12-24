@@ -134,6 +134,10 @@ the rule). The current grace period ends on **2027-03-01** (00:00 UTC)
 and covers CTF-008 (from 12 to 7 methods per class) and the new rules
 CTF-010 to CTF-013.
 
+In short: code that was Gold under the old rules **stays Gold, with a
+DEPRECATED warning, until 2027-03-01**. New or changed code follows the
+new rules at once. From 2027-03-01 the new rules apply to all code.
+
 During the grace period, an element that was Gold in the previous
 certificate and whose code has not changed keeps its level. `certify`
 reports its violation as `[DEPRECATED, fix by 2027-03-01]` and `check`
