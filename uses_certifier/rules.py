@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1286-EDC8-740E-ABE0
+# uses-cert: stamp-file GOLD 6F39-E14A-C272-E8D3
 """Loading of YAML rulesets and of the certification settings."""
 import os
 from dataclasses import asdict, fields
@@ -16,35 +16,46 @@ REQUIRED = ("id", "name", "title", "scope", "metric", "operator",
             "threshold", "severity")
 
 
-# uses-cert: stamp GOLD DB99-8084-479C-7D9A
+# uses-cert: stamp GOLD 8F9A-6763-1FD3-A611
 class RulesError(Exception):
     """Missing or invalid rulesets."""
 
 
-# uses-cert: stamp GOLD 8B21-39CD-9C6C-09F1
+# uses-cert: stamp GOLD F8FD-C628-FBD7-BFE0
 class RuleBook:
     """Active rules and level settings."""
 
-    # uses-cert: stamp GOLD 1D01-5985-31F3-6DA4
+    # uses-cert: stamp GOLD 2A3F-107E-591A-3F21
     def __init__(self, rules, certification, principles=()):
         self.rules = rules
         self.certification = certification
         self.principles = list(principles)
 
-    # uses-cert: stamp GOLD 6D66-3E46-C625-E0A0
+    # uses-cert: stamp GOLD E8F6-0645-04D4-B78C
     @property
     def digest(self):
         """Fingerprint of rules and levels: changes with the yardstick."""
-        data = [asdict(r) for r in self.rules]
+        data = [_digest_fields(r) for r in self.rules]
         return json_digest({"rules": data, "cert": self.certification})
 
-    # uses-cert: stamp GOLD 52F6-40ED-E341-CA26
+    # uses-cert: stamp GOLD BA9C-7F87-450F-6869
     def rulesets(self):
         """Names of the rulesets the active rules come from."""
         return sorted({rule.ruleset for rule in self.rules})
 
 
-# uses-cert: stamp GOLD 6D26-E21C-078B-27ED
+# uses-cert: stamp GOLD 16ED-11BA-4219-165E
+def _digest_fields(rule):
+    """Fields of a rule that take part in the fingerprint. An unset
+    signature_rule is left out, so rulesets that do not use it keep the
+    fingerprint they had before it existed."""
+    data = asdict(rule)
+    if not rule.signature_rule:
+        del data["signature_rule"]
+    return data
+
+
+# uses-cert: stamp GOLD CDC6-0687-4385-E4DC
 def resolve_path(explicit=None):
     """Rules folder: option, environment variable, fetched cache, or an
     error."""
@@ -60,7 +71,7 @@ def resolve_path(explicit=None):
     return path
 
 
-# uses-cert: stamp GOLD 6668-ED8A-78ED-D3C8
+# uses-cert: stamp GOLD 582C-4427-F18A-29F9
 def load(root, config):
     """Load the rules from root, applying the project configuration."""
     rules = []
@@ -72,7 +83,7 @@ def load(root, config):
                     load_principles(root))
 
 
-# uses-cert: stamp GOLD FC15-30BD-63DF-7CD2
+# uses-cert: stamp GOLD BBC3-7EF8-FD90-FD9A
 def load_principles(root):
     """Design principles of every file in principles/ (may be none).
 
@@ -89,7 +100,7 @@ def load_principles(root):
     return found
 
 
-# uses-cert: stamp GOLD 2670-998F-BB6C-4963
+# uses-cert: stamp GOLD CD7C-D78D-71A6-9775
 def _load_ruleset(file, wanted):
     """Rules of a file, when its ruleset is among the requested ones."""
     data = _read_yaml(file)
@@ -99,7 +110,7 @@ def _load_ruleset(file, wanted):
     return [_make_rule(raw, name, file) for raw in data.get("rules", [])]
 
 
-# uses-cert: stamp GOLD CF5A-1D2C-CC3A-E29C
+# uses-cert: stamp GOLD C383-4B03-C4B4-FBB4
 def _make_rule(raw, ruleset, file):
     """Build a rule, checking the mandatory fields."""
     missing = [key for key in REQUIRED if key not in raw]
@@ -110,7 +121,7 @@ def _make_rule(raw, ruleset, file):
     return Rule(ruleset=ruleset, **known)
 
 
-# uses-cert: stamp GOLD C84B-3BDD-11D3-DBB1
+# uses-cert: stamp GOLD DE33-C053-3C6E-9561
 def _read_yaml(path):
     """Read a YAML file, reporting clearly when it is missing."""
     if not path.is_file():

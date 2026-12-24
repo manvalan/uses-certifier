@@ -374,6 +374,35 @@ class Rule:
 Suppressed violations stay in the certificate with `"suppressed": true`,
 so they remain visible in review.
 
+### Signatures imposed by external frameworks
+
+The signature rules (those marked `signature_rule: true` in uses-rules:
+CTF-006, CC-001, CC-002) apply to the functions whose signature we
+decide. A callback that an external framework stores in one of its
+tables, or the override of a virtual method of an external class, must
+keep the framework's signature. Declare it on its definition line or in
+the comment block right above it:
+
+```cpp
+// uses-cert: external-signature[esp_blockdev_ops_t::read] ESP-IDF 6.1
+static esp_err_t readOp(esp_blockdev_handle_t dev, uint8_t *dst,
+                        size_t dst_size, uint64_t src_addr,
+                        size_t data_read_len)
+```
+
+- Between the brackets the external type or method that imposes the
+  signature, after them the framework. A marker without both, one that
+  sits on no function definition, or two on the same function make the
+  file fail to certify.
+- Only the signature rules are skipped, for that function. Every other
+  rule still applies, and the imposed parameters still count as
+  activated objects: the function stays a thin adapter that hands the
+  work to a function of ours (DP-028).
+- The certificate lists the declared functions in `external_signatures`
+  (path, function, line, external type, framework), `certify` prints
+  them, and `check` fails when a declaration is added, removed or
+  changed after certification.
+
 ## Project configuration
 
 A `.uses-certifier.yaml` file in the project root picks the rulesets,

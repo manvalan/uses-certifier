@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1075-E5B8-600E-D9AC
+# uses-cert: stamp-file GOLD 1BCD-E4B2-B4A3-26F0
 """JSON certificate: every element's stamp with its fingerprint.
 
 The certificate is reproducible: the same sources, rules and key always
@@ -9,13 +9,13 @@ import os
 from dataclasses import asdict
 from pathlib import Path
 
-from . import __version__
+from . import __version__, signatures
 from .constants import CERTIFICATE_FORMAT, FULL_CONTENT_FORMAT
 from .hashing import json_digest
 from .model import NOT_CERTIFIED
 
 
-# uses-cert: stamp GOLD 5ED1-A024-7DE8-DFD2
+# uses-cert: stamp GOLD 6E37-7CAF-A34D-2CDE
 def build(cert, root="."):
     """Certificate structure, ready for JSON; root as seen from the
     certificate's folder."""
@@ -32,11 +32,21 @@ def build(cert, root="."):
         "failures": cert.failures,
         "files": [entity_dict(m) for m in cert.modules],
     }
+    _add_external_signatures(data, cert)
     data["certificate_id"] = certificate_id(data, cert.scorer.signer)
     return data
 
 
-# uses-cert: stamp GOLD 32BD-938E-94E1-2267
+# uses-cert: stamp GOLD 27C6-10C3-766B-8DE9
+def _add_external_signatures(data, cert):
+    """List the functions with an imposed signature, when there are any:
+    certificates of projects without them stay as they were."""
+    found = signatures.declared(cert.entities())
+    if found:
+        data["external_signatures"] = found
+
+
+# uses-cert: stamp GOLD 581C-5546-7A60-C645
 def certificate_id(data, signer):
     """Code of the whole certificate, valid only for this content."""
     if data.get("format", 0) < FULL_CONTENT_FORMAT:
@@ -45,7 +55,7 @@ def certificate_id(data, signer):
     return signer.code("certificate", json_digest(content))
 
 
-# uses-cert: stamp GOLD 80F5-0A31-0D21-862E
+# uses-cert: stamp GOLD E64B-ABE2-6E88-0924
 def _stamps_id(data, signer):
     """Code of a certificate issued before FULL_CONTENT_FORMAT: binds
     only the stamps, the rules and the level."""
@@ -54,7 +64,7 @@ def _stamps_id(data, signer):
                        data["level"], *stamps)
 
 
-# uses-cert: stamp GOLD 4039-7378-C1A4-E155
+# uses-cert: stamp GOLD 5123-6E3E-10D4-72E2
 def walk(item):
     """An element of the certificate and all its descendants."""
     yield item
@@ -62,7 +72,7 @@ def walk(item):
         yield from walk(child)
 
 
-# uses-cert: stamp GOLD 9D0A-3720-4528-EBAB
+# uses-cert: stamp GOLD 4506-E9C4-019F-39FE
 def summary(cert):
     """Element count by kind and level."""
     counts = {}
@@ -72,7 +82,7 @@ def summary(cert):
     return counts
 
 
-# uses-cert: stamp GOLD A3F9-4CFD-143D-2D9E
+# uses-cert: stamp GOLD 2BBD-8FA6-CFF3-838E
 def entity_dict(entity):
     """An element with children, metrics, violations and stamp."""
     return {
@@ -87,13 +97,13 @@ def entity_dict(entity):
     }
 
 
-# uses-cert: stamp GOLD E7DF-45C1-7F4D-0EAA
+# uses-cert: stamp GOLD CE00-D765-DFAD-0758
 def write(cert, path):
     """Write the certificate to a file; return its data."""
     return save(build_for(cert, path), path)
 
 
-# uses-cert: stamp GOLD 7B12-614C-4F23-382B
+# uses-cert: stamp GOLD 3CEC-5868-7FF6-5A47
 def build_for(cert, path):
     """Certificate structure for a file at path (root relative to it)."""
     folder = Path(path).resolve().parent
@@ -101,7 +111,7 @@ def build_for(cert, path):
     return build(cert, root.as_posix())
 
 
-# uses-cert: stamp GOLD C0BA-651A-1CB6-3A27
+# uses-cert: stamp GOLD D155-96BA-3168-C38F
 def save(data, path):
     """Write certificate data to a file; return it."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -111,14 +121,14 @@ def save(data, path):
     return data
 
 
-# uses-cert: stamp GOLD F05F-906A-913F-CB7B
+# uses-cert: stamp GOLD 12A6-772A-D5F7-D556
 def read(path):
     """Read a certificate from a file."""
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
 
 
-# uses-cert: stamp GOLD CA77-6CED-A524-5F97
+# uses-cert: stamp GOLD 175F-BDD7-C53B-44F1
 def sources_root(path, data):
     """Folder of the certified sources, from the certificate's location."""
     return Path(path).resolve().parent / data["root"]

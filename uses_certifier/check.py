@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 0CEC-E233-91C6-7253
+# uses-cert: stamp-file GOLD 2EC2-D498-5967-0BC6
 """Build-time check: do the sources match their certificate?
 
 The certificate is the JSON file and, when the project keeps them, the
@@ -14,7 +14,7 @@ are compared with the certificate; the others are reported as legacy.
 Every problem fails the build unless a person authorized it (see
 authorization.py).
 """
-from . import certifier, migration
+from . import certifier, migration, signatures
 from .certificate import certificate_id, walk
 from .constants import CERTIFICATE_FORMAT
 from .model import NOT_CERTIFIED
@@ -22,18 +22,18 @@ from .signing import Signer
 from .verify import VerifyResult, take_stamp, written_stamps
 
 
-# uses-cert: stamp GOLD DA46-0FFE-7A2C-4E8F
+# uses-cert: stamp GOLD 8609-8AF8-A1A3-AA64
 class _Checker:
     """Compares current sources with one certificate."""
 
-    # uses-cert: stamp GOLD D6FB-7BC8-3CF4-81DE
+    # uses-cert: stamp GOLD B212-1734-8B5A-6B75
     def __init__(self, data, signer, policy):
         self.data = data
         self.signer = _effective_signer(data, signer)
         self.policy = policy
         self.result = VerifyResult()
 
-    # uses-cert: stamp GOLD A06B-43A4-77F9-CF90
+    # uses-cert: stamp GOLD 2B8B-C839-E372-C348
     def run(self, sources):
         """Check every current source and every certified file."""
         self._check_id()
@@ -47,7 +47,7 @@ class _Checker:
             self._check_coverage(len(sources))
         return self.result
 
-    # uses-cert: stamp GOLD E79C-1450-4E14-DEBD
+    # uses-cert: stamp GOLD 4C89-F3CD-7411-9565
     def _check_id(self):
         """Check that the certificate was not edited by hand."""
         if self.signer is None:
@@ -58,7 +58,7 @@ class _Checker:
         expected = certificate_id(self.data, self.signer)
         self.result.certificate_ok = expected == self.data["certificate_id"]
 
-    # uses-cert: stamp GOLD 3F61-FBDA-F981-55D2
+    # uses-cert: stamp GOLD 4D6E-8A41-ECB3-AC19
     def _check_source(self, path, relpath, entry):
         """Check one source; legacy code being migrated is only
         reported, not compared."""
@@ -69,17 +69,19 @@ class _Checker:
             self.result.add("legacy", relpath)
             return
         self.result.files_checked += 1
-        self._compare(_Source(path, relpath), entry)
+        source = _Source(path, relpath)
+        self._compare(source, entry)
+        self._check_signatures(source)
         self._check_levels(entry)
 
-    # uses-cert: stamp GOLD ED9E-1EA5-91F3-C44E
+    # uses-cert: stamp GOLD 6DF7-D9CA-8B56-DF0F
     def _migrated(self, entry):
         """True when a certificate entry reached the wanted level."""
         levels = self.data["levels"]
         return migration.at_level(entry["level"],
                                   self.policy.wanted(levels), levels)
 
-    # uses-cert: stamp GOLD EB01-72C7-17DC-708B
+    # uses-cert: stamp GOLD 041D-CA85-FD0D-1A62
     def _compare(self, source, entry):
         """Compare the elements of one source with its certificate entry."""
         remaining = {(i["kind"], i["name"]): i for i in walk(entry)}
@@ -89,7 +91,7 @@ class _Checker:
         self.result.problems["missing"] += [
             f"{source.relpath}:{name}" for _, name in remaining]
 
-    # uses-cert: stamp GOLD B061-41E7-3D49-E133
+    # uses-cert: stamp GOLD B305-CC4D-12EC-C2D3
     def _check_element(self, source, entity, item):
         """Compare one current element with its certificate entry."""
         if item is None:
@@ -100,7 +102,7 @@ class _Checker:
                           *self._codes(entity, item))
         source.stamps.check(self.result, entity, item)
 
-    # uses-cert: stamp GOLD 15D0-E60A-85E5-3D98
+    # uses-cert: stamp GOLD EFBA-DA31-E311-9E47
     def _codes(self, entity, item):
         """(certified, current) codes; fingerprints when there is no key."""
         if self.signer is None:
@@ -108,7 +110,19 @@ class _Checker:
         digest = self.data["rules"]["digest"]
         return item["stamp"], self.signer.stamp(entity, digest, item["level"])
 
-    # uses-cert: stamp GOLD FC57-554B-61AB-B39E
+    # uses-cert: stamp GOLD 64B6-E314-BF3C-A803
+    def _check_signatures(self, source):
+        """Flag a source whose external-signature declarations differ
+        from the certified ones: they change which rules apply."""
+        certified = [item for item in self.data.get("external_signatures",
+                                                    [])
+                     if item["path"] == source.relpath]
+        current = signatures.declared(source.elements.values())
+        if _identities(certified) != _identities(current):
+            self.result.add("invalid", f"{source.relpath} (external "
+                            "signatures changed since certification)")
+
+    # uses-cert: stamp GOLD 5E40-4635-E66F-0469
     def _check_levels(self, entry):
         """Flag the elements of a checked file below the required level."""
         if not self.policy.min_level:
@@ -121,7 +135,7 @@ class _Checker:
                                 f"{item['path']}:{item['name']} "
                                 f"({item['level']})")
 
-    # uses-cert: stamp GOLD 1A96-2265-11C1-3303
+    # uses-cert: stamp GOLD 90B7-0319-D61E-7C0C
     def _check_coverage(self, total):
         """Report the progress of the migration against its minimum."""
         done = self.result.files_checked
@@ -132,11 +146,11 @@ class _Checker:
                                    self.policy.min_coverage)
 
 
-# uses-cert: stamp GOLD 6C7D-7C9D-0224-2D44
+# uses-cert: stamp GOLD EB8C-936F-D6F2-5B8D
 class _Source:
     """A source file: its current elements and its written stamps."""
 
-    # uses-cert: stamp GOLD 4AFD-4183-8E93-88F1
+    # uses-cert: stamp GOLD 5BAA-533F-72D3-B639
     def __init__(self, path, relpath):
         self.relpath = relpath
         try:
@@ -149,7 +163,7 @@ class _Source:
         self.stamps = _WrittenStamps(text)
 
 
-# uses-cert: stamp GOLD 522E-6213-2AB6-2EC1
+# uses-cert: stamp GOLD 6920-E478-259E-D60B
 class _WrittenStamps:
     """Stamps written in a source, consumed as its elements are checked.
 
@@ -158,12 +172,12 @@ class _WrittenStamps:
     every element, and no stamp may be left over.
     """
 
-    # uses-cert: stamp GOLD 2819-F84C-3C77-C271
+    # uses-cert: stamp GOLD 00BD-0D0C-B3B2-76FE
     def __init__(self, text):
         self.codes = written_stamps(text)
         self.in_use = 0 in self.codes
 
-    # uses-cert: stamp GOLD 8580-6624-AF67-D6D1
+    # uses-cert: stamp GOLD EDD5-7CB7-1F70-5937
     def check(self, result, entity, item):
         """Compare the stamp written above an element with the JSON."""
         if not self.in_use or entity.synthetic:
@@ -173,7 +187,7 @@ class _WrittenStamps:
         result.check(f"{item['path']}:{item['name']} (inline stamp)",
                      take_stamp(self.codes, line, expected), expected)
 
-    # uses-cert: stamp GOLD C02E-CD16-29C9-0B42
+    # uses-cert: stamp GOLD 07E1-2D1B-7E74-D022
     def report_stray(self, result, relpath):
         """Stamps that belong to no current element."""
         if not self.in_use:
@@ -182,7 +196,14 @@ class _WrittenStamps:
             result.add("invalid", f"{relpath}:{line} (stray inline stamp)")
 
 
-# uses-cert: stamp GOLD 96FE-000B-7DFF-20F8
+# uses-cert: stamp GOLD B448-E67D-AFDE-76D5
+def _identities(entries):
+    """What identifies external-signature declarations, line excluded."""
+    return sorted((e["function"], e["imposed_by"], e["framework"])
+                  for e in entries)
+
+
+# uses-cert: stamp GOLD 7F1D-8FDE-48A2-63FF
 def _effective_signer(data, signer):
     """Signer matching how the certificate was issued, or None when the
     certificate is signed and no key is available."""
@@ -191,7 +212,7 @@ def _effective_signer(data, signer):
     return Signer()
 
 
-# uses-cert: stamp GOLD AC99-E753-FE30-713B
+# uses-cert: stamp GOLD 8E98-1C5F-0335-2E57
 def empty_certificate():
     """Certificate of a project that has not been certified yet."""
     data = {"format": CERTIFICATE_FORMAT, "signed": False,
@@ -201,7 +222,7 @@ def empty_certificate():
     return data
 
 
-# uses-cert: stamp GOLD 5E54-5422-B534-092E
+# uses-cert: stamp GOLD 2BC8-6663-29EA-3C3C
 def check(data, sources, signer, policy=None):
     """Check the sources against a certificate."""
     return _Checker(data, signer, policy or migration.Policy()).run(sources)

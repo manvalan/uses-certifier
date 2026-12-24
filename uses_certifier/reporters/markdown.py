@@ -1,11 +1,11 @@
-# uses-cert: stamp-file GOLD 4214-5A5B-175B-4A8A
+# uses-cert: stamp-file GOLD 4B02-2639-F682-C52A
 """Markdown report, for pull request comments and wikis."""
 from ..constants import DIGEST_PREFIX
 from .common import KIND_LABELS, badge, describe, summary_rows, \
     with_violations
 
 
-# uses-cert: stamp GOLD 6543-C7E3-D6A9-9DD7
+# uses-cert: stamp GOLD 10A2-CEE7-4B2B-E1DD
 def render(cert, select=with_violations):
     """Markdown text of the report."""
     out = _header(cert) + ["", "## Source files", ""]
@@ -14,7 +14,7 @@ def render(cert, select=with_violations):
     return "\n".join(out) + "\n"
 
 
-# uses-cert: stamp GOLD 3470-D4A8-8D2D-DDBA
+# uses-cert: stamp GOLD D61D-7899-76A7-0D75
 def _header(cert):
     """Title, project level and summary table."""
     out = ["# Code certification", "",
@@ -28,7 +28,7 @@ def _header(cert):
     return out
 
 
-# uses-cert: stamp GOLD DF3E-3999-D332-9B2A
+# uses-cert: stamp GOLD 961C-E06A-AA5D-A125
 def _module_section(module, select):
     """Section of a source file with the elements worth showing."""
     out = [f"### {badge(module.level).strip()} `{module.qualname}` "

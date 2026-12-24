@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C154-71F6-F1F2-A4C5
+# uses-cert: stamp-file GOLD A67B-216A-4BFB-0354
 """Identity of C++ overloads by their signature (micro-step 0.10).
 
 The signature of a function definition is its parameter types in
@@ -30,7 +30,7 @@ TOKEN = re.compile(CPP_TOKEN_PATTERN)
 WORD = re.compile(CPP_WORD_PATTERN)
 
 
-# uses-cert: stamp GOLD 02CB-8ECC-F45C-A9DF
+# uses-cert: stamp GOLD 07D0-346D-1673-09EF
 def signature_of(function, source):
     """Signature of a function definition node, such as ``(int,char)``
     or ``(int) const``; None when the node has no function declarator.
@@ -45,7 +45,7 @@ def signature_of(function, source):
     return "(" + ",".join(types) + ")" + _qualifiers(declarator)
 
 
-# uses-cert: stamp GOLD 5FAF-4F03-7824-9846
+# uses-cert: stamp GOLD 34E5-DC44-C493-8BF7
 def name_overloads(pairs):
     """Append the signature to the qualname of every overload.
 
@@ -62,7 +62,7 @@ def name_overloads(pairs):
                 entity.qualname += signature or ""
 
 
-# uses-cert: stamp GOLD 6E2E-4DD2-E887-FFE8
+# uses-cert: stamp GOLD 8039-50DA-472E-123C
 def _parameter_types(parameters, source):
     """Normalised type of each parameter, in order; a lone void is none."""
     types = [_parameter_type(node, source) for node in parameters.children
@@ -72,13 +72,13 @@ def _parameter_types(parameters, source):
     return types
 
 
-# uses-cert: stamp GOLD AEA4-955E-FC1C-853D
+# uses-cert: stamp GOLD A76A-95C2-4292-0D7F
 def _is_parameter(node):
     """True for a parameter declaration, optional or variadic."""
     return node.type in CPP_PARAMETER_NODES or node.type == CPP_ELLIPSIS
 
 
-# uses-cert: stamp GOLD B232-6162-96B1-99B6
+# uses-cert: stamp GOLD 3EB2-83B7-E348-483D
 def _parameter_type(node, source):
     """Type of one parameter, with the markers of its declarator."""
     if node.type == CPP_ELLIPSIS:
@@ -88,7 +88,7 @@ def _parameter_type(node, source):
     return _normalised(text) + _markers(node)
 
 
-# uses-cert: stamp GOLD A7DE-B3A8-374B-DD3A
+# uses-cert: stamp GOLD AE93-2253-AEBE-D280
 def _type_end(node):
     """Byte where the type of a parameter ends: its declarator starts it,
     or else its type node, or else the parameter itself."""
@@ -99,7 +99,7 @@ def _type_end(node):
     return node.end_byte if type_node is None else type_node.end_byte
 
 
-# uses-cert: stamp GOLD 6732-4B1B-77BB-5E81
+# uses-cert: stamp GOLD C911-3633-E979-FCF7
 def _markers(node):
     """The pointer, reference and array characters of a declarator; the
     names and the digits of the declarator are not part of the type."""
@@ -111,14 +111,14 @@ def _markers(node):
                    if char in CPP_DECLARATOR_MARKERS)
 
 
-# uses-cert: stamp GOLD D3DD-16B4-B281-5BF5
+# uses-cert: stamp GOLD 7F2E-BDA4-D9E0-463E
 def _normalised(text):
     """Tokens of a type text, its top-level const first, joined with a
     space only between two words."""
     return _join(_const_first(TOKEN.findall(text)))
 
 
-# uses-cert: stamp GOLD E108-6479-6DCF-D867
+# uses-cert: stamp GOLD 1C26-4451-58B2-8AE9
 def _const_first(tokens):
     """The tokens with every const outside angle brackets moved first."""
     leading, rest, depth = [], [], 0
@@ -131,7 +131,7 @@ def _const_first(tokens):
     return leading + rest
 
 
-# uses-cert: stamp GOLD A7AE-8DE8-5BE3-E7D3
+# uses-cert: stamp GOLD C014-A2AD-7D0C-BFBE
 def _depth_after(token, depth):
     """Angle bracket depth once the token has been read."""
     if token == CPP_ANGLE_OPEN:
@@ -141,7 +141,7 @@ def _depth_after(token, depth):
     return depth
 
 
-# uses-cert: stamp GOLD 1441-CF41-F7C8-416D
+# uses-cert: stamp GOLD FF32-6FF1-4BC6-EF2B
 def _join(tokens):
     """Tokens joined with a space only where two words meet."""
     text = ""
@@ -151,13 +151,13 @@ def _join(tokens):
     return text
 
 
-# uses-cert: stamp GOLD 6BFD-18F9-F345-1AF1
+# uses-cert: stamp GOLD F8AB-00EB-1DC2-6828
 def _is_word(text):
     """True when the text starts with a word character."""
     return WORD.match(text) is not None
 
 
-# uses-cert: stamp GOLD 77BB-07B1-8BD1-C30E
+# uses-cert: stamp GOLD 78A7-5770-F263-A2BE
 def _qualifiers(declarator):
     """The const and ref-qualifiers after the parameter list."""
     return "".join(" " + child.text.decode("utf-8")
@@ -165,7 +165,7 @@ def _qualifiers(declarator):
                    if _is_qualifier(child))
 
 
-# uses-cert: stamp GOLD 2918-15F9-3A44-31A5
+# uses-cert: stamp GOLD 74F0-61FD-E51D-F049
 def _is_qualifier(node):
     """True for a const qualifier or a ref-qualifier; noexcept is not."""
     if node.type == CPP_REF_QUALIFIER_NODE:

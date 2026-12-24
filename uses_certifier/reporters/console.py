@@ -1,10 +1,11 @@
-# uses-cert: stamp-file GOLD 1645-7506-18F5-9817
+# uses-cert: stamp-file GOLD E247-0570-BD65-EF0C
 """Readable terminal report."""
+from .. import signatures
 from .common import KIND_LABELS, badge, describe, summary_rows, \
     with_violations
 
 
-# uses-cert: stamp GOLD 139D-6888-EFE4-7CD9
+# uses-cert: stamp GOLD 553B-B26D-5276-90E5
 def render(cert, select=with_violations):
     """Report text for the terminal."""
     out = [f"Certification of {cert.root}",
@@ -14,11 +15,12 @@ def render(cert, select=with_violations):
     for relpath, reason in cert.failures.items():
         out.append(f"{badge('none')} {relpath}: cannot be analysed "
                    f"({reason})")
+    out += external_signatures(cert)
     out += [""] + summary(cert)
     return "\n".join(out) + "\n"
 
 
-# uses-cert: stamp GOLD 6171-64FB-7139-B053
+# uses-cert: stamp GOLD 0C59-7312-66CF-25D6
 def _module_lines(module, select):
     """Lines of a source file and of its elements worth showing."""
     out = [f"{badge(module.level)} {module.qualname} "
@@ -30,7 +32,7 @@ def _module_lines(module, select):
     return out
 
 
-# uses-cert: stamp GOLD D8E9-D3BD-8C8A-0EDE
+# uses-cert: stamp GOLD E87A-EE3E-2621-3FD2
 def _entity_lines(entity):
     """Lines of an element with its violations."""
     head = (f"    {badge(entity.level)} {entity.kind} {entity.qualname} "
@@ -38,7 +40,18 @@ def _entity_lines(entity):
     return [head] + [f"        - {describe(v)}" for v in entity.violations]
 
 
-# uses-cert: stamp GOLD 9286-2818-2B02-295D
+# uses-cert: stamp GOLD 67E7-5E8C-5B2B-664D
+def external_signatures(cert):
+    """Functions with an imposed signature, exempt from signature rules."""
+    found = signatures.declared(cert.entities())
+    if not found:
+        return []
+    return ["", "External signatures (signature rules not applied):"] + [
+        f"  {e['path']}:{e['line']} {e['function']} - {e['imposed_by']}, "
+        f"{e['framework']}" for e in found]
+
+
+# uses-cert: stamp GOLD F2EB-5A84-D414-2FA9
 def summary(cert):
     """Summary by kind and level, with the project level."""
     out = ["Summary:"]
