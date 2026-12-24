@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 396F-BC00-7771-6F69
+# uses-cert: stamp-file GOLD C933-D74C-4E28-5A9C
 """Stamp codes: unique to one element, one version of its code and one
 version of the rules.
 
@@ -16,7 +16,7 @@ from .constants import CODE_GROUP_SIZE, CODE_GROUPS
 KEY_ENV = "USES_CERT_KEY"
 
 
-# uses-cert: stamp GOLD 603D-E014-5668-2BEF
+# uses-cert: stamp GOLD ECF1-53AB-4AA5-CA3C
 class Signer:
     """Computes stamp and certificate codes."""
 
@@ -42,11 +42,11 @@ class Signer:
         return "-".join(raw[i * CODE_GROUP_SIZE:(i + 1) * CODE_GROUP_SIZE]
                         for i in range(CODE_GROUPS))
 
-    # uses-cert: stamp GOLD E414-E054-7CDE-7333
+    # uses-cert: stamp GOLD 07FD-CD14-5CB5-4647
     def stamp(self, entity, rules_digest, level):
         """Stamp code of one element at one level."""
-        return self.code("stamp", entity.path, entity.kind, entity.qualname,
-                         entity.source_hash, rules_digest, level)
+        return self.code("stamp", *entity.identity(), entity.source_hash,
+                         rules_digest, level)
 
 
 # uses-cert: stamp GOLD 0C54-D749-8D7B-92E2
