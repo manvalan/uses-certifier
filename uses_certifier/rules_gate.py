@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 295D-5A94-A5A2-B2A9
+# uses-cert: stamp-file GOLD AC9C-583E-304F-02AC
 """Build check step that stops the check when the rules changed.
 
 The rules are read the same way as by certify: the --rules option, then
@@ -11,7 +11,7 @@ from . import certificate, config, rules, rules_check
 from .constants import EXIT_FAILED, EXIT_RULES_CHANGED
 
 
-# uses-cert: stamp GOLD F508-0BE0-6823-AEA9
+# uses-cert: stamp GOLD 56FB-9E7E-3EF0-5A52
 def build_check(path, args, check):
     """Exit code of the build check: the rules must be the ones that
     issued the certificate, then the sources are checked by check(path,
@@ -20,7 +20,7 @@ def build_check(path, args, check):
     return check(path, args) if stale is None else stale
 
 
-# uses-cert: stamp GOLD 3D93-B716-9E29-CF42
+# uses-cert: stamp GOLD 91F4-DC2A-67FF-560B
 def gate(path, rules_option=None, config_file=None):
     """None when the rules match the certificate, else the exit code.
 
@@ -42,7 +42,7 @@ def gate(path, rules_option=None, config_file=None):
     return None
 
 
-# uses-cert: stamp GOLD 4A7E-80BA-9A5F-F27E
+# uses-cert: stamp GOLD A814-ABC5-B2B9-E85C
 def _current_rules(root, rules_option, config_file):
     """(digest of the rules found now, their folder)."""
     project = config.load(root, config_file)

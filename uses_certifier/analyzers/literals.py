@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 65F9-5787-AD4E-3E83
+# uses-cert: stamp-file GOLD B53C-7788-0E01-115A
 """Magic number detection (uses-rules CC-013 and CC-014).
 
 A magic number is a numeric literal other than 0, 1 and 2 (in any
@@ -33,20 +33,20 @@ INTEGER_SUFFIX = "uUlLzZ"
 PREFIXED = ("0x", "0b")
 
 
-# uses-cert: stamp GOLD E354-1722-EE08-61D9
+# uses-cert: stamp GOLD D824-D604-652F-1E67
 def is_trivial(value):
     """True for 0, 1 and 2 (and their negative or float forms)."""
     return abs(value) in TRIVIAL_VALUES
 
 
-# uses-cert: stamp GOLD 059B-B75B-CBF5-7B5D
+# uses-cert: stamp GOLD 9363-36BF-898B-9A30
 def python_function(node):
     """Magic numbers in a Python function, signature and decorators
     included."""
     return _python_count(ast.walk(node))
 
 
-# uses-cert: stamp GOLD DB83-21CF-D45B-5F07
+# uses-cert: stamp GOLD B4DA-C690-BF55-E04B
 def python_module(tree):
     """Magic numbers of a Python module outside its functions, or 0 for
     a constants module (one without functions)."""
@@ -55,13 +55,13 @@ def python_module(tree):
     return _python_count(_outside_functions(tree))
 
 
-# uses-cert: stamp GOLD 7107-1607-7B23-C18A
+# uses-cert: stamp GOLD 15A5-7D2E-880F-7C05
 def _python_count(nodes):
     """Number of non-trivial numeric constants among the nodes."""
     return sum(1 for node in nodes if _is_python_magic(node))
 
 
-# uses-cert: stamp GOLD 1A0D-9E47-3A95-0320
+# uses-cert: stamp GOLD F6E9-C2DC-E2EF-A199
 def _is_python_magic(node):
     """True for a numeric constant that is not trivial (bool excluded)."""
     if not isinstance(node, ast.Constant):
@@ -71,7 +71,7 @@ def _is_python_magic(node):
     return numeric and not isinstance(value, bool) and not is_trivial(value)
 
 
-# uses-cert: stamp GOLD 45B9-C612-DAE0-595B
+# uses-cert: stamp GOLD FB34-E9DD-E429-E81F
 def _outside_functions(tree):
     """Nodes of a module that are not inside a function definition."""
     pending = [tree]
@@ -82,13 +82,13 @@ def _outside_functions(tree):
                        if not isinstance(child, DEFS))
 
 
-# uses-cert: stamp GOLD F1E0-4408-093D-FAF9
+# uses-cert: stamp GOLD 83A9-8134-EB50-FC3F
 def c_like_function(span):
     """Magic numbers in the lines of a C-like function."""
     return _c_count(span)
 
 
-# uses-cert: stamp GOLD 72B3-481E-56E0-5FAF
+# uses-cert: stamp GOLD 3482-C00A-6F07-7986
 def c_like_module(lines, spans):
     """Magic numbers of a C-like file outside its functions, or 0 for a
     constants file (one without function bodies). spans holds the
@@ -101,7 +101,7 @@ def c_like_module(lines, spans):
     return _c_count(outside)
 
 
-# uses-cert: stamp GOLD 1837-522A-7EFE-9594
+# uses-cert: stamp GOLD 33BB-4780-B105-5915
 def _c_count(lines):
     """Non-trivial numbers outside comments, strings and preprocessor
     directives other than #define."""
@@ -112,7 +112,7 @@ def _c_count(lines):
                and not is_trivial(c_literal_value(match.group())))
 
 
-# uses-cert: stamp GOLD F79D-0377-D7B3-FE12
+# uses-cert: stamp GOLD EBE4-8D9F-BE19-E25E
 def c_literal_value(text):
     """Numeric value of a C, C++, Java or C# literal."""
     text = text.replace("'", "")

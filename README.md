@@ -374,6 +374,40 @@ class Rule:
 Suppressed violations stay in the certificate with `"suppressed": true`,
 so they remain visible in review.
 
+## Signatures imposed by external frameworks
+
+A function that an external framework calls through a type of its own (a
+callback stored in the framework's table or function pointer, an override
+of a virtual method of an external class) must have exactly the signature
+the framework decides. Declare it with a marker in the comment block right
+above the function, or on its definition line:
+
+```cpp
+// uses-cert: external-signature[esp_blockdev_ops_t::read] ESP-IDF 6.1
+static esp_err_t readOp(void *ctx, uint8_t *dst, size_t dst_size,
+                        uint64_t offset, size_t len) {
+    return blockRead(BlockReadRequest{ctx, dst, dst_size, offset, len});
+}
+```
+
+- The brackets name the external type or method that imposes the
+  signature; the text after them names the framework. A marker without
+  both, a second marker on the same function, or a marker on a class
+  makes the source fail: it is listed among the files that cannot be
+  analysed and the project is not certified.
+- The marker waives, for that function only, the rules marked
+  `signature_rule: true` in uses-rules (CTF-006, CC-002). It is not a
+  suppression: every other rule still applies, and the imposed parameters
+  still count as activated objects.
+- The marker is part of the function's fingerprint: adding, changing or
+  removing it changes the stamp, so `check` notices.
+- The certificate lists every such function in `external_signatures`
+  (path, function, line, external type, framework, waived rules); the
+  console and Markdown reports print the same list.
+- The function should only translate the parameters into types of ours
+  and delegate (principle DP-028). Using the marker on a function whose
+  signature is ours is an abuse to reject in review.
+
 ## Project configuration
 
 A `.uses-certifier.yaml` file in the project root picks the rulesets,

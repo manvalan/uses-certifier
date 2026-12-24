@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E361-E017-2A44-35F8
+# uses-cert: stamp-file GOLD 0A76-67BD-B623-52DB
 """Data structures shared by the certifier."""
 from dataclasses import dataclass, field
 from typing import Any, Optional
@@ -8,7 +8,7 @@ from .constants import FULL_SCORE
 NOT_CERTIFIED = "none"
 
 
-# uses-cert: stamp GOLD 3905-321C-7071-2C77
+# uses-cert: stamp GOLD A048-B762-F5C3-36FF
 # uses-cert: ignore[CC-008] fields mirror the YAML rule format
 @dataclass
 class Rule:
@@ -28,9 +28,10 @@ class Rule:
     enabled: bool = True
     source: str = ""
     rationale: str = ""
+    signature_rule: bool = False
 
 
-# uses-cert: stamp GOLD 21E4-154D-3B09-83C9
+# uses-cert: stamp GOLD 4F2B-7593-6861-6108
 # uses-cert: ignore[CC-008] read-only record, one field per column
 @dataclass
 class Violation:
@@ -47,7 +48,7 @@ class Violation:
     suppressed: bool = False
 
 
-# uses-cert: stamp GOLD 4668-29A6-5BF0-D77D
+# uses-cert: stamp GOLD CB44-D539-7121-DA22
 # uses-cert: ignore[CC-008] data holder for the certificate
 @dataclass
 class Entity:
@@ -77,8 +78,9 @@ class Entity:
     stamp: str = ""
     synthetic: bool = False
     body_hash: str = ""
+    external_signature: Optional[Any] = None
 
-    # uses-cert: stamp GOLD 06C1-5182-5538-93F3
+    # uses-cert: stamp GOLD E15F-B8D8-C3E7-7582
     @property
     def is_public(self):
         """True when the is_public metric says so, when an analyser measured
@@ -86,7 +88,7 @@ class Entity:
         not start with an underscore."""
         return self.metrics.get("is_public", not self.name.startswith("_"))
 
-    # uses-cert: stamp GOLD 1C91-4FB3-D77B-D38A
+    # uses-cert: stamp GOLD 04A6-0C04-6469-CD73
     def walk(self):
         """Yield the element and all of its descendants."""
         yield self

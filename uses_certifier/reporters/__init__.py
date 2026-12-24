@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F669-3518-98A4-E7CB
+# uses-cert: stamp-file GOLD A82A-4834-C744-ED37
 """Output formats of the certifier."""
 from . import console, markdown, sarif
 
