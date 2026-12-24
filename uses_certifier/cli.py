@@ -1,5 +1,5 @@
-# uses-cert: stamp-file GOLD C6D6-2E66-18BD-376F
-"""Command line interface: certify, stamp, verify, check, rules."""
+# uses-cert: stamp-file GOLD 7FA1-86A1-076B-716C
+"""Command line interface: certify, stamp, verify, check, rules, upgrade."""
 import argparse
 import os
 import sys
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import __version__, certificate, certifier, config, rules, signing
 from . import authorization, guide, migration, rules_cache, stamper, verify
-from . import compiled, rules_gate
+from . import compiled, rules_gate, upgrade
 from .check import check, empty_certificate
 from .constants import EXIT_FAILED, EXIT_OK, EXIT_USAGE
 from .init import init_project
@@ -31,7 +31,7 @@ def main(argv=None):
         return EXIT_USAGE
 
 
-# uses-cert: stamp GOLD 503E-D7B6-FB78-A511
+# uses-cert: stamp GOLD 72D1-B6A0-C693-AC5B
 def _parser():
     """Argument definitions."""
     parser = argparse.ArgumentParser(
@@ -48,6 +48,7 @@ def _parser():
     _add_rules(sub)
     _add_init(sub)
     _add_onboarding(sub)
+    _add_upgrade(sub)
     return parser
 
 
@@ -171,6 +172,18 @@ def _add_onboarding(sub):
     module = sub.add_parser("cmake-module",
                             help="print the path of UsesCertifier.cmake")
     module.set_defaults(handler=run_cmake_module)
+
+
+# uses-cert: stamp GOLD 1A88-AFFE-83FB-DECB
+def _add_upgrade(sub):
+    """Arguments of the upgrade command."""
+    cmd = sub.add_parser(
+        "upgrade", help="install the latest certifier and rules, then "
+                        "check the project (writes no certificate, stamp, "
+                        "source or authorization)")
+    upgrade.add_arguments(cmd)
+    _check_options(cmd)
+    cmd.set_defaults(handler=run_upgrade)
 
 
 # uses-cert: stamp GOLD 3443-89D6-EA81-0FB5
@@ -510,6 +523,13 @@ Next steps:
      (see docs/build-integration.md in manvalan/uses-certifier)
   6. Commit .uses-certifier.yaml, AGENTS.md, CLAUDE.md,
      certification/ and the build change."""
+
+
+# uses-cert: stamp GOLD 46EB-49B2-5161-170A
+def run_upgrade(args):
+    """Upgrade the certifier and the rules, then check the project."""
+    commands = upgrade.Commands(_check_certificate, _certify)
+    return upgrade.upgrade_and_check(args, commands)
 
 
 # uses-cert: stamp GOLD 5C7B-6E33-B100-E139

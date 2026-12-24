@@ -14,6 +14,11 @@ pip install git+https://github.com/manvalan/uses-certifier
 Requires Python 3.10+ and git. If `pip` installs into a user folder, make
 sure `uses-certifier` is on `PATH` (or use `python -m uses_certifier`).
 
+If the project already uses the certifier, upgrade it instead with
+`uses-certifier upgrade .` (or `scripts/upgrade-certifier.sh` for
+versions without that command): it writes nothing in the project, and
+recertifying stays a separate step.
+
 ## 2. Set up the project
 
 ```bash

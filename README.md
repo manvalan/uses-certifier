@@ -21,7 +21,8 @@ Effectively with Legacy Code.
 ## Contents
 
 - [How it works](#how-it-works)
-- [Quick start](#quick-start)
+- [Quick start](#quick-start) and
+  [upgrading](#upgrading-an-installed-certifier)
 - [Commands](#commands)
 - [How elements are scored](#how-elements-are-scored)
 - [The stamp](#the-stamp) and [the JSON certificate](#the-json-certificate)
@@ -115,6 +116,46 @@ uses_certifier_check()
 From then on every executable and library depends on the certification
 check. See [CMake](#cmake-c-and-c).
 
+## Upgrading an installed certifier
+
+Projects that already use the certifier upgrade with one command, run
+from the project root:
+
+```bash
+uses-certifier upgrade .
+```
+
+It runs four steps and changes nothing in the project:
+
+1. Installs the latest certifier with pip (`--source` picks another
+   requirement, such as `git+https://github.com/manvalan/uses-certifier@v0.10.0`;
+   `--skip-install` keeps the installed one), then restarts with it.
+2. Updates the rules cache (`fetch-rules`, `--ref` picks the branch, tag
+   or commit). When the rules come from `--rules`, `USES_RULES_PATH` or
+   `rules_path`, it only reminds you to update that clone.
+3. Runs `check`. A stricter rule with a grace period (uses-rules,
+   "Stricter rules and grace periods") keeps the level of code that was
+   GOLD and has not changed: `check` prints each such element as
+   `note: DEPRECATED path:element (RULE): must be fixed by DATE`, and
+   fails from that date on.
+4. Summarises the elements on a grace period by rule and deadline.
+
+When the new rules differ from those of the certificate, `check` stops
+with exit code 3. `upgrade` then certifies in memory with the new rules,
+prints the level the project would reach, the files below the required
+level and the elements that would be DEPRECATED, and the commands to
+recertify. It never writes the certificate, the stamps, the sources or
+`certification/authorizations.yaml`: recertifying is a separate step,
+and only a person may authorize code.
+
+Certifiers older than the `upgrade` command upgrade with the script
+[`scripts/upgrade-certifier.sh`](scripts/upgrade-certifier.sh), which
+installs the latest version and hands over to `upgrade`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/manvalan/uses-certifier/main/scripts/upgrade-certifier.sh | sh -s -- .
+```
+
 ## Commands
 
 | Command | What it does |
@@ -131,6 +172,7 @@ check. See [CMake](#cmake-c-and-c).
 | `fetch-rules [--ref REF]` | Downloads uses-rules into the local cache |
 | `guide PATH` | Explains certification, every rule and every principle in force (Markdown) |
 | `rules PATH` | Lists the active rules |
+| `upgrade [PATH]` | Installs the latest certifier and rules, then runs `check` and lists the elements on a grace period; writes nothing in the project |
 
 Every command that needs the rules accepts `--rules PATH`; commands that
 issue or check codes accept `--key-file` (see
