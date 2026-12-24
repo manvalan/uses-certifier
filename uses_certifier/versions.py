@@ -1,8 +1,8 @@
-# uses-cert: stamp-file GOLD E05A-68BE-B9CE-0844
+# uses-cert: stamp-file GOLD 0BC6-F50C-E226-E92A
 """Comparison of certifier versions written as major.minor.patch."""
 
 
-# uses-cert: stamp GOLD C895-D5F7-867E-3D54
+# uses-cert: stamp GOLD FF64-84FE-1C29-5FE5
 def parse(text):
     """Numbers of a version text, as a tuple; () when it is not numeric."""
     try:
@@ -11,7 +11,7 @@ def parse(text):
         return ()
 
 
-# uses-cert: stamp GOLD 0958-51A0-D9FD-2664
+# uses-cert: stamp GOLD 27FD-AB46-DB0F-1F5C
 def is_before(version, limit):
     """True when version is numeric and lower than limit."""
     parsed = parse(version)

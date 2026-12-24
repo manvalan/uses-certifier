@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C7EB-7AC4-1260-D2AF
+# uses-cert: stamp-file GOLD 1769-01C7-0E54-5F4F
 """Guide for agents and people: how certification works and which rules
 apply, generated from the rules actually in force."""
 from .init import START, END, template
@@ -21,7 +21,7 @@ no longer matches it.
 """
 
 
-# uses-cert: stamp GOLD A223-6B40-CBE9-53BF
+# uses-cert: stamp GOLD 0D45-B996-6695-17B7
 def render(rulebook, min_level):
     """Markdown guide for the given rules and required level."""
     parts = [INTRO, _levels(rulebook.certification), _rules(rulebook),
@@ -29,7 +29,7 @@ def render(rulebook, min_level):
     return "\n".join(parts)
 
 
-# uses-cert: stamp GOLD EE27-5E8E-DD8A-1F2C
+# uses-cert: stamp GOLD 4197-ABB1-7DA7-AC0E
 def _levels(certification):
     """Scoring and level table."""
     penalties = certification.get("scoring", {}).get("penalties", {})
@@ -45,7 +45,7 @@ def _levels(certification):
     return "\n".join(out + [""])
 
 
-# uses-cert: stamp GOLD 02B9-3FAE-AB76-557C
+# uses-cert: stamp GOLD C668-3382-0C5E-F6CA
 def _rules(rulebook):
     """Table of the active rules with their reasons."""
     out = ["## Rules in force", "",
@@ -69,7 +69,7 @@ report every case where you did not follow one, with the reason.
 """
 
 
-# uses-cert: stamp GOLD 55B5-532A-57A0-3922
+# uses-cert: stamp GOLD 4B7F-45FF-D312-08D9
 def _principles(principles):
     """Every design principle with how to apply and check it."""
     if not principles:
@@ -83,7 +83,7 @@ def _principles(principles):
     return "\n".join(out)
 
 
-# uses-cert: stamp GOLD 1684-5D0E-DED1-436A
+# uses-cert: stamp GOLD 875C-A293-616D-D12D
 def _principle(item):
     """Markdown block of one design principle."""
     summary = " ".join(item["summary"].split())
@@ -100,7 +100,7 @@ def _principle(item):
     return out + ["", source, ""] if source else out + [""]
 
 
-# uses-cert: stamp GOLD 06BD-A4DF-5A9A-BD8D
+# uses-cert: stamp GOLD 863D-112C-B792-F473
 def _workflow(min_level):
     """The agent instructions, without their section markers."""
     text = template("agents-section.md", min_level)

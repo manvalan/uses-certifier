@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 04C2-982A-40DE-02D4
+# uses-cert: stamp-file GOLD 0E6A-719B-F6D7-49C4
 """SARIF 2.1.0 output for GitHub code scanning and IDEs."""
 import json
 
@@ -8,7 +8,7 @@ LEVELS = {"error": "error", "warning": "warning", "info": "note"}
 SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
 
 
-# uses-cert: stamp GOLD B5C1-C4A6-CA2D-4515
+# uses-cert: stamp GOLD 0012-12AD-8AB3-21DF
 def render(cert, select=None):
     """SARIF document with one result per unsuppressed violation.
 
@@ -27,7 +27,7 @@ def render(cert, select=None):
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
-# uses-cert: stamp GOLD 8B20-F8E2-579C-1DA7
+# uses-cert: stamp GOLD F4FF-0420-16D5-1DDD
 def _rule(rule):
     """SARIF description of a rule."""
     return {"id": rule.id, "name": rule.name,
@@ -36,7 +36,7 @@ def _rule(rule):
             "properties": {"source": rule.source}}
 
 
-# uses-cert: stamp GOLD 1979-0E15-37EA-4D76
+# uses-cert: stamp GOLD B6B1-B699-B65F-FCD0
 def _result(module, violation):
     """SARIF result of a violation."""
     location = {"physicalLocation": {

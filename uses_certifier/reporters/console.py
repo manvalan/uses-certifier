@@ -1,10 +1,11 @@
-# uses-cert: stamp-file GOLD 1645-7506-18F5-9817
+# uses-cert: stamp-file GOLD 57E0-1155-CF31-6E0C
 """Readable terminal report."""
+from ..certificate import external_signatures
 from .common import KIND_LABELS, badge, describe, summary_rows, \
     with_violations
 
 
-# uses-cert: stamp GOLD 139D-6888-EFE4-7CD9
+# uses-cert: stamp GOLD 5CC8-96CA-F59C-E0FD
 def render(cert, select=with_violations):
     """Report text for the terminal."""
     out = [f"Certification of {cert.root}",
@@ -14,11 +15,25 @@ def render(cert, select=with_violations):
     for relpath, reason in cert.failures.items():
         out.append(f"{badge('none')} {relpath}: cannot be analysed "
                    f"({reason})")
+    out += external_signature_lines(cert)
     out += [""] + summary(cert)
     return "\n".join(out) + "\n"
 
 
-# uses-cert: stamp GOLD 6171-64FB-7139-B053
+# uses-cert: stamp GOLD 4F14-C983-1E15-853F
+def external_signature_lines(cert):
+    """Functions whose signature an external framework imposes."""
+    found = external_signatures(cert)
+    if not found:
+        return []
+    return ["", f"External signatures ({len(found)}):"] + [
+        f"    {item['path']}:{item['name']} l.{item['line']} "
+        f"{item['external_type']} ({item['framework']}), waives "
+        f"{', '.join(item['waived_rules']) or 'no active rule'}"
+        for item in found]
+
+
+# uses-cert: stamp GOLD C10F-30CE-8C16-BE46
 def _module_lines(module, select):
     """Lines of a source file and of its elements worth showing."""
     out = [f"{badge(module.level)} {module.qualname} "
@@ -30,7 +45,7 @@ def _module_lines(module, select):
     return out
 
 
-# uses-cert: stamp GOLD D8E9-D3BD-8C8A-0EDE
+# uses-cert: stamp GOLD CA12-4E4E-7709-5AC5
 def _entity_lines(entity):
     """Lines of an element with its violations."""
     head = (f"    {badge(entity.level)} {entity.kind} {entity.qualname} "
@@ -38,7 +53,7 @@ def _entity_lines(entity):
     return [head] + [f"        - {describe(v)}" for v in entity.violations]
 
 
-# uses-cert: stamp GOLD 9286-2818-2B02-295D
+# uses-cert: stamp GOLD F1C8-B7D7-1431-C3C6
 def summary(cert):
     """Summary by kind and level, with the project level."""
     out = ["Summary:"]

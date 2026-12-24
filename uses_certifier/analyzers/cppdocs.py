@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 9C3E-048D-229A-DF65
+# uses-cert: stamp-file GOLD F631-7D39-E97A-876B
 """Documentation and visibility of C++ declarations, read on the tree.
 
 The functions walk the nodes that cppsyntax provides and read comment text
@@ -25,7 +25,7 @@ from ..constants import (
 from . import cppsyntax
 
 
-# uses-cert: stamp GOLD F7F9-356F-9EA4-0A5F
+# uses-cert: stamp GOLD 9F3B-9CAF-19B6-AF7C
 def has_doc_before(node, source):
     """True when a Doxygen comment sits right above the node, or a ``///<``
     or ``//!<`` comment follows it on the same line.
@@ -39,7 +39,7 @@ def has_doc_before(node, source):
             or _has_doc_trailing(anchor, source))
 
 
-# uses-cert: stamp GOLD C82D-B797-C8EA-EC31
+# uses-cert: stamp GOLD CB5B-6369-6AE4-5015
 def _documented_node(node):
     """The enclosing template declaration, or the node itself."""
     parent = node.parent
@@ -48,7 +48,7 @@ def _documented_node(node):
     return node
 
 
-# uses-cert: stamp GOLD 7F2C-0B4E-436C-D19C
+# uses-cert: stamp GOLD D920-6BF0-9772-A1AE
 def _has_doc_above(node, source):
     """True when the comment on the row right above is a Doxygen comment."""
     comment = node.prev_sibling
@@ -60,7 +60,7 @@ def _has_doc_above(node, source):
     return _is_doc_above(cppsyntax.node_text(comment, source))
 
 
-# uses-cert: stamp GOLD F2E8-B7BA-EC23-07A2
+# uses-cert: stamp GOLD 7A5B-D9A7-F58A-6F7E
 def _is_doc_above(text):
     """True for a Doxygen comment that documents the node below it."""
     return (text.startswith(CPP_DOC_ABOVE_PREFIXES)
@@ -68,7 +68,7 @@ def _is_doc_above(text):
             and text != CPP_EMPTY_BLOCK_COMMENT)
 
 
-# uses-cert: stamp GOLD D7FE-8CFF-F813-797F
+# uses-cert: stamp GOLD 7B13-E074-5C5F-74D5
 def _has_doc_trailing(node, source):
     """True when a ``///<`` or ``//!<`` comment ends the node's line."""
     comment = node.next_sibling
@@ -80,13 +80,13 @@ def _has_doc_trailing(node, source):
     return text.startswith(CPP_DOC_TRAILING_PREFIXES)
 
 
-# uses-cert: stamp GOLD A50C-4671-42A2-8040
+# uses-cert: stamp GOLD C7FF-1595-D162-C8BB
 def _is_comment(node):
     """True when the node is a comment."""
     return node is not None and node.type == CPP_COMMENT_NODE
 
 
-# uses-cert: stamp GOLD 77CF-F358-D8E4-0206
+# uses-cert: stamp GOLD 733F-C9E8-A77D-2DBE
 def is_public_declaration(node):
     """True when a function definition is visible outside its file.
 
@@ -100,7 +100,7 @@ def is_public_declaration(node):
     return not _is_static(node)
 
 
-# uses-cert: stamp GOLD 89D3-63ED-B838-18D4
+# uses-cert: stamp GOLD DA20-246F-771A-D47A
 def _in_anonymous_namespace(node):
     """True when an enclosing namespace has no name."""
     ancestor = node.parent
@@ -111,21 +111,21 @@ def _in_anonymous_namespace(node):
     return False
 
 
-# uses-cert: stamp GOLD 64C0-D073-5DEB-CAEE
+# uses-cert: stamp GOLD 4F52-4161-E4F8-1D8F
 def _is_anonymous_namespace(node):
     """True for a namespace definition without a name."""
     return (node.type == CPP_NAMESPACE_NODE
             and node.child_by_field_name("name") is None)
 
 
-# uses-cert: stamp GOLD BAF4-6BF9-4C99-32F4
+# uses-cert: stamp GOLD D191-1E35-3D2C-EC00
 def _is_member(node):
     """True when the function is declared inside a class or struct body."""
     parent = node.parent
     return parent is not None and parent.type == CPP_MEMBER_LIST_NODE
 
 
-# uses-cert: stamp GOLD 4D99-23F4-3BAD-2257
+# uses-cert: stamp GOLD 4698-05D1-2C18-4164
 def _is_public_member(node):
     """A member is public under a public access specifier. With none
     before it, a struct is public and a class is private."""
@@ -135,7 +135,7 @@ def _is_public_member(node):
     return access.text == CPP_PUBLIC_TEXT
 
 
-# uses-cert: stamp GOLD CCEB-5C35-8723-7F10
+# uses-cert: stamp GOLD 106B-E0DF-1550-3680
 def _last_access_before(node):
     """The nearest access specifier before the member, or None."""
     sibling = node.prev_sibling
@@ -144,14 +144,14 @@ def _last_access_before(node):
     return sibling
 
 
-# uses-cert: stamp GOLD 0454-DB7F-E078-F293
+# uses-cert: stamp GOLD 6CE5-E764-280B-D7AD
 def _is_struct_body(member_list):
     """True when the member list belongs to a struct."""
     return member_list.parent is not None and (
         member_list.parent.type == CPP_STRUCT_NODE)
 
 
-# uses-cert: stamp GOLD 344F-FE00-DA30-0BDF
+# uses-cert: stamp GOLD 1847-6FF2-2C7E-AA08
 def _is_static(node):
     """True when the function has the static storage class."""
     return any(child.type == CPP_STORAGE_CLASS_NODE
@@ -159,7 +159,7 @@ def _is_static(node):
                for child in node.children)
 
 
-# uses-cert: stamp GOLD E107-0470-FE7B-82E8
+# uses-cert: stamp GOLD 7629-6649-FA7C-6002
 def is_header(path):
     """True when the file name has the suffix of a C++ header."""
     return PurePath(path).suffix in HEADER_SUFFIXES
