@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 0CEC-E233-91C6-7253
+# uses-cert: stamp-file GOLD 12D0-145D-1BCC-759A
 """Build-time check: do the sources match their certificate?
 
 The certificate is the JSON file and, when the project keeps them, the
@@ -14,7 +14,7 @@ are compared with the certificate; the others are reported as legacy.
 Every problem fails the build unless a person authorized it (see
 authorization.py).
 """
-from . import certifier, migration
+from . import certifier, migration, signatures
 from .certificate import certificate_id, walk
 from .constants import CERTIFICATE_FORMAT
 from .model import NOT_CERTIFIED
@@ -22,7 +22,7 @@ from .signing import Signer
 from .verify import VerifyResult, take_stamp, written_stamps
 
 
-# uses-cert: stamp GOLD DA46-0FFE-7A2C-4E8F
+# uses-cert: stamp GOLD C85D-5656-A1C1-2C23
 class _Checker:
     """Compares current sources with one certificate."""
 
@@ -58,7 +58,7 @@ class _Checker:
         expected = certificate_id(self.data, self.signer)
         self.result.certificate_ok = expected == self.data["certificate_id"]
 
-    # uses-cert: stamp GOLD 3F61-FBDA-F981-55D2
+    # uses-cert: stamp GOLD 4966-1EAF-BFDD-8AB0
     def _check_source(self, path, relpath, entry):
         """Check one source; legacy code being migrated is only
         reported, not compared."""
@@ -69,7 +69,9 @@ class _Checker:
             self.result.add("legacy", relpath)
             return
         self.result.files_checked += 1
-        self._compare(_Source(path, relpath), entry)
+        source = _Source(path, relpath)
+        self._compare(source, entry)
+        self._check_signatures(source)
         self._check_levels(entry)
 
     # uses-cert: stamp GOLD ED9E-1EA5-91F3-C44E
@@ -107,6 +109,18 @@ class _Checker:
             return item["sha256"], entity.source_hash
         digest = self.data["rules"]["digest"]
         return item["stamp"], self.signer.stamp(entity, digest, item["level"])
+
+    # uses-cert: stamp GOLD 0437-DA97-FADA-BC30
+    def _check_signatures(self, source):
+        """Flag a source whose external-signature declarations differ
+        from the certified ones: they change which rules apply."""
+        certified = [item for item in self.data.get("external_signatures",
+                                                    [])
+                     if item["path"] == source.relpath]
+        current = signatures.declared(source.elements.values())
+        if _identities(certified) != _identities(current):
+            self.result.add("invalid", f"{source.relpath} (external "
+                            "signatures changed since certification)")
 
     # uses-cert: stamp GOLD FC57-554B-61AB-B39E
     def _check_levels(self, entry):
@@ -180,6 +194,13 @@ class _WrittenStamps:
             return
         for line in sorted(self.codes):
             result.add("invalid", f"{relpath}:{line} (stray inline stamp)")
+
+
+# uses-cert: stamp GOLD B631-2045-6899-FB07
+def _identities(entries):
+    """What identifies external-signature declarations, line excluded."""
+    return sorted((e["function"], e["imposed_by"], e["framework"])
+                  for e in entries)
 
 
 # uses-cert: stamp GOLD 96FE-000B-7DFF-20F8

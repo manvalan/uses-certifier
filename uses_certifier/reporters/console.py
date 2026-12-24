@@ -1,10 +1,11 @@
-# uses-cert: stamp-file GOLD 1645-7506-18F5-9817
+# uses-cert: stamp-file GOLD D9C8-FDEC-EE16-D280
 """Readable terminal report."""
+from .. import signatures
 from .common import KIND_LABELS, badge, describe, summary_rows, \
     with_violations
 
 
-# uses-cert: stamp GOLD 139D-6888-EFE4-7CD9
+# uses-cert: stamp GOLD 133D-0206-CC17-9FE9
 def render(cert, select=with_violations):
     """Report text for the terminal."""
     out = [f"Certification of {cert.root}",
@@ -14,6 +15,7 @@ def render(cert, select=with_violations):
     for relpath, reason in cert.failures.items():
         out.append(f"{badge('none')} {relpath}: cannot be analysed "
                    f"({reason})")
+    out += external_signatures(cert)
     out += [""] + summary(cert)
     return "\n".join(out) + "\n"
 
@@ -36,6 +38,17 @@ def _entity_lines(entity):
     head = (f"    {badge(entity.level)} {entity.kind} {entity.qualname} "
             f"l.{entity.start_line} score {entity.score} {entity.stamp}")
     return [head] + [f"        - {describe(v)}" for v in entity.violations]
+
+
+# uses-cert: stamp GOLD 8716-AF7D-075A-B0AD
+def external_signatures(cert):
+    """Functions with an imposed signature, exempt from signature rules."""
+    found = signatures.declared(cert.entities())
+    if not found:
+        return []
+    return ["", "External signatures (signature rules not applied):"] + [
+        f"  {e['path']}:{e['line']} {e['function']} - {e['imposed_by']}, "
+        f"{e['framework']}" for e in found]
 
 
 # uses-cert: stamp GOLD 9286-2818-2B02-295D

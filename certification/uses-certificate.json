@@ -2,7 +2,7 @@
   "format": 4,
   "certifier": {
     "name": "uses-certifier",
-    "version": "0.8.0"
+    "version": "0.9.0"
   },
   "root": "..",
   "signed": false,
@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 54
+      "gold": 55
     },
     "function": {
-      "gold": 470
+      "gold": 480
     },
     "class": {
-      "gold": 26
+      "gold": 28
     }
   },
   "failures": {},
@@ -42,7 +42,7 @@
         2,
         5
       ],
-      "sha256": "0d4165422b8741f83d8b7e0471e5c77af1643d6bb650f3a07f25281da813e63c",
+      "sha256": "541ffa73f7f66499aff964d3c5ed069e64291d0c349f6cb7fb10223b42e5e31f",
       "metrics": {
         "length_lines": 4,
         "max_line_width": 70,
@@ -55,7 +55,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "695E-88FB-F632-02F1",
+      "stamp": "9419-0C82-EECB-6E6F",
       "children": []
     },
     {
@@ -9699,11 +9699,11 @@
       "language": "python",
       "lines": [
         2,
-        124
+        133
       ],
-      "sha256": "f8680d05a8c9f48539234716abb8d4f448e2af83dd8a7cbb33137b2cd34597ad",
+      "sha256": "71ee5cef8f0c61b52102e4c11cea8b5133e76af5d4f0b5ac48946271396c0ea2",
       "metrics": {
-        "length_lines": 112,
+        "length_lines": 121,
         "max_line_width": 75,
         "todo_count": 0,
         "has_docstring": true,
@@ -9714,7 +9714,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1075-E5B8-600E-D9AC",
+      "stamp": "EE71-9F71-F0B3-5F79",
       "children": [
         {
           "kind": "function",
@@ -9723,9 +9723,9 @@
           "language": "python",
           "lines": [
             19,
-            36
+            37
           ],
-          "sha256": "432c96fd42fd6df0334a5afe820c1e7bd4b9d0d95054e96b195bede5090d91f3",
+          "sha256": "ffdfa33b40d3d32cda23f935297e838d93dbaa89181558c6fb3877ef5c93503c",
           "metrics": {
             "cyclomatic_complexity": 3,
             "parameter_count": 2,
@@ -9739,7 +9739,7 @@
             "swallowed_errors": 0,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "length_lines": 18,
+            "length_lines": 19,
             "max_line_width": 72,
             "magic_numbers": 0,
             "duplicate_count": 0
@@ -9748,7 +9748,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5ED1-A024-7DE8-DFD2",
+          "stamp": "EA63-2CCC-F4E5-1573",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_add_external_signatures",
+          "path": "uses_certifier/certificate.py",
+          "language": "python",
+          "lines": [
+            40,
+            45
+          ],
+          "sha256": "8d360893e40901eaa9c16c089e327a42bf89c11d2cefea5ec6315382ea623e84",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 3,
+            "return_count": 0,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E201-A74D-7FD6-098E",
           "children": []
         },
         {
@@ -9757,8 +9792,8 @@
           "path": "uses_certifier/certificate.py",
           "language": "python",
           "lines": [
-            40,
-            45
+            49,
+            54
           ],
           "sha256": "f1432a77bb7b6ec1af434270bc2cb8aee007ae013bda542350d8237522041e5c",
           "metrics": {
@@ -9792,8 +9827,8 @@
           "path": "uses_certifier/certificate.py",
           "language": "python",
           "lines": [
-            49,
-            54
+            58,
+            63
           ],
           "sha256": "9fa8897e3ac20ed8eadd07b040a9fa653582ebcbe2d1e9fc70c5375d4dde6e2d",
           "metrics": {
@@ -9827,8 +9862,8 @@
           "path": "uses_certifier/certificate.py",
           "language": "python",
           "lines": [
-            58,
-            62
+            67,
+            71
           ],
           "sha256": "fdc4c8060ace56441c7d74aed79a902d2ce63c9a05b13c616fbee97fcaeb2fd7",
           "metrics": {
@@ -9862,8 +9897,8 @@
           "path": "uses_certifier/certificate.py",
           "language": "python",
           "lines": [
-            66,
-            72
+            75,
+            81
           ],
           "sha256": "7c2a5adbafa3103c0157ea15bfea91bdf7b8869b7b9533b94ca5deab2f4dc338",
           "metrics": {
@@ -9897,8 +9932,8 @@
           "path": "uses_certifier/certificate.py",
           "language": "python",
           "lines": [
-            76,
-            87
+            85,
+            96
           ],
           "sha256": "b4e7a14c873859d11970b54b12ecce5b85ec633005975fe8e1f7b766a40a037d",
           "metrics": {
@@ -9932,8 +9967,8 @@
           "path": "uses_certifier/certificate.py",
           "language": "python",
           "lines": [
-            91,
-            93
+            100,
+            102
           ],
           "sha256": "8ba7d5b6cf9271d864ef8136112b0c7e89d1c219e9bcceb7b36cf9caf4341b2b",
           "metrics": {
@@ -9967,8 +10002,8 @@
           "path": "uses_certifier/certificate.py",
           "language": "python",
           "lines": [
-            97,
-            101
+            106,
+            110
           ],
           "sha256": "b51b429ebda4f6c9768a71ee75e3b26d035946261ebe8134241f2bfe7b632232",
           "metrics": {
@@ -10002,8 +10037,8 @@
           "path": "uses_certifier/certificate.py",
           "language": "python",
           "lines": [
-            105,
-            111
+            114,
+            120
           ],
           "sha256": "8588d9a99cde35d5c2d2f63c3ec98d5a08d186f7fcba81dd87113549c971105d",
           "metrics": {
@@ -10037,8 +10072,8 @@
           "path": "uses_certifier/certificate.py",
           "language": "python",
           "lines": [
-            115,
-            118
+            124,
+            127
           ],
           "sha256": "af39199fbdfa331dcc15755865d21eaa804c9302a8e03a43378554f1985e602f",
           "metrics": {
@@ -10072,8 +10107,8 @@
           "path": "uses_certifier/certificate.py",
           "language": "python",
           "lines": [
-            122,
-            124
+            131,
+            133
           ],
           "sha256": "8884757711ab22fb4e190d9bac23eab435c404ed3b4d9fa68568731b553903a4",
           "metrics": {
@@ -10110,12 +10145,12 @@
       "language": "python",
       "lines": [
         2,
-        129
+        131
       ],
-      "sha256": "d3ae943b23a63455181ab792f18308654b4626e56137c986e5d8941851ac27c3",
+      "sha256": "47c1481a38602425b282fa2e9db5d1f0e2f7fd6ce2d3ba020d65f7a1fe0cef1a",
       "metrics": {
-        "length_lines": 116,
-        "max_line_width": 77,
+        "length_lines": 118,
+        "max_line_width": 76,
         "todo_count": 0,
         "has_docstring": true,
         "commented_code_lines": 0,
@@ -10125,7 +10160,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2148-EFC3-BC2F-DE72",
+      "stamp": "1F78-EEC3-DAE8-CE14",
       "children": [
         {
           "kind": "class",
@@ -10381,15 +10416,15 @@
           "language": "python",
           "lines": [
             78,
-            84
+            86
           ],
-          "sha256": "a72ad590262ef88451915e1e0b36dce67683fc1ed791fd9451452f781400a36d",
+          "sha256": "478f03657162701d708ca3e0f517c14f7e20d19aa1c1a55f3c8483f6225b2039",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "boolean_parameters": 0,
             "max_nesting": 0,
-            "activated_objects": 4,
+            "activated_objects": 5,
             "return_count": 1,
             "bare_except_count": 0,
             "has_docstring": true,
@@ -10397,8 +10432,8 @@
             "swallowed_errors": 0,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "length_lines": 7,
-            "max_line_width": 77,
+            "length_lines": 9,
+            "max_line_width": 69,
             "magic_numbers": 0,
             "duplicate_count": 0
           },
@@ -10406,7 +10441,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9AF0-2B43-2A2E-26D4",
+          "stamp": "9EF2-7CC1-66FF-B2C9",
           "children": []
         },
         {
@@ -10415,8 +10450,8 @@
           "path": "uses_certifier/certifier.py",
           "language": "python",
           "lines": [
-            88,
-            96
+            90,
+            98
           ],
           "sha256": "879e59c5f2294e2cb00acb6a759e3da85f1c21805d9b233a23b0a215cef47091",
           "metrics": {
@@ -10450,8 +10485,8 @@
           "path": "uses_certifier/certifier.py",
           "language": "python",
           "lines": [
-            100,
-            107
+            102,
+            109
           ],
           "sha256": "75fac9e6fb9cbe448a4a12857e26989b21e3a6c5a9dc8646a00529ffd2276d36",
           "metrics": {
@@ -10485,8 +10520,8 @@
           "path": "uses_certifier/certifier.py",
           "language": "python",
           "lines": [
-            111,
-            120
+            113,
+            122
           ],
           "sha256": "a860bcee9822dca8b20bcd9e454cf570acdc0f61a660d447341ef822d6a6b381",
           "metrics": {
@@ -10520,8 +10555,8 @@
           "path": "uses_certifier/certifier.py",
           "language": "python",
           "lines": [
-            124,
-            129
+            126,
+            131
           ],
           "sha256": "63cfbc03741bab3486ff52026e8861acb938fb4a84a989f7b2d26fd6f7aeb04d",
           "metrics": {
@@ -10558,11 +10593,11 @@
       "language": "python",
       "lines": [
         2,
-        207
+        226
       ],
-      "sha256": "ff87ca262872b5ec547deed241c5ac85b14c51ab75c550f080fa305eb518cf80",
+      "sha256": "ae8298a761fd8bcae1b94acda562e5c723ed6ce57fc6a03a542ef78543cd37f5",
       "metrics": {
-        "length_lines": 186,
+        "length_lines": 205,
         "max_line_width": 78,
         "todo_count": 0,
         "has_docstring": true,
@@ -10573,7 +10608,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0CEC-E233-91C6-7253",
+      "stamp": "12D0-145D-1BCC-759A",
       "children": [
         {
           "kind": "class",
@@ -10582,13 +10617,13 @@
           "language": "python",
           "lines": [
             26,
-            132
+            145
           ],
-          "sha256": "bd80c0d801d5507cc055d939096566eddaf8572ce2d9a45bb46f6ab748b10060",
+          "sha256": "42cffa53d2e939cd7e80703b84d13235b817fca3f26f2228bc5c1f4852d57fed",
           "metrics": {
-            "length_lines": 97,
-            "method_count": 10,
-            "weighted_complexity": 26,
+            "length_lines": 110,
+            "method_count": 11,
+            "weighted_complexity": 30,
             "field_count": 4,
             "has_docstring": true
           },
@@ -10596,7 +10631,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DA46-0FFE-7A2C-4E8F",
+          "stamp": "C85D-5656-A1C1-2C23",
           "children": [
             {
               "kind": "function",
@@ -10722,15 +10757,15 @@
               "language": "python",
               "lines": [
                 62,
-                73
+                75
               ],
-              "sha256": "2ebb2b37fda6e7d9dc47900a0834f370821af625117fa0031bb8cb7c362e7f8c",
+              "sha256": "2fd2917b37f7392ff57eb25df58e65d8b656625ef7537485409063468b23102f",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 3,
                 "boolean_parameters": 0,
                 "max_nesting": 1,
-                "activated_objects": 5,
+                "activated_objects": 6,
                 "return_count": 2,
                 "bare_except_count": 0,
                 "has_docstring": true,
@@ -10738,7 +10773,7 @@
                 "swallowed_errors": 0,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
-                "length_lines": 12,
+                "length_lines": 14,
                 "max_line_width": 63,
                 "magic_numbers": 0,
                 "duplicate_count": 0
@@ -10747,7 +10782,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3F61-FBDA-F981-55D2",
+              "stamp": "4966-1EAF-BFDD-8AB0",
               "children": []
             },
             {
@@ -10756,8 +10791,8 @@
               "path": "uses_certifier/check.py",
               "language": "python",
               "lines": [
-                76,
-                80
+                78,
+                82
               ],
               "sha256": "47804822429a9c095980a6eae85e15728145ee5ecc341d81640ddd02b2f2c1d2",
               "metrics": {
@@ -10791,8 +10826,8 @@
               "path": "uses_certifier/check.py",
               "language": "python",
               "lines": [
-                83,
-                90
+                85,
+                92
               ],
               "sha256": "6374279cde3f95b7fe9bf96841f770f68cd7deadc040856054f8e84da49d5e4f",
               "metrics": {
@@ -10826,8 +10861,8 @@
               "path": "uses_certifier/check.py",
               "language": "python",
               "lines": [
-                93,
-                101
+                95,
+                103
               ],
               "sha256": "d1250960ca78cee8a05bb3451537ec71d63c3422c7013c9f23d08498e4e690e9",
               "metrics": {
@@ -10861,8 +10896,8 @@
               "path": "uses_certifier/check.py",
               "language": "python",
               "lines": [
-                104,
-                109
+                106,
+                111
               ],
               "sha256": "f5dd9894840ca17dac76f7e69ccef26ea837c01f645e7deb00d2389bf7c09400",
               "metrics": {
@@ -10892,12 +10927,47 @@
             },
             {
               "kind": "function",
+              "name": "_Checker._check_signatures",
+              "path": "uses_certifier/check.py",
+              "language": "python",
+              "lines": [
+                113,
+                122
+              ],
+              "sha256": "d9c9a724d55d2c1d3efa92bdb25da2628f24dbca89bb15744895e667daad69f7",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 5,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 10,
+                "max_line_width": 74,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0437-DA97-FADA-BC30",
+              "children": []
+            },
+            {
+              "kind": "function",
               "name": "_Checker._check_levels",
               "path": "uses_certifier/check.py",
               "language": "python",
               "lines": [
-                112,
-                122
+                125,
+                135
               ],
               "sha256": "12ec4740e1a7b4503e923b5565dc479a8dc3a42496df921932ba6c761c9d1de0",
               "metrics": {
@@ -10931,8 +11001,8 @@
               "path": "uses_certifier/check.py",
               "language": "python",
               "lines": [
-                125,
-                132
+                138,
+                145
               ],
               "sha256": "5aa08d988981b63c45885aed5ede5a4cf72d6387d205d952c204378f2dbac9b4",
               "metrics": {
@@ -10968,8 +11038,8 @@
           "path": "uses_certifier/check.py",
           "language": "python",
           "lines": [
-            136,
-            149
+            149,
+            162
           ],
           "sha256": "052e147f8182ca27988ecfab1ca52f09fe5856e0c7736503e64ff015e6181d20",
           "metrics": {
@@ -10991,8 +11061,8 @@
               "path": "uses_certifier/check.py",
               "language": "python",
               "lines": [
-                140,
-                149
+                153,
+                162
               ],
               "sha256": "721ca01e64953f7c45bd0d144133a0750ba08cbd4b1303e3d9b124d88314afcd",
               "metrics": {
@@ -11028,8 +11098,8 @@
           "path": "uses_certifier/check.py",
           "language": "python",
           "lines": [
-            153,
-            182
+            166,
+            195
           ],
           "sha256": "0abb6dff90d3879e91c93f05f3d8c6f0c1df3dd65d3b0ca5a88a7dca4699ade7",
           "metrics": {
@@ -11051,8 +11121,8 @@
               "path": "uses_certifier/check.py",
               "language": "python",
               "lines": [
-                162,
-                164
+                175,
+                177
               ],
               "sha256": "c6208abf9a8cae9ad9d6ebf93b78844c0815c6c94321a388b7859ed115b1408d",
               "metrics": {
@@ -11086,8 +11156,8 @@
               "path": "uses_certifier/check.py",
               "language": "python",
               "lines": [
-                167,
-                174
+                180,
+                187
               ],
               "sha256": "aa5472538fffb51f1879bc2ff03d290656ddf3472fb3fc2ec6cd10f72b02fdfd",
               "metrics": {
@@ -11121,8 +11191,8 @@
               "path": "uses_certifier/check.py",
               "language": "python",
               "lines": [
-                177,
-                182
+                190,
+                195
               ],
               "sha256": "3c683ede62f30fd796b0a6266fdf8781286313e8ba235edde3920718cf3d346e",
               "metrics": {
@@ -11154,12 +11224,47 @@
         },
         {
           "kind": "function",
+          "name": "_identities",
+          "path": "uses_certifier/check.py",
+          "language": "python",
+          "lines": [
+            198,
+            201
+          ],
+          "sha256": "7d650c7c446b472e55c2a8a67c1728ee3768d938f2c8b2c3fdc4249abcf805e5",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 73,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B631-2045-6899-FB07",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "_effective_signer",
           "path": "uses_certifier/check.py",
           "language": "python",
           "lines": [
-            186,
-            191
+            205,
+            210
           ],
           "sha256": "7685f67cedcab0e3343c7ee57f29ebf68b51ccd230e754b765f33aecd4102104",
           "metrics": {
@@ -11193,8 +11298,8 @@
           "path": "uses_certifier/check.py",
           "language": "python",
           "lines": [
-            195,
-            201
+            214,
+            220
           ],
           "sha256": "11b12d3931b9d2dbd8f416ea1962d43de4a3e2b8c13ad4429bd2b11190c8d155",
           "metrics": {
@@ -11228,8 +11333,8 @@
           "path": "uses_certifier/check.py",
           "language": "python",
           "lines": [
-            205,
-            207
+            224,
+            226
           ],
           "sha256": "45f4ac8d6e9edc931ab03ab9371b5740c388d7e01e8a61d41d0081799be2f6dd",
           "metrics": {
@@ -11259,7 +11364,7 @@
               "value": 4,
               "threshold": 3,
               "operator": "<=",
-              "line": 205,
+              "line": 224,
               "suppressed": false
             }
           ],
@@ -13592,12 +13697,12 @@
       "language": "python",
       "lines": [
         2,
-        52
+        60
       ],
-      "sha256": "2b707ff8775f3636ee9ae9f59e6bd3cd6da32fc100c15f18a7b5b6ce5f684429",
+      "sha256": "3fef4783532c83b833d4d160c5c59ab99f1db8788112bbef37e372a05ab974ed",
       "metrics": {
-        "length_lines": 47,
-        "max_line_width": 70,
+        "length_lines": 55,
+        "max_line_width": 73,
         "todo_count": 0,
         "has_docstring": true,
         "commented_code_lines": 0,
@@ -13607,7 +13712,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "970E-78A5-8B3B-9B95",
+      "stamp": "2D0B-705B-B926-DB75",
       "children": [
         {
           "kind": "function",
@@ -13653,9 +13758,9 @@
             28,
             34
           ],
-          "sha256": "4f290f87ac7b8e8bbf0f25b8840f1aeb78175a78d3a3dfb427ac1e82bed9cd77",
+          "sha256": "f2099f37698674c7d32c7e2c13eba47fea0acbb38aaf0c7fb59628368b461d0f",
           "metrics": {
-            "cyclomatic_complexity": 6,
+            "cyclomatic_complexity": 5,
             "parameter_count": 2,
             "boolean_parameters": 0,
             "max_nesting": 1,
@@ -13668,7 +13773,7 @@
             "global_statements": 0,
             "mixes_command_and_query": false,
             "length_lines": 7,
-            "max_line_width": 70,
+            "max_line_width": 64,
             "magic_numbers": 0,
             "duplicate_count": 0
           },
@@ -13676,7 +13781,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "93FE-3B54-E232-AAA6",
+          "stamp": "B9B7-3FA3-A37A-397D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_measures",
+          "path": "uses_certifier/evaluator.py",
+          "language": "python",
+          "lines": [
+            37,
+            42
+          ],
+          "sha256": "a00ac3f9129f0e57c425f846f92bc79d6e5d280dd06857352c41fd508e003139",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 2,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "359D-05DC-53CF-DE6E",
           "children": []
         },
         {
@@ -13685,8 +13825,8 @@
           "path": "uses_certifier/evaluator.py",
           "language": "python",
           "lines": [
-            38,
-            40
+            46,
+            48
           ],
           "sha256": "a2afaf050596807d2f55f6dc5b08963e2add7c5a137a22e8b49d9bec584b1a02",
           "metrics": {
@@ -13720,8 +13860,8 @@
           "path": "uses_certifier/evaluator.py",
           "language": "python",
           "lines": [
-            44,
-            52
+            52,
+            60
           ],
           "sha256": "f43aea42acccb9a6b2679f66a8705e2b2b19fbf3896a7c7579d74ffc5f576cbe",
           "metrics": {
@@ -14326,12 +14466,12 @@
       "language": "python",
       "lines": [
         2,
-        68
+        72
       ],
-      "sha256": "05cf2381f2128329aacfe79aa443aa49b68b246a4b42a14bb8368dc3c82a73e4",
+      "sha256": "31fc593a5b093a5cea7f7079971742e7d4d424bb39e6e1b5e6e4d5b953f269b4",
       "metrics": {
-        "length_lines": 60,
-        "max_line_width": 76,
+        "length_lines": 64,
+        "max_line_width": 73,
         "todo_count": 0,
         "has_docstring": true,
         "commented_code_lines": 0,
@@ -14341,7 +14481,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F846-85D9-3479-EF8C",
+      "stamp": "7AEB-87BD-C6A7-C659",
       "children": [
         {
           "kind": "function",
@@ -14349,8 +14489,8 @@
           "path": "uses_certifier/markers.py",
           "language": "python",
           "lines": [
-            13,
-            16
+            16,
+            19
           ],
           "sha256": "3a0b438098fa6e709adab42989c1d2ff21d85bf8e00627210a9e7e14d2c78e59",
           "metrics": {
@@ -14384,10 +14524,10 @@
           "path": "uses_certifier/markers.py",
           "language": "python",
           "lines": [
-            20,
-            29
+            23,
+            33
           ],
-          "sha256": "a2d7f28e22d9507a0dff2e495f84081ea1d1dcf3b6d4d46d95c8f6a4d9fad325",
+          "sha256": "a821311c6f266a8cf6393b642f69a988f853cd96b45d53db0842de1f734e8e3a",
           "metrics": {
             "cyclomatic_complexity": 3,
             "parameter_count": 2,
@@ -14401,8 +14541,8 @@
             "swallowed_errors": 0,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "length_lines": 10,
-            "max_line_width": 66,
+            "length_lines": 11,
+            "max_line_width": 70,
             "magic_numbers": 0,
             "duplicate_count": 0
           },
@@ -14410,7 +14550,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "65BE-9031-879C-FE63",
+          "stamp": "133E-5034-86B4-9FF4",
           "children": []
         },
         {
@@ -14419,8 +14559,8 @@
           "path": "uses_certifier/markers.py",
           "language": "python",
           "lines": [
-            33,
-            35
+            37,
+            39
           ],
           "sha256": "ae0b4ac8b35110f8918974ddf0a5ef3d0bc02d800446011de2591dbd14a20ba3",
           "metrics": {
@@ -14454,8 +14594,8 @@
           "path": "uses_certifier/markers.py",
           "language": "python",
           "lines": [
-            39,
-            45
+            43,
+            49
           ],
           "sha256": "fb0dff61203c99ee620d59036cb9c550bda8552c9bf15d047a495bc7eeddfc0d",
           "metrics": {
@@ -14489,8 +14629,8 @@
           "path": "uses_certifier/markers.py",
           "language": "python",
           "lines": [
-            49,
-            52
+            53,
+            56
           ],
           "sha256": "4bf8e75d0265f734dd81fee56a9ab831ea7a728577521ff1b518c17d3ab6559e",
           "metrics": {
@@ -14524,8 +14664,8 @@
           "path": "uses_certifier/markers.py",
           "language": "python",
           "lines": [
-            56,
-            61
+            60,
+            65
           ],
           "sha256": "349eae4aa3087e5f32980e578e4f4716648c9ed8016bf8118cf04b050f1feb97",
           "metrics": {
@@ -14559,8 +14699,8 @@
           "path": "uses_certifier/markers.py",
           "language": "python",
           "lines": [
-            65,
-            68
+            69,
+            72
           ],
           "sha256": "b84a0714a3b1504e26f41a4635cc95edb549fa415cf9fd34c35f08de2d830f26",
           "metrics": {
@@ -14905,11 +15045,11 @@
       "language": "python",
       "lines": [
         2,
-        94
+        97
       ],
-      "sha256": "6684f7fd2933389e8b728dcfcd7d5d72c57f8d2f95438934326afc627d9eb8aa",
+      "sha256": "652ca090d002ace9a87338daed4cc93007a9d4e339e45514ec50152679e14cf5",
       "metrics": {
-        "length_lines": 88,
+        "length_lines": 91,
         "max_line_width": 76,
         "todo_count": 0,
         "has_docstring": true,
@@ -14920,7 +15060,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E361-E017-2A44-35F8",
+      "stamp": "0C1C-0758-AD0A-8241",
       "children": [
         {
           "kind": "class",
@@ -14929,14 +15069,14 @@
           "language": "python",
           "lines": [
             13,
-            30
+            31
           ],
-          "sha256": "d0de6ad58582467126e6cac45a0fa220a14fd05f0ad137386b7fc2a771d784a7",
+          "sha256": "0f9e2fdf98e9679f246fc5070b0bd93924d013483080dbb7dda6291e7f781b2c",
           "metrics": {
-            "length_lines": 17,
+            "length_lines": 18,
             "method_count": 0,
             "weighted_complexity": 0,
-            "field_count": 14,
+            "field_count": 15,
             "has_docstring": true
           },
           "violations": [
@@ -14945,7 +15085,7 @@
               "severity": "warning",
               "title": "Class with at most 7 fields",
               "metric": "field_count",
-              "value": 14,
+              "value": 15,
               "threshold": 7,
               "operator": "<=",
               "line": 14,
@@ -14955,7 +15095,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3905-321C-7071-2C77",
+          "stamp": "4787-C4BC-E067-A991",
           "children": []
         },
         {
@@ -14964,8 +15104,8 @@
           "path": "uses_certifier/model.py",
           "language": "python",
           "lines": [
-            35,
-            47
+            36,
+            48
           ],
           "sha256": "2c49944f8214805a6ee48bf8aaea1718af0bc98f098c2a6c82341d6eee6dc66e",
           "metrics": {
@@ -14984,7 +15124,7 @@
               "value": 9,
               "threshold": 7,
               "operator": "<=",
-              "line": 36,
+              "line": 37,
               "suppressed": true
             }
           ],
@@ -15000,15 +15140,15 @@
           "path": "uses_certifier/model.py",
           "language": "python",
           "lines": [
-            52,
-            94
+            53,
+            97
           ],
-          "sha256": "cba98f949b9732b81e6af59a012b6915e7b14bd5d6ffc51299b81ca246801bb8",
+          "sha256": "967be54249ef4ed0f40bcc7cc7a7472d106ef34fe06f0a2e31ad3fa1c2e12b06",
           "metrics": {
-            "length_lines": 40,
+            "length_lines": 42,
             "method_count": 2,
             "weighted_complexity": 3,
-            "field_count": 18,
+            "field_count": 19,
             "has_docstring": true
           },
           "violations": [
@@ -15017,17 +15157,17 @@
               "severity": "warning",
               "title": "Class with at most 7 fields",
               "metric": "field_count",
-              "value": 18,
+              "value": 19,
               "threshold": 7,
               "operator": "<=",
-              "line": 53,
+              "line": 54,
               "suppressed": true
             }
           ],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4668-29A6-5BF0-D77D",
+          "stamp": "4CDE-5BA3-0EED-B542",
           "children": [
             {
               "kind": "function",
@@ -15035,8 +15175,8 @@
               "path": "uses_certifier/model.py",
               "language": "python",
               "lines": [
-                82,
-                87
+                85,
+                90
               ],
               "sha256": "15ca4be8d46030ad4d1508cb4c3dff6b4c0a35ee4c93083fd7e231da330c9534",
               "metrics": {
@@ -15070,8 +15210,8 @@
               "path": "uses_certifier/model.py",
               "language": "python",
               "lines": [
-                90,
-                94
+                93,
+                97
               ],
               "sha256": "84dc8b57f7277fc7822f88f3322f68fa5d5f19c3fc6a6fee2c2fbf20cfc386cc",
               "metrics": {
@@ -15336,11 +15476,11 @@
       "language": "python",
       "lines": [
         2,
-        49
+        61
       ],
-      "sha256": "c6b32db39dc5b849ea107f5bda9e24a72df8343a0529f3d1e5300cfa23f35ae2",
+      "sha256": "ff8bcb0ed72e4b550b6a29b069e1018e3a3027bfed70da61160797b167152492",
       "metrics": {
-        "length_lines": 44,
+        "length_lines": 56,
         "max_line_width": 75,
         "todo_count": 0,
         "has_docstring": true,
@@ -15351,7 +15491,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1645-7506-18F5-9817",
+      "stamp": "D9C8-FDEC-EE16-D280",
       "children": [
         {
           "kind": "function",
@@ -15359,10 +15499,10 @@
           "path": "uses_certifier/reporters/console.py",
           "language": "python",
           "lines": [
-            8,
-            18
+            9,
+            20
           ],
-          "sha256": "9e0c044564a11518d02942ef5da89916e15783447520f71d856f08732dbe8244",
+          "sha256": "c48d60ea821a1906b8dc09d433944d4dea68982eab9646d7532418c5c83db402",
           "metrics": {
             "cyclomatic_complexity": 3,
             "parameter_count": 2,
@@ -15376,7 +15516,7 @@
             "swallowed_errors": 0,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "length_lines": 11,
+            "length_lines": 12,
             "max_line_width": 68,
             "magic_numbers": 0,
             "duplicate_count": 0
@@ -15385,7 +15525,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "139D-6888-EFE4-7CD9",
+          "stamp": "133D-0206-CC17-9FE9",
           "children": []
         },
         {
@@ -15394,8 +15534,8 @@
           "path": "uses_certifier/reporters/console.py",
           "language": "python",
           "lines": [
-            22,
-            30
+            24,
+            32
           ],
           "sha256": "a5ce4bcdecd437ab69681fb909094811c213b5bc1ad8419d1ced198a5598f44c",
           "metrics": {
@@ -15429,8 +15569,8 @@
           "path": "uses_certifier/reporters/console.py",
           "language": "python",
           "lines": [
-            34,
-            38
+            36,
+            40
           ],
           "sha256": "d6a8a21f8f60edb95537d7f958fac24b2bc8e6d4add3a8df0f2e09cb0013e285",
           "metrics": {
@@ -15460,12 +15600,47 @@
         },
         {
           "kind": "function",
+          "name": "external_signatures",
+          "path": "uses_certifier/reporters/console.py",
+          "language": "python",
+          "lines": [
+            43,
+            50
+          ],
+          "sha256": "212919240bf419abc70c40f8e9fe6ab66520b72e267f8069e124491725349ccb",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 2,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8716-AF7D-075A-B0AD",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "summary",
           "path": "uses_certifier/reporters/console.py",
           "language": "python",
           "lines": [
-            42,
-            49
+            54,
+            61
           ],
           "sha256": "a493797977115d27a0f08be1355980a187ef6153253e22a77989e3e7cb78e6d9",
           "metrics": {
@@ -15860,11 +16035,11 @@
       "language": "python",
       "lines": [
         2,
-        119
+        129
       ],
-      "sha256": "e99c3abe0cf68ac18325cfd8b89969e38c48c57d5ef5a77f97d0d35e403beb88",
+      "sha256": "9740591ed4c053d36413178e891ff3ff15c64d8f72d9344848df8e89c770d101",
       "metrics": {
-        "length_lines": 107,
+        "length_lines": 117,
         "max_line_width": 74,
         "todo_count": 0,
         "has_docstring": true,
@@ -15875,7 +16050,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1286-EDC8-740E-ABE0",
+      "stamp": "260D-B81D-C7CB-3BDC",
       "children": [
         {
           "kind": "class",
@@ -15910,7 +16085,7 @@
             25,
             44
           ],
-          "sha256": "dc6a64971cb95c2ad7c6a8aa916cb624edfa4cff9cf3bc358bc8151a52de7e0a",
+          "sha256": "e484822ceb1fd4e5fa32b451a9654a1fcfbff9021403b9f0ca2584444277390d",
           "metrics": {
             "length_lines": 17,
             "method_count": 3,
@@ -15922,7 +16097,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8B21-39CD-9C6C-09F1",
+          "stamp": "C91D-0FF5-B08F-550B",
           "children": [
             {
               "kind": "function",
@@ -15968,7 +16143,7 @@
                 35,
                 39
               ],
-              "sha256": "5b6af1ad80d825eef882fe00a7824ca6b8ceb10309bdf932739d2d6cb9adc358",
+              "sha256": "f73ba6d37d44f8708aad2186b2e57ec6e2a2ccd912fffaeae7e62bcbe2400c87",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -15991,7 +16166,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6D66-3E46-C625-E0A0",
+              "stamp": "C98E-6ED9-5BEF-9FAF",
               "children": []
             },
             {
@@ -16033,12 +16208,47 @@
         },
         {
           "kind": "function",
+          "name": "_digest_fields",
+          "path": "uses_certifier/rules.py",
+          "language": "python",
+          "lines": [
+            47,
+            54
+          ],
+          "sha256": "0e917df6a6a1eab54a64731b0f1b035ac7604fc3342a2703f1dce4ec9c5bf44f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 2,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 71,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7035-11F1-362A-03A7",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "resolve_path",
           "path": "uses_certifier/rules.py",
           "language": "python",
           "lines": [
-            48,
-            60
+            58,
+            70
           ],
           "sha256": "06f998f7cdfdf0d9f77a3f9cfab10334f1627f87351f6592c48611203c5583ad",
           "metrics": {
@@ -16072,8 +16282,8 @@
           "path": "uses_certifier/rules.py",
           "language": "python",
           "lines": [
-            64,
-            72
+            74,
+            82
           ],
           "sha256": "b4985fd5d8e962805dbc9687b24c65d7d7e13b26676814a62fce9270b35b557f",
           "metrics": {
@@ -16107,8 +16317,8 @@
           "path": "uses_certifier/rules.py",
           "language": "python",
           "lines": [
-            76,
-            89
+            86,
+            99
           ],
           "sha256": "bfd34298015180ff507988c1bb186b00a618a4a8c4800da5f9074e6394e08081",
           "metrics": {
@@ -16142,8 +16352,8 @@
           "path": "uses_certifier/rules.py",
           "language": "python",
           "lines": [
-            93,
-            99
+            103,
+            109
           ],
           "sha256": "298c5d77c95ad43aedd43b473da3156474f92315b35d02edb48f459fbc4387e2",
           "metrics": {
@@ -16177,8 +16387,8 @@
           "path": "uses_certifier/rules.py",
           "language": "python",
           "lines": [
-            103,
-            110
+            113,
+            120
           ],
           "sha256": "e152a39c49322c66f03df417ca8825c18fa2b18d14e6f97133ea39be71f8074a",
           "metrics": {
@@ -16212,8 +16422,8 @@
           "path": "uses_certifier/rules.py",
           "language": "python",
           "lines": [
-            114,
-            119
+            124,
+            129
           ],
           "sha256": "4fd88099cce873b870e9a53a99de9ed035787e5b57973ae85b9b211a2e294608",
           "metrics": {
@@ -17338,6 +17548,220 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "uses_certifier/signatures.py",
+      "path": "uses_certifier/signatures.py",
+      "language": "python",
+      "lines": [
+        1,
+        85
+      ],
+      "sha256": "8e0c2954aec3f36b8193e95607d39ae62c572e6b16dcc7c36054654c33d78f55",
+      "metrics": {
+        "length_lines": 85,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F4B9-D78E-01C0-AC40",
+      "children": [
+        {
+          "kind": "class",
+          "name": "SignatureError",
+          "path": "uses_certifier/signatures.py",
+          "language": "python",
+          "lines": [
+            23,
+            24
+          ],
+          "sha256": "d65fbe0278ca365741492157d59eae913ea9da70d4b8a937d45eba1acb7ce75e",
+          "metrics": {
+            "length_lines": 2,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 0,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "22A9-254C-B2CE-D893",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "ExternalSignature",
+          "path": "uses_certifier/signatures.py",
+          "language": "python",
+          "lines": [
+            27,
+            32
+          ],
+          "sha256": "af1beb26571e316c06e43acaa4910ba81d21ecb3abd723ad8a4b8d5debb21046",
+          "metrics": {
+            "length_lines": 5,
+            "method_count": 0,
+            "weighted_complexity": 0,
+            "field_count": 2,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "204B-F427-E78C-82F5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "parse",
+          "path": "uses_certifier/signatures.py",
+          "language": "python",
+          "lines": [
+            35,
+            44
+          ],
+          "sha256": "76839b9944f4a6bbb9a76751d50e3f7e44277ddb25e8fb7ebd6b07c70991573f",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 4,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FB9F-8348-A42D-5AA6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "attach",
+          "path": "uses_certifier/signatures.py",
+          "language": "python",
+          "lines": [
+            47,
+            61
+          ],
+          "sha256": "9a0776171e82654a5cfd58c0d54beaa4edb2ef08cee971f510796ab9c34b0aa7",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 2,
+            "activated_objects": 4,
+            "return_count": 0,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 15,
+            "max_line_width": 70,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4CDE-6C97-79BB-7A60",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_claim",
+          "path": "uses_certifier/signatures.py",
+          "language": "python",
+          "lines": [
+            64,
+            75
+          ],
+          "sha256": "7693aa74c0d61b6ce6572c263eed9b4bc11002af1ac4fc1d2f15a8d15e321a39",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 5,
+            "return_count": 0,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 12,
+            "max_line_width": 69,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3036-7754-BC55-BE86",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "declared",
+          "path": "uses_certifier/signatures.py",
+          "language": "python",
+          "lines": [
+            78,
+            85
+          ],
+          "sha256": "753c280a391f7f097be510940c1d0d0e13e16a032b092b1f9d99dac431bf3ead",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 1,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 8,
+            "max_line_width": 73,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AA06-C3E5-C8CE-17B4",
+          "children": []
         }
       ]
     },
@@ -18654,5 +19078,5 @@
       ]
     }
   ],
-  "certificate_id": "1A89-3313-2409-1216"
+  "certificate_id": "C114-C4A5-7C25-C474"
 }

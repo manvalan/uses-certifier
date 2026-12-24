@@ -1,10 +1,10 @@
-# uses-cert: stamp-file GOLD 2148-EFC3-BC2F-DE72
+# uses-cert: stamp-file GOLD 1F78-EEC3-DAE8-CE14
 """Certification of a tree of sources."""
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import analyzers, duplicates, evaluator, markers
+from . import analyzers, duplicates, evaluator, markers, signatures
 from .model import NOT_CERTIFIED
 from .scoring import Scorer
 
@@ -74,11 +74,13 @@ def _analyze_into(result, path, relpath):
     result.modules.append(module)
 
 
-# uses-cert: stamp GOLD 9AF0-2B43-2A2E-26D4
+# uses-cert: stamp GOLD 9EF2-7CC1-66FF-B2C9
 def analyze_file(path, relpath):
     """Analyse a source file; line numbers refer to the real file."""
     original = Path(path).read_text(encoding="utf-8")
-    module = analyzers.analyze(path, markers.strip_stamps(original), relpath)
+    text = markers.strip_stamps(original)
+    module = analyzers.analyze(path, text, relpath)
+    signatures.attach(module, text.splitlines())
     _to_original_lines(module, markers.line_map(original))
     _number_duplicate_names(module)
     return module

@@ -103,13 +103,21 @@ strictly.
   `.uses-certifier.yaml` to make the check pass.
 - Add `uses-cert: ignore[...]` without a concrete reason on the same
   line. Every suppression you add must be listed in your final report.
+- Use `uses-cert: external-signature[...]` on a function whose signature
+  we decide. It is only for a function whose signature an external
+  framework imposes (a callback in one of its tables, an override of one
+  of its virtual methods), and that function only translates its
+  parameters into our types and delegates (DP-028). Every marker you add
+  must be listed in your final report.
 - Commit or hand over code for which `uses-certifier check` fails.
 
 ### Report
 
 When you finish, state the project level (and, in migration mode, the
 coverage printed by `uses-certifier check`), every element below
-gold that you touched, every suppression you added with its reason, and every
+gold that you touched, every suppression you added with its reason, every
+`external-signature` marker you added with the external type that imposes
+the signature, and every
 design principle you did not follow in the code you touched, with the
 reason.
 <!-- uses-certifier:end -->

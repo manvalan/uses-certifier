@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1286-EDC8-740E-ABE0
+# uses-cert: stamp-file GOLD 260D-B81D-C7CB-3BDC
 """Loading of YAML rulesets and of the certification settings."""
 import os
 from dataclasses import asdict, fields
@@ -21,7 +21,7 @@ class RulesError(Exception):
     """Missing or invalid rulesets."""
 
 
-# uses-cert: stamp GOLD 8B21-39CD-9C6C-09F1
+# uses-cert: stamp GOLD C91D-0FF5-B08F-550B
 class RuleBook:
     """Active rules and level settings."""
 
@@ -31,17 +31,28 @@ class RuleBook:
         self.certification = certification
         self.principles = list(principles)
 
-    # uses-cert: stamp GOLD 6D66-3E46-C625-E0A0
+    # uses-cert: stamp GOLD C98E-6ED9-5BEF-9FAF
     @property
     def digest(self):
         """Fingerprint of rules and levels: changes with the yardstick."""
-        data = [asdict(r) for r in self.rules]
+        data = [_digest_fields(r) for r in self.rules]
         return json_digest({"rules": data, "cert": self.certification})
 
     # uses-cert: stamp GOLD 52F6-40ED-E341-CA26
     def rulesets(self):
         """Names of the rulesets the active rules come from."""
         return sorted({rule.ruleset for rule in self.rules})
+
+
+# uses-cert: stamp GOLD 7035-11F1-362A-03A7
+def _digest_fields(rule):
+    """Fields of a rule that take part in the fingerprint. An unset
+    signature_rule is left out, so rulesets that do not use it keep the
+    fingerprint they had before it existed."""
+    data = asdict(rule)
+    if not rule.signature_rule:
+        del data["signature_rule"]
+    return data
 
 
 # uses-cert: stamp GOLD 6D26-E21C-078B-27ED

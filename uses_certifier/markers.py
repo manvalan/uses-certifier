@@ -1,8 +1,11 @@
-# uses-cert: stamp-file GOLD F846-85D9-3479-EF8C
-"""uses-cert comment markers: suppression directives and stamp lines."""
+# uses-cert: stamp-file GOLD 7AEB-87BD-C6A7-C659
+"""uses-cert comment markers: suppression directives, external
+signatures and stamp lines."""
 import re
 
-MARKER = re.compile(r"uses-cert:\s*(ignore-file|ignore|stamp-file|stamp)\b")
+MARKER = re.compile(
+    r"uses-cert:\s*"
+    r"(external-signature|ignore-file|ignore|stamp-file|stamp)\b")
 OPENERS = ("#", "//", "--", "/*", "%", "!", ";")
 STAMP = re.compile(
     r"uses-cert:\s*(?P<kind>stamp-file|stamp)\s+(?P<level>[A-Za-z]+)"
@@ -16,12 +19,13 @@ def kind(line):
     return match.group(1) if match and _is_comment(line, match) else None
 
 
-# uses-cert: stamp GOLD 65BE-9031-879C-FE63
+# uses-cert: stamp GOLD 133E-5034-86B4-9FF4
 def _is_comment(line, match):
     """True when the marker sits in a comment.
 
-    Stamps must be whole-line comments; ignore directives may also
-    trail code, as in: x = f()  # uses-cert: ignore[CC-001]
+    Stamps must be whole-line comments; ignore directives and external
+    signatures may also trail code, as in:
+    x = f()  # uses-cert: ignore[CC-001]
     """
     before = line[:match.start()].rstrip()
     if match.group(1).startswith("stamp"):

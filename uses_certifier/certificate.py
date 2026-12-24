@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1075-E5B8-600E-D9AC
+# uses-cert: stamp-file GOLD EE71-9F71-F0B3-5F79
 """JSON certificate: every element's stamp with its fingerprint.
 
 The certificate is reproducible: the same sources, rules and key always
@@ -9,13 +9,13 @@ import os
 from dataclasses import asdict
 from pathlib import Path
 
-from . import __version__
+from . import __version__, signatures
 from .constants import CERTIFICATE_FORMAT, FULL_CONTENT_FORMAT
 from .hashing import json_digest
 from .model import NOT_CERTIFIED
 
 
-# uses-cert: stamp GOLD 5ED1-A024-7DE8-DFD2
+# uses-cert: stamp GOLD EA63-2CCC-F4E5-1573
 def build(cert, root="."):
     """Certificate structure, ready for JSON; root as seen from the
     certificate's folder."""
@@ -32,8 +32,18 @@ def build(cert, root="."):
         "failures": cert.failures,
         "files": [entity_dict(m) for m in cert.modules],
     }
+    _add_external_signatures(data, cert)
     data["certificate_id"] = certificate_id(data, cert.scorer.signer)
     return data
+
+
+# uses-cert: stamp GOLD E201-A74D-7FD6-098E
+def _add_external_signatures(data, cert):
+    """List the functions with an imposed signature, when there are any:
+    certificates of projects without them stay as they were."""
+    found = signatures.declared(cert.entities())
+    if found:
+        data["external_signatures"] = found
 
 
 # uses-cert: stamp GOLD 32BD-938E-94E1-2267

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E361-E017-2A44-35F8
+# uses-cert: stamp-file GOLD 0C1C-0758-AD0A-8241
 """Data structures shared by the certifier."""
 from dataclasses import dataclass, field
 from typing import Any, Optional
@@ -8,7 +8,7 @@ from .constants import FULL_SCORE
 NOT_CERTIFIED = "none"
 
 
-# uses-cert: stamp GOLD 3905-321C-7071-2C77
+# uses-cert: stamp GOLD 4787-C4BC-E067-A991
 # uses-cert: ignore[CC-008] fields mirror the YAML rule format
 @dataclass
 class Rule:
@@ -28,6 +28,7 @@ class Rule:
     enabled: bool = True
     source: str = ""
     rationale: str = ""
+    signature_rule: bool = False
 
 
 # uses-cert: stamp GOLD 21E4-154D-3B09-83C9
@@ -47,7 +48,7 @@ class Violation:
     suppressed: bool = False
 
 
-# uses-cert: stamp GOLD 4668-29A6-5BF0-D77D
+# uses-cert: stamp GOLD 4CDE-5BA3-0EED-B542
 # uses-cert: ignore[CC-008] data holder for the certificate
 @dataclass
 class Entity:
@@ -56,7 +57,8 @@ class Entity:
     Line numbers refer to the source with stamp lines removed.
     first_line includes decorators; start_line is the definition line.
     A synthetic class is rebuilt from method names and has no declaration
-    of its own in the source.
+    of its own in the source. external_signature is set on a function
+    whose signature an external framework imposes (see signatures.py).
     """
 
     kind: str
@@ -77,6 +79,7 @@ class Entity:
     stamp: str = ""
     synthetic: bool = False
     body_hash: str = ""
+    external_signature: Any = None
 
     # uses-cert: stamp GOLD 06C1-5182-5538-93F3
     @property

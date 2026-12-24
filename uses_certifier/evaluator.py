@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 970E-78A5-8B3B-9B95
+# uses-cert: stamp-file GOLD 2D0B-705B-B926-DB75
 """Application of the rules to the analysed elements."""
 import operator
 
@@ -24,14 +24,23 @@ def evaluate(module, rules):
         ]
 
 
-# uses-cert: stamp GOLD 93FE-3B54-E232-AAA6
+# uses-cert: stamp GOLD B9B7-3FA3-A37A-397D
 def _applies(rule, entity):
     """True when the rule concerns this element."""
-    if rule.scope != entity.kind or rule.metric not in entity.metrics:
+    if not _measures(rule, entity):
         return False
     if rule.languages and entity.language not in rule.languages:
         return False
     return rule.applies_to != "public" or entity.is_public
+
+
+# uses-cert: stamp GOLD 359D-05DC-53CF-DE6E
+def _measures(rule, entity):
+    """True when the rule measures this kind of element. Signature rules
+    do not measure a function whose signature is imposed from outside."""
+    if rule.scope != entity.kind or rule.metric not in entity.metrics:
+        return False
+    return not (rule.signature_rule and entity.external_signature)
 
 
 # uses-cert: stamp GOLD 7F62-2A61-5E13-9D38
