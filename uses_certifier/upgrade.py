@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 02E0-1F7C-A7F7-A3B5
+# uses-cert: stamp-file GOLD ED0D-1F37-1102-0E0B
 """Upgrade of the certifier for projects that already use it.
 
 `uses-certifier upgrade` installs the latest certifier, refreshes the
@@ -43,7 +43,7 @@ FORWARDED = (("--ref", "ref"), ("--rules", "rules"),
 Commands = namedtuple("Commands", "check certify")
 
 
-# uses-cert: stamp GOLD 6475-D30E-5D36-3376
+# uses-cert: stamp GOLD 6340-DBBB-4930-D85D
 def add_command(sub, check_options, commands):
     """Add the upgrade command to the CLI subcommands, with the options
     of check (check_options) and the CLI commands it runs."""
@@ -65,7 +65,7 @@ def add_command(sub, check_options, commands):
                      handler=partial(upgrade_and_check, commands=commands))
 
 
-# uses-cert: stamp GOLD D0C9-6881-553B-0FE3
+# uses-cert: stamp GOLD 47D5-3C10-E3A8-D908
 def upgrade_and_check(args, commands):
     """Upgrade the certifier and the rules, then check the project.
 
@@ -86,7 +86,7 @@ def upgrade_and_check(args, commands):
     return code
 
 
-# uses-cert: stamp GOLD A9B4-9087-A1FD-0F46
+# uses-cert: stamp GOLD 57E9-404B-4572-7F53
 def _install_and_restart(args):
     """Install the latest certifier, then run upgrade again with it: the
     running process still holds the old code."""
@@ -102,7 +102,7 @@ def _install_and_restart(args):
                  *forwarded(args), "--skip-install"])
 
 
-# uses-cert: stamp GOLD 709E-6721-2A8A-3CEA
+# uses-cert: stamp GOLD 3C8A-F30F-AFF5-B8C0
 def forwarded(args):
     """Command line words that repeat the options given to upgrade."""
     words = [str(args.path)]
@@ -113,13 +113,13 @@ def forwarded(args):
     return words
 
 
-# uses-cert: stamp GOLD EB25-F1EF-BB09-82A8
+# uses-cert: stamp GOLD 6B5A-8996-CA46-31AB
 def _exit_code_of(command):
     """Run a command in the terminal; its exit code."""
     return subprocess.run(command, check=False).returncode
 
 
-# uses-cert: stamp GOLD 731C-B6C0-0FC4-AF2B
+# uses-cert: stamp GOLD 346F-78A7-F538-5506
 def _refresh_rules(args):
     """Update the cached rules, unless the project reads another clone."""
     project = config.load(Path(args.path), args.config)
@@ -132,14 +132,14 @@ def _refresh_rules(args):
     _step(f"Rules updated in {rules_cache.fetch(args.ref)}")
 
 
-# uses-cert: stamp GOLD 697F-4D66-C3D3-6313
+# uses-cert: stamp GOLD AB40-6B7E-ECA9-836E
 def _certificate_path(args):
     """The project's certificate."""
     root = Path(args.path)
     return config.load(root, args.config).certificate_path(root)
 
 
-# uses-cert: stamp GOLD 2B40-73D8-F96A-31C4
+# uses-cert: stamp GOLD FABE-A54F-8305-B3F1
 def _preview(certified, args, path):
     """The check stopped because the rules changed: show what a
     certification with the new rules would give, without writing it.
@@ -152,7 +152,7 @@ def _preview(certified, args, path):
     return entries
 
 
-# uses-cert: stamp GOLD 5864-C0F3-910E-3F80
+# uses-cert: stamp GOLD 6360-7696-8694-9721
 def _report_level(cert, wanted):
     """Level the project would reach, and the files below the wanted
     one."""
@@ -162,14 +162,14 @@ def _report_level(cert, wanted):
         print(f"BELOW_LEVEL  {module.path}: {label(module.level)}")
 
 
-# uses-cert: stamp GOLD B34B-25B0-6739-68C8
+# uses-cert: stamp GOLD FCB9-585A-FBCC-62FB
 def below(cert, wanted):
     """Source files of a certification below the wanted level."""
     order = cert.ladder.order
     return [m for m in cert.modules if order(m.level) > order(wanted)]
 
 
-# uses-cert: stamp GOLD 097D-AA57-24B0-8D61
+# uses-cert: stamp GOLD 5BBC-9E4A-1BF4-796E
 def _recorded(path):
     """Grace periods recorded in the certificate, if there is one."""
     if not Path(path).is_file():
@@ -177,7 +177,7 @@ def _recorded(path):
     return certificate.read(path).get(DEPRECATED_KEY, [])
 
 
-# uses-cert: stamp GOLD 5564-921B-9E7D-BB97
+# uses-cert: stamp GOLD 5547-BF23-A146-0DE0
 def _report_grace(cert, path):
     """Print, as check does, the grace periods a certificate built now
     would record; return them."""
@@ -187,14 +187,14 @@ def _report_grace(cert, path):
     return entries
 
 
-# uses-cert: stamp GOLD 9FC9-ECF2-B2C2-7DD3
+# uses-cert: stamp GOLD A9CA-B2BF-8415-337D
 def deprecation_line(entry):
     """The line check prints for an element on a grace period."""
     return (f"note: DEPRECATED {entry['path']}:{entry['name']} "
             f"({entry['rule']}): must be fixed by {entry['until']}")
 
 
-# uses-cert: stamp GOLD C194-7889-6848-A680
+# uses-cert: stamp GOLD 384A-5798-A6DD-DE8E
 def summary(entries, today):
     """Lines that count the elements on a grace period, by rule and
     deadline (today is a date, in UTC)."""
@@ -208,7 +208,7 @@ def summary(entries, today):
             for group, count in sorted(groups.items())]
 
 
-# uses-cert: stamp GOLD 352E-C1F8-8EAF-536A
+# uses-cert: stamp GOLD E52B-3AB4-E19D-D774
 def _group_line(group, count, today):
     """One summary line: a (rule, deadline) group and how many elements
     it has."""
@@ -221,13 +221,13 @@ def _group_line(group, count, today):
             f"with the old threshold until {until}: fix them before then")
 
 
-# uses-cert: stamp GOLD 3058-8A9D-204D-C7DA
+# uses-cert: stamp GOLD A04A-D15C-578B-524B
 def today_utc():
     """Today's date in UTC, the time zone of the grace deadlines."""
     return datetime.now(timezone.utc).date()
 
 
-# uses-cert: stamp GOLD 0153-1EBA-E9F3-F44C
+# uses-cert: stamp GOLD 06EA-8075-7F3D-504A
 def _step(text):
     """Announce a step of the upgrade."""
     print(f"==> {text}")

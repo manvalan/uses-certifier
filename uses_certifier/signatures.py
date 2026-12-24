@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 8150-2946-6717-A2E5
+# uses-cert: stamp-file GOLD CA81-CAE8-DED8-2619
 """Functions whose signature an external framework imposes.
 
 A callback stored in a framework's table, or the override of a virtual
@@ -21,12 +21,12 @@ DECLARATION = re.compile(
 COMMENT_CLOSE = "*/"
 
 
-# uses-cert: stamp GOLD 1BD9-C76F-8B71-2AB5
+# uses-cert: stamp GOLD 172A-38CF-301C-A260
 class SignatureError(ValueError):
     """A malformed external-signature marker, or one on no function."""
 
 
-# uses-cert: stamp GOLD 569F-294E-69E1-ACF2
+# uses-cert: stamp GOLD 2D78-4C0F-555B-3FD2
 @dataclass(frozen=True)
 class ExternalSignature:
     """Who imposes a function's signature: external type and framework."""
@@ -35,7 +35,7 @@ class ExternalSignature:
     framework: str
 
 
-# uses-cert: stamp GOLD 5514-97DA-B7DA-93DA
+# uses-cert: stamp GOLD F9F7-BC81-CBDA-A6F7
 def parse(line):
     """The declaration of a marker line; malformed markers are refused."""
     match = DECLARATION.search(line)
@@ -48,7 +48,7 @@ def parse(line):
     return ExternalSignature(imposed_by, framework.strip())
 
 
-# uses-cert: stamp GOLD B449-FD89-1EBB-7241
+# uses-cert: stamp GOLD 109E-60A4-682A-2595
 def attach(module, lines):
     """Give each declared function of a source its external signature.
 
@@ -66,7 +66,7 @@ def attach(module, lines):
             f"{pending[min(pending)].strip()}")
 
 
-# uses-cert: stamp GOLD 7760-DD4D-7251-1191
+# uses-cert: stamp GOLD 5CC6-483B-3DAB-3A5C
 def _claim(entity, lines, pending):
     """Take the markers from the block above a function to its
     definition line."""
@@ -81,7 +81,7 @@ def _claim(entity, lines, pending):
         entity.external_signature = parse(found[0])
 
 
-# uses-cert: stamp GOLD 2611-F24E-F652-5559
+# uses-cert: stamp GOLD 187A-1F9B-9224-37C9
 def declared(entities):
     """Certificate entries of the elements with an external signature."""
     return [

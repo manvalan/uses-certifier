@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 8E6F-809E-BFC9-B2F4
+# uses-cert: stamp-file GOLD 758A-B324-6FBD-2925
 """Certification of a tree of sources."""
 import os
 from dataclasses import dataclass, field
@@ -9,7 +9,7 @@ from .model import NOT_CERTIFIED
 from .scoring import Scorer
 
 
-# uses-cert: stamp GOLD 2AAC-C146-104D-46D8
+# uses-cert: stamp GOLD 417F-FE91-B66D-C8F4
 @dataclass
 class Certification:
     """Result of certifying a project."""
@@ -20,7 +20,7 @@ class Certification:
     modules: list = field(default_factory=list)
     failures: dict = field(default_factory=dict)
 
-    # uses-cert: stamp GOLD C5D0-2A62-5DC6-D4F3
+    # uses-cert: stamp GOLD 9DDB-2CBF-4489-058C
     @property
     def level(self):
         """Project level: the worst of its source files."""
@@ -29,20 +29,20 @@ class Certification:
             return NOT_CERTIFIED
         return self.ladder.worst(levels)
 
-    # uses-cert: stamp GOLD 1529-EA9E-878D-E8F0
+    # uses-cert: stamp GOLD BC14-268F-27B4-9565
     @property
     def ladder(self):
         """The levels the elements are certified against."""
         return self.scorer.ladder
 
-    # uses-cert: stamp GOLD CFF0-36A5-A6A7-376A
+    # uses-cert: stamp GOLD 94FE-7F84-E90F-E791
     def entities(self):
         """Every certified element."""
         for module in self.modules:
             yield from module.walk()
 
 
-# uses-cert: stamp GOLD 380A-97A9-648F-B91F
+# uses-cert: stamp GOLD 64DA-A81C-D86B-E2CD
 def certify(root, rulebook, config, signer):
     """Analyse, evaluate and stamp every source under root."""
     result = _empty_result(Path(root), rulebook, signer)
@@ -52,7 +52,7 @@ def certify(root, rulebook, config, signer):
     return result
 
 
-# uses-cert: stamp GOLD 9212-7292-F633-A8BB
+# uses-cert: stamp GOLD DABF-18E0-5CDA-0579
 def _evaluate_all(result):
     """Apply the rules and stamp every analysed source."""
     duplicates.mark(result.modules)
@@ -62,7 +62,7 @@ def _evaluate_all(result):
         result.scorer.score_tree(module)
 
 
-# uses-cert: stamp GOLD B8A0-FF93-4B92-5386
+# uses-cert: stamp GOLD 6021-3757-B98D-7D34
 def _empty_result(root, rulebook, signer):
     """Empty result; for a single file the root is its folder."""
     base = root.parent if root.is_file() else root
@@ -70,7 +70,7 @@ def _empty_result(root, rulebook, signer):
     return Certification(str(base), rulebook, scorer)
 
 
-# uses-cert: stamp GOLD 9C08-48A2-B442-F8AC
+# uses-cert: stamp GOLD 15D8-03F9-963A-03F9
 def _analyze_into(result, path, relpath):
     """Add an analysed source, or the reason it was rejected."""
     try:
@@ -81,7 +81,7 @@ def _analyze_into(result, path, relpath):
     result.modules.append(module)
 
 
-# uses-cert: stamp GOLD 513F-DBDC-F901-6A90
+# uses-cert: stamp GOLD 3FBE-B0A4-C5DF-4146
 def analyze_file(path, relpath):
     """Analyse a source file; line numbers refer to the real file."""
     original = Path(path).read_text(encoding="utf-8")
@@ -93,7 +93,7 @@ def analyze_file(path, relpath):
     return module
 
 
-# uses-cert: stamp GOLD 6F20-01C9-D876-09C8
+# uses-cert: stamp GOLD F35D-1729-4E84-73A8
 def _number_duplicate_names(module):
     """Give repeated names (anonymous callbacks, property setters) an
     ordinal, so that each element keeps its own certificate entry."""
@@ -105,7 +105,7 @@ def _number_duplicate_names(module):
             entity.qualname = f"{entity.qualname}#{seen[key]}"
 
 
-# uses-cert: stamp GOLD 48FC-CCC3-3289-7E3A
+# uses-cert: stamp GOLD A8FF-EDC7-FAC2-FFF6
 def _to_original_lines(module, numbers):
     """Turn line numbers of the stamp-free source into real ones."""
     def real(number):
@@ -116,7 +116,7 @@ def _to_original_lines(module, numbers):
         entity.end_line = real(entity.end_line)
 
 
-# uses-cert: stamp GOLD 799E-6553-B920-BFAA
+# uses-cert: stamp GOLD 5DA3-53BE-C69B-957D
 def discover(root, config):
     """Supported sources under root, honouring exclusions."""
     root = Path(root)
@@ -129,7 +129,7 @@ def discover(root, config):
             yield path, relpath
 
 
-# uses-cert: stamp GOLD 631A-1C82-7162-6D44
+# uses-cert: stamp GOLD 82FD-4D3C-68B7-FDEB
 def _walk(root):
     """Every file under root, skipping hidden folders."""
     for folder, dirs, files in os.walk(root):

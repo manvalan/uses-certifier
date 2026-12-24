@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F67A-EA38-5AB0-E4E4
+# uses-cert: stamp-file GOLD 4967-A499-D03B-8B4C
 """Local copy of the uses-rules repository, fetched on demand."""
 import os
 import re
@@ -11,12 +11,12 @@ REPO_URL = "https://github.com/manvalan/uses-rules"
 CACHE_ENV = "USES_RULES_CACHE"
 
 
-# uses-cert: stamp GOLD B1C2-BD4F-E182-D6A4
+# uses-cert: stamp GOLD 6112-67CC-4B54-D342
 class FetchError(Exception):
     """The rules repository could not be downloaded."""
 
 
-# uses-cert: stamp GOLD C8BB-5291-59FA-7695
+# uses-cert: stamp GOLD FD05-1FB7-40B4-DCA6
 def cache_dir():
     """Folder of the cached rules (USES_RULES_CACHE or the user cache)."""
     if os.environ.get(CACHE_ENV):
@@ -25,14 +25,14 @@ def cache_dir():
     return Path(base) / "uses-certifier" / "uses-rules"
 
 
-# uses-cert: stamp GOLD 858A-1DA9-A31F-D361
+# uses-cert: stamp GOLD 68A0-3AFD-0B96-DCFF
 def cached():
     """The cached rules folder, or None when it was never fetched."""
     path = cache_dir()
     return path if (path / "rules").is_dir() else None
 
 
-# uses-cert: stamp GOLD 680F-F933-51B2-C3FE
+# uses-cert: stamp GOLD 2E0C-70AA-992C-C904
 def fetch(ref="main", url=None):
     """Download or update the rules at a branch, a tag or a commit SHA."""
     path = cache_dir()
@@ -48,13 +48,13 @@ def fetch(ref="main", url=None):
     return path
 
 
-# uses-cert: stamp GOLD 8EA3-69E7-2D00-DCAF
+# uses-cert: stamp GOLD F798-C266-D0FF-4C33
 def is_commit_sha(ref):
     """True when ref is a commit SHA: 7 to 40 lowercase hex digits."""
     return re.fullmatch(COMMIT_SHA_PATTERN, ref) is not None
 
 
-# uses-cert: stamp GOLD 7B6C-0ACA-2272-2DCF
+# uses-cert: stamp GOLD BF58-870D-4D72-EBA2
 def _fetch_commit(path, sha, url):
     """Check out the commit named by a full or an abbreviated SHA."""
     _ensure_repo(path, url)
@@ -63,7 +63,7 @@ def _fetch_commit(path, sha, url):
     _check_commit(path, sha)
 
 
-# uses-cert: stamp GOLD 53CC-61B2-3709-CA4F
+# uses-cert: stamp GOLD 9DE8-1041-F471-2602
 def _ensure_repo(path, url):
     """Create the cache as an empty git repository, unless it is one."""
     if (path / ".git").is_dir():
@@ -73,7 +73,7 @@ def _ensure_repo(path, url):
     _git("-C", str(path), "remote", "add", "origin", url)
 
 
-# uses-cert: stamp GOLD 0310-0D8D-67BC-FAF7
+# uses-cert: stamp GOLD 50F8-E96A-8936-EFFB
 def _fetch_sha(path, sha):
     """Fetch the commit and return the name to check out."""
     repo = str(path)
@@ -87,7 +87,7 @@ def _fetch_sha(path, sha):
                 sha + "^{commit}")
 
 
-# uses-cert: stamp GOLD B5A4-33E9-EFDF-F02D
+# uses-cert: stamp GOLD 7A85-03A8-BC18-C4E9
 def _check_commit(path, sha):
     """Refuse a checkout whose commit is not the one that was asked for."""
     head = _git("-C", str(path), "rev-parse", "HEAD")
@@ -95,7 +95,7 @@ def _check_commit(path, sha):
         raise FetchError("fetched commit differs from the requested SHA")
 
 
-# uses-cert: stamp GOLD 7EB0-DE6E-C85D-1453
+# uses-cert: stamp GOLD 04A5-19FD-1E50-17A1
 def _git(*args):
     """Run git, turning a failure into a readable error."""
     try:

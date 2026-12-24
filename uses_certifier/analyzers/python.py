@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 6917-D6C5-311B-BE29
+# uses-cert: stamp-file GOLD A6BA-9D3F-3B96-454F
 """Analysis of Python sources through the AST."""
 import ast
 
@@ -11,21 +11,21 @@ from .text import max_width, module_entity
 DEFS = (ast.FunctionDef, ast.AsyncFunctionDef)
 
 
-# uses-cert: stamp GOLD 0078-54B9-DE18-BB39
+# uses-cert: stamp GOLD CD27-8CFF-94C3-A6AF
 class _Source:
     """Source lines and relative path, shared during the analysis."""
 
-    # uses-cert: stamp GOLD E066-62D5-29B6-F0BF
+    # uses-cert: stamp GOLD DD8B-C552-33E6-0E4F
     def __init__(self, text, relpath):
         self.lines = text.splitlines()
         self.relpath = relpath
 
-    # uses-cert: stamp GOLD C611-AD5E-9DD8-373A
+    # uses-cert: stamp GOLD BEBA-3D25-888A-DD6B
     def span(self, node):
         """Lines of a node, from its definition to its last statement."""
         return self.lines[node.lineno - 1:node.end_lineno]
 
-    # uses-cert: stamp GOLD E289-06AF-0F93-A64A
+    # uses-cert: stamp GOLD D24E-33E1-6B25-44F3
     def entity(self, node, kind, qualname):
         """Base element for a function or class node."""
         first = min([d.lineno for d in node.decorator_list] + [node.lineno])
@@ -39,7 +39,7 @@ class _Source:
         )
 
 
-# uses-cert: stamp GOLD 9F69-AAC0-46A6-D78F
+# uses-cert: stamp GOLD 184E-DA47-A592-18C9
 def analyze(text, relpath):
     """Analyse a Python source and return the module element."""
     module = module_entity(text, relpath, "python")
@@ -52,7 +52,7 @@ def analyze(text, relpath):
     return module
 
 
-# uses-cert: stamp GOLD D964-E653-3424-5C62
+# uses-cert: stamp GOLD C1B3-DFA7-AB3B-2EBB
 def _children(node, src, prefix):
     """Function and class elements defined directly under a node."""
     found = []
@@ -65,7 +65,7 @@ def _children(node, src, prefix):
     return found
 
 
-# uses-cert: stamp GOLD E260-2D03-1EF4-1D95
+# uses-cert: stamp GOLD 2E8A-A9F7-922D-4E75
 def _function(node, src, qualname, is_method):
     """Function element with its metrics."""
     entity = src.entity(node, "function", qualname)
@@ -82,7 +82,7 @@ def _function(node, src, qualname, is_method):
     return entity
 
 
-# uses-cert: stamp GOLD C597-0EA2-2774-CB5A
+# uses-cert: stamp GOLD 17A9-1339-EF6E-5004
 def _class(node, src, qualname):
     """Class element with its methods and metrics."""
     entity = src.entity(node, "class", qualname)

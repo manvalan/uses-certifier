@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 0D71-ADB5-CC6C-E419
+# uses-cert: stamp-file GOLD 987A-8DCE-31EA-ED6B
 """Do the current rules match the rules that issued the certificate?
 
 The certificate records the digest of the rules it was issued with. The
@@ -12,7 +12,7 @@ from .versions import is_before
 NO_DIGEST = "none"
 
 
-# uses-cert: stamp GOLD 65B3-2FA0-4545-6496
+# uses-cert: stamp GOLD 6798-4BB9-EDE5-3016
 def matches(data, current):
     """True when the certificate was issued with the current rules, or
     when it predates the rules digest."""
@@ -22,20 +22,20 @@ def matches(data, current):
     return is_legacy(data)
 
 
-# uses-cert: stamp GOLD 4B2F-954B-7888-7341
+# uses-cert: stamp GOLD 83EE-2E4D-085A-1C4C
 def is_legacy(data):
     """True for an unsigned certificate issued before the rules digest."""
     version = certifier_version(data)
     return not data["signed"] and is_before(version, LEGACY_DIGEST_BEFORE)
 
 
-# uses-cert: stamp GOLD D040-D174-8BF2-D1A8
+# uses-cert: stamp GOLD 851A-FD32-CC48-12AF
 def certifier_version(data):
     """Version of uses-certifier that issued the certificate."""
     return data.get("certifier", {}).get("version", "")
 
 
-# uses-cert: stamp GOLD DF42-D792-0AED-BD17
+# uses-cert: stamp GOLD F863-5EF8-2E22-CA26
 def legacy_note(data):
     """Note for a legacy certificate, whose rules are not compared."""
     return (f"certificate issued by uses-certifier "
@@ -43,7 +43,7 @@ def legacy_note(data):
             "rules not compared")
 
 
-# uses-cert: stamp GOLD 946A-C661-1AE8-D9CC
+# uses-cert: stamp GOLD C6F1-3FA2-32D9-2A11
 def changed_message(data, current, location):
     """Explanation of a failed rules comparison."""
     recorded = _short(data["rules"]["digest"])
@@ -53,7 +53,7 @@ def changed_message(data, current, location):
             f"{_short(current)} from {location}")
 
 
-# uses-cert: stamp GOLD C488-76D9-71E1-4C43
+# uses-cert: stamp GOLD 6920-808B-E4E2-1AD0
 def _short(digest):
     """The first characters of a digest, for people to compare."""
     return digest[:DIGEST_PREFIX] or NO_DIGEST

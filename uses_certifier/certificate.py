@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD CA8E-2B32-D607-20D7
+# uses-cert: stamp-file GOLD 1416-932F-3522-37D6
 """JSON certificate: every element's stamp with its fingerprint.
 
 The certificate is reproducible: the same sources, rules and key always
@@ -15,7 +15,7 @@ from .hashing import json_digest
 from .model import NOT_CERTIFIED
 
 
-# uses-cert: stamp GOLD 685D-3520-29A7-8EF1
+# uses-cert: stamp GOLD CE6A-7BAE-1B3F-8D4C
 def build(cert, root="."):
     """Certificate structure, ready for JSON; root as seen from the
     certificate's folder."""
@@ -38,7 +38,7 @@ def build(cert, root="."):
     return data
 
 
-# uses-cert: stamp GOLD 27C6-10C3-766B-8DE9
+# uses-cert: stamp GOLD F737-4022-39D3-C771
 def _add_external_signatures(data, cert):
     """List the functions with an imposed signature, when there are any:
     certificates of projects without them stay as they were."""
@@ -47,7 +47,7 @@ def _add_external_signatures(data, cert):
         data["external_signatures"] = found
 
 
-# uses-cert: stamp GOLD 85D5-C8B2-BDAD-882C
+# uses-cert: stamp GOLD EC0B-CC66-A504-D3A2
 def _add_deprecated(data, cert):
     """List every violation in the grace period of its rule, when there
     are any, so that the build check fails once the period is over."""
@@ -59,7 +59,7 @@ def _add_deprecated(data, cert):
         data["deprecated"] = found
 
 
-# uses-cert: stamp GOLD 581C-5546-7A60-C645
+# uses-cert: stamp GOLD 9166-FB45-9C6E-905A
 def certificate_id(data, signer):
     """Code of the whole certificate, valid only for this content."""
     if data.get("format", 0) < FULL_CONTENT_FORMAT:
@@ -68,7 +68,7 @@ def certificate_id(data, signer):
     return signer.code("certificate", json_digest(content))
 
 
-# uses-cert: stamp GOLD E64B-ABE2-6E88-0924
+# uses-cert: stamp GOLD 75DB-4B12-F25D-CC7E
 def _stamps_id(data, signer):
     """Code of a certificate issued before FULL_CONTENT_FORMAT: binds
     only the stamps, the rules and the level."""
@@ -77,7 +77,7 @@ def _stamps_id(data, signer):
                        data["level"], *stamps)
 
 
-# uses-cert: stamp GOLD 5123-6E3E-10D4-72E2
+# uses-cert: stamp GOLD 0DDB-1623-92B9-CFC7
 def walk(item):
     """An element of the certificate and all its descendants."""
     yield item
@@ -85,7 +85,7 @@ def walk(item):
         yield from walk(child)
 
 
-# uses-cert: stamp GOLD 4506-E9C4-019F-39FE
+# uses-cert: stamp GOLD C1F5-DCBB-72B3-9EC9
 def summary(cert):
     """Element count by kind and level."""
     counts = {}
@@ -95,7 +95,7 @@ def summary(cert):
     return counts
 
 
-# uses-cert: stamp GOLD 32F8-159E-0B72-6A4C
+# uses-cert: stamp GOLD 1CC9-8E0C-C1A5-B4B0
 def entity_dict(entity):
     """An element with children, metrics, violations and stamp."""
     return {
@@ -110,7 +110,7 @@ def entity_dict(entity):
     }
 
 
-# uses-cert: stamp GOLD 1F65-D8FC-85D6-779D
+# uses-cert: stamp GOLD 7B75-C6E7-4B9D-3732
 def _violation_dict(violation):
     """A violation; deprecated_until only when it is set, so that
     certificates without grace periods keep their content."""
@@ -120,13 +120,13 @@ def _violation_dict(violation):
     return data
 
 
-# uses-cert: stamp GOLD CE00-D765-DFAD-0758
+# uses-cert: stamp GOLD 5956-94AD-4362-5E14
 def write(cert, path):
     """Write the certificate to a file; return its data."""
     return save(build_for(cert, path), path)
 
 
-# uses-cert: stamp GOLD 3CEC-5868-7FF6-5A47
+# uses-cert: stamp GOLD 8EA6-98B6-95DC-FC3E
 def build_for(cert, path):
     """Certificate structure for a file at path (root relative to it)."""
     folder = Path(path).resolve().parent
@@ -134,7 +134,7 @@ def build_for(cert, path):
     return build(cert, root.as_posix())
 
 
-# uses-cert: stamp GOLD D155-96BA-3168-C38F
+# uses-cert: stamp GOLD 4C17-E957-47B6-6F97
 def save(data, path):
     """Write certificate data to a file; return it."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -144,14 +144,14 @@ def save(data, path):
     return data
 
 
-# uses-cert: stamp GOLD 12A6-772A-D5F7-D556
+# uses-cert: stamp GOLD A173-9844-DC77-D01D
 def read(path):
     """Read a certificate from a file."""
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
 
 
-# uses-cert: stamp GOLD 175F-BDD7-C53B-44F1
+# uses-cert: stamp GOLD BC93-9CC3-D22F-0A56
 def sources_root(path, data):
     """Folder of the certified sources, from the certificate's location."""
     return Path(path).resolve().parent / data["root"]
