@@ -40,6 +40,7 @@ FUNCTION_KEYS = {
     "generic_name", "swallowed_errors", "magic_numbers", "max_nesting",
     "activated_objects", "has_docstring", "is_public",
     "global_statements", "mixes_command_and_query",
+    "nondeterministic_queries", "boolean_validator",
 }
 MODULE_KEYS = {"length_lines", "magic_numbers", "max_line_width",
                "todo_count", "mutable_globals", "commented_code_lines"}

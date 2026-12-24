@@ -210,7 +210,8 @@ def test_console_report_lists_external_signatures(project,
 def test_rules_without_the_mark_keep_their_fingerprint(rulebook):
     before = json_digest({
         "rules": [{k: v for k, v in asdict(r).items()
-                   if k != "signature_rule"} for r in rulebook.rules],
+                   if k not in ("signature_rule", "transition")}
+                  for r in rulebook.rules],
         "cert": rulebook.certification})
     assert rulebook.digest == before
 

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 7C1D-C944-B24E-FE35
+# uses-cert: stamp-file GOLD EA55-E39A-C3F4-3799
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind
@@ -236,3 +236,45 @@ CPP_DECLARATOR_MARKERS = "*&[]"
 # Rules fetch: a --ref that is a commit SHA, abbreviated or full, in hex.
 COMMIT_SHA_PATTERN = r"[0-9a-f]{7,40}"
 FULL_SHA_LENGTH = 40
+
+# Design metrics (uses-rules ctfiyh practices measured by the certifier).
+# Non-deterministic sources a query must not read (book 13.1.3): calls
+# matched on their last two dotted names, modules whose every function
+# is non-deterministic, and names imported bare.
+NONDETERMINISTIC_CALLS = frozenset({
+    ("time", "time"), ("time", "time_ns"), ("time", "monotonic"),
+    ("time", "monotonic_ns"), ("time", "perf_counter"),
+    ("time", "perf_counter_ns"), ("time", "localtime"), ("time", "gmtime"),
+    ("time", "ctime"), ("datetime", "now"), ("datetime", "utcnow"),
+    ("datetime", "today"), ("date", "today"), ("uuid", "uuid1"),
+    ("uuid", "uuid4"), ("os", "urandom"), ("os", "getrandom"),
+})
+NONDETERMINISTIC_MODULES = frozenset({"random", "secrets"})
+NONDETERMINISTIC_NAMES = frozenset({
+    "input", "uuid1", "uuid4", "urandom", "perf_counter", "monotonic",
+    "time_ns", "utcnow"})
+# C and C++ sources of non-determinism, as regular expressions on the
+# text of the called function.
+CPP_NONDETERMINISTIC_CALL = (
+    r"(^|::)(system_clock|steady_clock|high_resolution_clock|utc_clock|"
+    r"file_clock)::now$|^(std::)?(rand|random|time|clock|gettimeofday|"
+    r"clock_gettime|arc4random|getrandom)$|^(esp_random|esp_fill_random|"
+    r"esp_timer_get_time|esp_log_timestamp|xTaskGetTickCount|millis|"
+    r"micros)$")
+CPP_RANDOM_DEVICE = "random_device"
+# Validators (book 7.2.4, Parse, don't validate): a name with one of
+# these words that returns a bool.
+VALIDATOR_WORDS = frozenset({
+    "valid", "validate", "validates", "validated", "validation",
+    "validator", "invalid"})
+BOOL_TYPE = "bool"
+BOOLEAN_CALLS = frozenset({"bool", "isinstance", "issubclass", "all",
+                           "any", "callable", "hasattr"})
+# Feature envy (book 7.2.3): a method uses at least this many distinct
+# features of one parameter, and more of it than of its own object.
+FEATURE_ENVY_MIN_FEATURES = 3
+# Arrange Act Assert (book 4.2.2): test functions and test files.
+TEST_PREFIX = "test"
+TEST_FILE_PREFIX = "test_"
+TEST_FILE_SUFFIX = "_test.py"
+TEST_FOLDERS = frozenset({"test", "tests"})

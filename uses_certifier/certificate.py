@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1BCD-E4B2-B4A3-26F0
+# uses-cert: stamp-file GOLD CA8E-2B32-D607-20D7
 """JSON certificate: every element's stamp with its fingerprint.
 
 The certificate is reproducible: the same sources, rules and key always
@@ -15,7 +15,7 @@ from .hashing import json_digest
 from .model import NOT_CERTIFIED
 
 
-# uses-cert: stamp GOLD 6E37-7CAF-A34D-2CDE
+# uses-cert: stamp GOLD 685D-3520-29A7-8EF1
 def build(cert, root="."):
     """Certificate structure, ready for JSON; root as seen from the
     certificate's folder."""
@@ -26,13 +26,14 @@ def build(cert, root="."):
         "signed": cert.scorer.signer.keyed,
         "rules": {"rulesets": cert.rulebook.rulesets(),
                   "digest": cert.rulebook.digest},
-        "levels": [level["id"] for level in cert.scorer.levels],
+        "levels": [level["id"] for level in cert.ladder.levels],
         "level": cert.level,
         "summary": summary(cert),
         "failures": cert.failures,
         "files": [entity_dict(m) for m in cert.modules],
     }
     _add_external_signatures(data, cert)
+    _add_deprecated(data, cert)
     data["certificate_id"] = certificate_id(data, cert.scorer.signer)
     return data
 
@@ -44,6 +45,18 @@ def _add_external_signatures(data, cert):
     found = signatures.declared(cert.entities())
     if found:
         data["external_signatures"] = found
+
+
+# uses-cert: stamp GOLD 85D5-C8B2-BDAD-882C
+def _add_deprecated(data, cert):
+    """List every violation in the grace period of its rule, when there
+    are any, so that the build check fails once the period is over."""
+    found = [{"path": e.path, "kind": e.kind, "name": e.qualname,
+              "rule": v.rule_id, "until": v.deprecated_until}
+             for e in cert.entities() for v in e.violations
+             if v.deprecated_until]
+    if found:
+        data["deprecated"] = found
 
 
 # uses-cert: stamp GOLD 581C-5546-7A60-C645
@@ -82,7 +95,7 @@ def summary(cert):
     return counts
 
 
-# uses-cert: stamp GOLD 2BBD-8FA6-CFF3-838E
+# uses-cert: stamp GOLD 32F8-159E-0B72-6A4C
 def entity_dict(entity):
     """An element with children, metrics, violations and stamp."""
     return {
@@ -90,11 +103,21 @@ def entity_dict(entity):
         "language": entity.language,
         "lines": [entity.first_line, entity.end_line],
         "sha256": entity.source_hash, "metrics": entity.metrics,
-        "violations": [asdict(v) for v in entity.violations],
+        "violations": [_violation_dict(v) for v in entity.violations],
         "score": entity.score, "level": entity.level,
         "certified": entity.level != NOT_CERTIFIED, "stamp": entity.stamp,
         "children": [entity_dict(c) for c in entity.children],
     }
+
+
+# uses-cert: stamp GOLD 1F65-D8FC-85D6-779D
+def _violation_dict(violation):
+    """A violation; deprecated_until only when it is set, so that
+    certificates without grace periods keep their content."""
+    data = asdict(violation)
+    if not violation.deprecated_until:
+        del data["deprecated_until"]
+    return data
 
 
 # uses-cert: stamp GOLD CE00-D765-DFAD-0758

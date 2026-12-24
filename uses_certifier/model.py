@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 841D-69DE-FEDA-D960
+# uses-cert: stamp-file GOLD 237F-1CE8-CE19-23BE
 """Data structures shared by the certifier."""
 from dataclasses import dataclass, field
 from typing import Any, Optional
@@ -8,7 +8,7 @@ from .constants import FULL_SCORE
 NOT_CERTIFIED = "none"
 
 
-# uses-cert: stamp GOLD 7456-F8A5-603C-ADCA
+# uses-cert: stamp GOLD 18D3-6EC1-67AA-64BA
 # uses-cert: ignore[CC-008] fields mirror the YAML rule format
 @dataclass
 class Rule:
@@ -29,9 +29,10 @@ class Rule:
     source: str = ""
     rationale: str = ""
     signature_rule: bool = False
+    transition: Optional[Any] = None
 
 
-# uses-cert: stamp GOLD 5204-0187-0C83-868E
+# uses-cert: stamp GOLD 6EC9-E034-B4DA-60EB
 # uses-cert: ignore[CC-008] read-only record, one field per column
 @dataclass
 class Violation:
@@ -46,6 +47,14 @@ class Violation:
     operator: str
     line: int
     suppressed: bool = False
+    deprecated_until: str = ""
+
+    # uses-cert: stamp GOLD 0EAA-CF9E-6669-0EEE
+    @property
+    def counts(self):
+        """True when the violation lowers the score and the level: it is
+        neither suppressed nor in the grace period of its rule."""
+        return not (self.suppressed or self.deprecated_until)
 
 
 # uses-cert: stamp GOLD 7D71-1D24-44CC-70A7

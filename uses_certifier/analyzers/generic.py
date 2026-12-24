@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD ABE6-D704-E66F-AF74
+# uses-cert: stamp-file GOLD 4E33-B8DE-DB40-9A92
 """Analysis of other languages through lizard."""
 import re
 from dataclasses import dataclass
@@ -7,9 +7,9 @@ from .. import suppressions
 from ..constants import MIN_DUPLICATE_LINES
 from ..hashing import lines_digest
 from ..model import Entity
-from . import (apimetrics, cppapi, cppclasses, cppdocs, cppglobals,
-               cppidentity, cppmetrics, cppowners, cppstructure, cppsyntax,
-               literals, lizardnames)
+from . import (apimetrics, cppapi, cppclasses, cppdesign, cppdocs,
+               cppglobals, cppidentity, cppmetrics, cppowners, cppstructure,
+               cppsyntax, literals, lizardnames)
 from .text import max_width, module_entity
 
 SEPARATOR = re.compile(r"::|\.")
@@ -115,7 +115,7 @@ def _cpp_file(source, global_names):
                     cppowners.header_classes(source.path), global_names)
 
 
-# uses-cert: stamp GOLD 1AD6-8C2C-714C-8580
+# uses-cert: stamp GOLD E659-1A76-8D69-0105
 def _measure_functions(functions, root, cpp_file):
     """Add the syntax metrics to each function that has a syntax node."""
     nodes = cppmetrics.function_nodes(root)
@@ -124,6 +124,7 @@ def _measure_functions(functions, root, cpp_file):
         if node is not None:
             fields = _fields_of(node, func.qualname, cpp_file)
             func.metrics.update(_node_metrics(node, cpp_file, fields))
+            func.metrics.update(cppdesign.design_metrics(node))
 
 
 # uses-cert: stamp GOLD 3BC5-CB7F-F625-5289

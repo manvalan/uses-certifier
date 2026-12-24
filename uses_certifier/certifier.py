@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E0C1-FE9B-81D4-E982
+# uses-cert: stamp-file GOLD 8E6F-809E-BFC9-B2F4
 """Certification of a tree of sources."""
 import os
 from dataclasses import dataclass, field
@@ -9,7 +9,7 @@ from .model import NOT_CERTIFIED
 from .scoring import Scorer
 
 
-# uses-cert: stamp GOLD BF5F-DC03-5C0E-F084
+# uses-cert: stamp GOLD 2AAC-C146-104D-46D8
 @dataclass
 class Certification:
     """Result of certifying a project."""
@@ -20,14 +20,20 @@ class Certification:
     modules: list = field(default_factory=list)
     failures: dict = field(default_factory=dict)
 
-    # uses-cert: stamp GOLD 3A91-1B26-D2CF-9AB4
+    # uses-cert: stamp GOLD C5D0-2A62-5DC6-D4F3
     @property
     def level(self):
         """Project level: the worst of its source files."""
         levels = [m.level for m in self.modules]
         if self.failures or not levels:
             return NOT_CERTIFIED
-        return self.scorer.worst(levels)
+        return self.ladder.worst(levels)
+
+    # uses-cert: stamp GOLD 1529-EA9E-878D-E8F0
+    @property
+    def ladder(self):
+        """The levels the elements are certified against."""
+        return self.scorer.ladder
 
     # uses-cert: stamp GOLD CFF0-36A5-A6A7-376A
     def entities(self):
@@ -46,12 +52,13 @@ def certify(root, rulebook, config, signer):
     return result
 
 
-# uses-cert: stamp GOLD 4809-DB8C-D4CF-0FC9
+# uses-cert: stamp GOLD 9212-7292-F633-A8BB
 def _evaluate_all(result):
     """Apply the rules and stamp every analysed source."""
     duplicates.mark(result.modules)
     for module in result.modules:
-        evaluator.evaluate(module, result.rulebook.rules)
+        evaluator.evaluate(module, result.rulebook.rules,
+                           result.rulebook.grace)
         result.scorer.score_tree(module)
 
 

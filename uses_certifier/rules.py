@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 6F39-E14A-C272-E8D3
+# uses-cert: stamp-file GOLD 15BF-0870-4A4E-C01E
 """Loading of YAML rulesets and of the certification settings."""
 import os
 from dataclasses import asdict, fields
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from . import rules_cache
+from . import rules_cache, transition
 from .hashing import json_digest
 from .model import Rule
 
@@ -21,15 +21,16 @@ class RulesError(Exception):
     """Missing or invalid rulesets."""
 
 
-# uses-cert: stamp GOLD F8FD-C628-FBD7-BFE0
+# uses-cert: stamp GOLD 1FA7-8BBF-D6D3-CA27
 class RuleBook:
     """Active rules and level settings."""
 
-    # uses-cert: stamp GOLD 2A3F-107E-591A-3F21
+    # uses-cert: stamp GOLD 3102-8577-2B8D-7971
     def __init__(self, rules, certification, principles=()):
         self.rules = rules
         self.certification = certification
         self.principles = list(principles)
+        self.grace = transition.NO_GRACE
 
     # uses-cert: stamp GOLD E8F6-0645-04D4-B78C
     @property
@@ -44,14 +45,18 @@ class RuleBook:
         return sorted({rule.ruleset for rule in self.rules})
 
 
-# uses-cert: stamp GOLD 16ED-11BA-4219-165E
+# uses-cert: stamp GOLD 9AF3-D240-C6C6-EDCE
 def _digest_fields(rule):
     """Fields of a rule that take part in the fingerprint. An unset
-    signature_rule is left out, so rulesets that do not use it keep the
-    fingerprint they had before it existed."""
+    signature_rule or transition is left out, so rulesets that do not use
+    them keep the fingerprint they had before they existed."""
     data = asdict(rule)
     if not rule.signature_rule:
         del data["signature_rule"]
+    if rule.transition is None:
+        del data["transition"]
+    else:
+        data["transition"] = rule.transition.as_yaml()
     return data
 
 
@@ -110,7 +115,7 @@ def _load_ruleset(file, wanted):
     return [_make_rule(raw, name, file) for raw in data.get("rules", [])]
 
 
-# uses-cert: stamp GOLD C383-4B03-C4B4-FBB4
+# uses-cert: stamp GOLD 9703-3A7C-7A94-7CC9
 def _make_rule(raw, ruleset, file):
     """Build a rule, checking the mandatory fields."""
     missing = [key for key in REQUIRED if key not in raw]
@@ -118,7 +123,18 @@ def _make_rule(raw, ruleset, file):
         raise RulesError(f"{file.name}: rule {raw.get('id', '?')} "
                          f"lacks {', '.join(missing)}")
     known = {k: v for k, v in raw.items() if k in RULE_FIELDS}
+    if "transition" in known:
+        known["transition"] = _transition(known, file)
     return Rule(ruleset=ruleset, **known)
+
+
+# uses-cert: stamp GOLD 16CA-58FF-CDFD-25B4
+def _transition(known, file):
+    """Grace period of a rule, or a RulesError naming the file."""
+    try:
+        return transition.Transition.parse(known["transition"], known["id"])
+    except transition.TransitionError as exc:
+        raise RulesError(f"{file.name}: {exc}") from exc
 
 
 # uses-cert: stamp GOLD DE33-C053-3C6E-9561

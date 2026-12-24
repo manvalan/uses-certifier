@@ -32,7 +32,10 @@ first build step, verifies that both match the current code.
   (parameters, locals and fields used).
 - Lines at most 80 characters. No bare `except:`. No boolean flag
   parameters. Docstrings on public functions and classes.
-- Classes: at most 12 methods, at most 7 fields, at most 300 lines.
+- Classes: at most 7 methods, at most 7 fields, at most 300 lines.
+- A violation reported as `DEPRECATED` belongs to code certified under an
+  older rule: it keeps its level only until the date shown. Fix it when
+  you touch that code; new or changed code always meets the current rule.
 - No magic numbers: no numeric literal other than 0, 1 and 2 in the
   sources, not even in a named constant at the top of a file. Put every
   value in a constants or coefficients file that defines no function,
