@@ -1,8 +1,8 @@
-# uses-cert: stamp-file GOLD 7F22-B42D-5014-10C1
+# uses-cert: stamp-file GOLD D265-5A69-1CE5-1A43
 """Console report of a verification: notes, problems and outcome."""
 
 
-# uses-cert: stamp GOLD 5F0A-523B-066B-FE88
+# uses-cert: stamp GOLD 9B1C-B2DC-D368-E2EF
 def _print_notes(result):
     """Notes and whole-certificate problems of a verification."""
     for note in result.notes:
@@ -13,7 +13,7 @@ def _print_notes(result):
         print("MIGRATION COVERAGE BELOW THE REQUIRED MINIMUM")
 
 
-# uses-cert: stamp GOLD 46C6-E26F-2D42-7929
+# uses-cert: stamp GOLD 2A84-1AAE-BAAF-A125
 def print_verify(result):
     """Print the outcome of a verification."""
     _print_notes(result)

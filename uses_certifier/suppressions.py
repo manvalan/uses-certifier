@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 4FE4-E618-181B-95C4
+# uses-cert: stamp-file GOLD 31C9-7DA1-1834-BDF9
 """Reading of uses-cert: ignore[...] directives in comments."""
 import re
 
@@ -8,7 +8,7 @@ IDS = re.compile(r"uses-cert:\s*(ignore-file|ignore)(?:\[([^\]]*)\])?")
 ALL = "*"
 
 
-# uses-cert: stamp GOLD 7820-5287-7EB8-06A6
+# uses-cert: stamp GOLD CFAE-5B7D-1C64-EADC
 def parse_directive(line):
     """Return (kind, set of ids) or None when the line has no directive."""
     if markers.kind(line) not in ("ignore", "ignore-file"):
@@ -20,7 +20,7 @@ def parse_directive(line):
     return kind, {item.strip() for item in ids.split(",") if item.strip()}
 
 
-# uses-cert: stamp GOLD 4F88-9820-C31A-1F6D
+# uses-cert: stamp GOLD 5A96-8267-A93D-23A5
 def for_definition(lines, first_line, def_line):
     """Ids suppressed for a definition: the marker block above it and
     the lines from its decorators to its definition line (1-based)."""
@@ -28,13 +28,13 @@ def for_definition(lines, first_line, def_line):
     return _collect(lines[start:def_line], "ignore")
 
 
-# uses-cert: stamp GOLD 3D51-E487-7FA8-8739
+# uses-cert: stamp GOLD 90F1-636D-CE5F-4B12
 def file_ids(lines):
     """Ids suppressed for the whole source by ignore-file directives."""
     return _collect(lines, "ignore-file")
 
 
-# uses-cert: stamp GOLD 549A-F5DD-6AC3-E177
+# uses-cert: stamp GOLD D0A9-EA55-2CCB-64F3
 def _collect(lines, wanted):
     """Union of the ids of every directive of the wanted kind."""
     found = set()
@@ -45,7 +45,7 @@ def _collect(lines, wanted):
     return found
 
 
-# uses-cert: stamp GOLD 42B4-09F3-F12F-B587
+# uses-cert: stamp GOLD D3C1-48EA-9842-5CCB
 def is_suppressed(rule_id, suppressed):
     """True when the rule is among the suppressed ones."""
     return ALL in suppressed or rule_id in suppressed

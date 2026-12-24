@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 7019-CBC7-D482-F96A
+# uses-cert: stamp-file GOLD 082A-A4DF-34C9-112A
 """Design metrics of C and C++ functions, measured on the tree-sitter
 tree (see designmetrics.py for Python).
 
@@ -31,7 +31,7 @@ NONDETERMINISTIC = re.compile(CPP_NONDETERMINISTIC_CALL)
 DECLARATION_NODE = "declaration"
 
 
-# uses-cert: stamp GOLD EDF1-2563-68BC-A832
+# uses-cert: stamp GOLD 8C8C-CC7C-17A8-4D9E
 def design_metrics(function):
     """Design metrics of one function definition node."""
     return {
@@ -40,7 +40,7 @@ def design_metrics(function):
     }
 
 
-# uses-cert: stamp GOLD 710E-A268-51AE-8CF4
+# uses-cert: stamp GOLD D192-DEE5-728E-EA86
 def nondeterministic_queries(function):
     """Non-deterministic reads of a function that returns a value."""
     body = function.child_by_field_name("body")
@@ -49,14 +49,14 @@ def nondeterministic_queries(function):
     return sum(1 for node in own_nodes(body) if _is_nondeterministic(node))
 
 
-# uses-cert: stamp GOLD A0DF-2C6A-504A-932C
+# uses-cert: stamp GOLD 6DA7-C388-563D-F6EE
 def _is_adapter(body):
     """True when the body holds a single return statement."""
     statements = [] if body is None else body.named_children
     return len(statements) == 1 and statements[0].type == CPP_RETURN_NODE
 
 
-# uses-cert: stamp GOLD 0324-2350-4CF2-747D
+# uses-cert: stamp GOLD 2D06-0149-6666-5D1C
 def _is_nondeterministic(node):
     """True for a call of a clock or random source, or a declaration of
     a std::random_device."""
@@ -71,7 +71,7 @@ def _is_nondeterministic(node):
     return False
 
 
-# uses-cert: stamp GOLD CD54-32A4-8DBB-ADA9
+# uses-cert: stamp GOLD E0B2-DDF5-67C8-EEC7
 def is_boolean_validator(function):
     """True when a function named as a validator returns bool."""
     kind = function.child_by_field_name(CPP_TYPE_FIELD)

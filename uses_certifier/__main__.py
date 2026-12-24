@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 5960-C304-4207-E9DF
+# uses-cert: stamp-file GOLD 303E-3776-773E-D754
 """Allows python -m uses_certifier."""
 import sys
 

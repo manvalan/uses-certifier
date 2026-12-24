@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD EEC5-D396-98C6-73DE
+# uses-cert: stamp-file GOLD 51BC-F635-9364-F5F3
 """Methods defined out of line in the sources paired with a header
 (micro-step 0.7C3).
 
@@ -17,7 +17,7 @@ from ..hashing import lines_digest
 from . import cppresolve, cppsyntax, lizardnames
 
 
-# uses-cert: stamp GOLD 94D6-A346-EE5F-4EDC
+# uses-cert: stamp GOLD 2D5C-70A4-2DBF-3D08
 @dataclass(frozen=True)
 class OutOfLineMethod:
     """A method defined in a source: where it starts, its cyclomatic
@@ -28,7 +28,7 @@ class OutOfLineMethod:
     source_hash: str
 
 
-# uses-cert: stamp GOLD 1BBE-0B4C-C331-88B0
+# uses-cert: stamp GOLD 9C7D-5CDD-641C-805B
 def outofline_methods(class_qualname, header_path):
     """Methods defined out of line under a class of a header, taken from
     the sources that pair with the header, in path and line order."""
@@ -38,7 +38,7 @@ def outofline_methods(class_qualname, header_path):
     return methods
 
 
-# uses-cert: stamp GOLD C335-FED3-5B8B-E674
+# uses-cert: stamp GOLD C2AE-5AC4-D490-651A
 def _methods_of_source(path, class_qualname):
     """Methods of one source defined under the class; none when the
     source cannot be read or does not parse."""
@@ -53,7 +53,7 @@ def _methods_of_source(path, class_qualname):
         key=lambda method: method.start_line)
 
 
-# uses-cert: stamp GOLD F396-EC8F-F47E-397E
+# uses-cert: stamp GOLD AFF1-DE33-2EAB-AAA3
 def _read_source(path):
     """Text of a source without its stamp lines, or None when unreadable."""
     try:
@@ -62,7 +62,7 @@ def _read_source(path):
         return None
 
 
-# uses-cert: stamp GOLD 2CE7-EB5C-01F8-32FE
+# uses-cert: stamp GOLD 87F1-B910-2F79-B9BF
 def _method(func, lines):
     """Out-of-line method of one lizard function, fingerprinted on its
     own lines."""
@@ -74,7 +74,7 @@ def _method(func, lines):
     )
 
 
-# uses-cert: stamp GOLD 3661-5679-8D3E-7976
+# uses-cert: stamp GOLD 5AAB-F7E0-A3FE-3030
 def _owner(qualname):
     """Qualified name of the scope a function is defined in; empty when
     the function has none."""

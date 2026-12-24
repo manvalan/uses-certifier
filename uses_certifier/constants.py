@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 16C8-D406-D6AE-9950
+# uses-cert: stamp-file GOLD D628-6656-AB13-3923
 """Named values of the certifier, grouped by topic.
 
 This module defines no function: it is a constants file, the only kind

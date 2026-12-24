@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C4FD-56F9-DBE8-C13A
+# uses-cert: stamp-file GOLD 3B10-6A5B-9EA8-DC74
 """Application of the rules to the analysed elements."""
 from . import suppressions
 from .comparison import passes
@@ -6,7 +6,7 @@ from .model import Violation
 from .transition import NO_GRACE
 
 
-# uses-cert: stamp GOLD 2BA0-5D7F-14B0-CB2E
+# uses-cert: stamp GOLD E20D-6574-29CB-90B9
 def evaluate(module, rules, grace=NO_GRACE):
     """Compute the violations of every element of a source file; grace
     tells which of them fall in the grace period of their rule."""
@@ -20,7 +20,7 @@ def evaluate(module, rules, grace=NO_GRACE):
         ]
 
 
-# uses-cert: stamp GOLD 525C-0827-F12B-2845
+# uses-cert: stamp GOLD 9A16-9F9E-29E9-CC3E
 def _applies(rule, entity):
     """True when the rule concerns this element."""
     if not _measures(rule, entity):
@@ -30,7 +30,7 @@ def _applies(rule, entity):
     return rule.applies_to != "public" or entity.is_public
 
 
-# uses-cert: stamp GOLD FE56-97F7-6CCD-E5B5
+# uses-cert: stamp GOLD 86F2-E2AB-2310-C607
 def _measures(rule, entity):
     """True when the rule measures this kind of element. Signature rules
     do not measure a function whose signature is imposed from outside."""
@@ -39,13 +39,13 @@ def _measures(rule, entity):
     return not (rule.signature_rule and entity.external_signature)
 
 
-# uses-cert: stamp GOLD DEEB-D7C5-5DF5-572A
+# uses-cert: stamp GOLD C91B-2B17-F2F0-3CAD
 def _passes(rule, value):
     """True when the measured value meets the threshold."""
     return passes(rule.operator, value, rule.threshold)
 
 
-# uses-cert: stamp GOLD EEE2-1D59-0700-2027
+# uses-cert: stamp GOLD B104-E0E6-459E-59BC
 def _violation(rule, entity, suppressed, grace):
     """Violation of the rule by the element."""
     deadline = grace.deadline(rule, entity)

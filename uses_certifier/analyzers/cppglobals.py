@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F91A-11C4-8710-A357
+# uses-cert: stamp-file GOLD F144-F9FD-7883-3AFE
 """Global state of C++ sources, read on the tree-sitter tree.
 
 mutable_globals lists the mutable variables of file, namespace and extern
@@ -36,7 +36,7 @@ from ..constants import (
 from . import cppmetrics
 
 
-# uses-cert: stamp GOLD 66DD-2A59-3685-7074
+# uses-cert: stamp GOLD 2E09-6B83-DA9A-22DA
 def mutable_globals(root):
     """Sorted names of the mutable variables of file, namespace and extern
     scope, each name once. Functions, types and members of classes are not
@@ -47,7 +47,7 @@ def mutable_globals(root):
     return sorted(names)
 
 
-# uses-cert: stamp GOLD E72F-D3A5-E9A2-4B5E
+# uses-cert: stamp GOLD 9900-2B09-AE5C-A0BE
 def global_statements(function, global_names):
     """Writes to the global names, calls that may write one, and static
     locals that are not const, in the body of a function. Reads do not
@@ -58,7 +58,7 @@ def global_statements(function, global_names):
                if _is_global_statement(node, shared))
 
 
-# uses-cert: stamp GOLD CF4E-9873-359B-8FCB
+# uses-cert: stamp GOLD D797-C89D-9463-F21D
 def _global_declarations(root):
     """The declarations of file, namespace and extern scope. Blocks of
     namespaces and extern "C", and preprocessor branches, are entered;
@@ -74,7 +74,7 @@ def _global_declarations(root):
     return found
 
 
-# uses-cert: stamp GOLD CA14-858E-707D-D4E3
+# uses-cert: stamp GOLD 41A3-65F2-24AC-5D5F
 def _mutable_names(declaration):
     """Names of the mutable variables that one declaration introduces."""
     names = []
@@ -86,7 +86,7 @@ def _mutable_names(declaration):
     return names
 
 
-# uses-cert: stamp GOLD 9775-C04E-48D4-513A
+# uses-cert: stamp GOLD 8500-1941-5BFA-E26A
 def _variable_name(declarator):
     """Name of the variable a declarator declares; None for a function."""
     node = declarator
@@ -97,7 +97,7 @@ def _variable_name(declarator):
     return None if node is None else node.text.decode("utf-8")
 
 
-# uses-cert: stamp GOLD 68AB-282C-16F4-DA53
+# uses-cert: stamp GOLD 3EE2-DA00-29CB-1203
 def _inner_declarator(node):
     """The declarator that a pointer, reference, array or init declarator
     wraps; None when there is none."""
@@ -106,7 +106,7 @@ def _inner_declarator(node):
     return node.child_by_field_name(CPP_DECLARATOR_FIELD)
 
 
-# uses-cert: stamp GOLD D2E6-46AB-A9EA-9EF1
+# uses-cert: stamp GOLD 7B1E-1306-174D-D3C5
 def _is_read_only(declaration, declarator):
     """True when the variable cannot change. A constexpr declaration is
     read-only; a pointer is read-only when its own const (``T* const p``)
@@ -120,7 +120,7 @@ def _is_read_only(declaration, declarator):
     return _has_const_specifier(declaration)
 
 
-# uses-cert: stamp GOLD 96B5-3874-AE2C-A46C
+# uses-cert: stamp GOLD 8D35-E419-73A2-170E
 def _is_constexpr(declaration):
     """True when the declaration carries the constexpr specifier."""
     return any(child.type == CPP_TYPE_QUALIFIER_NODE
@@ -128,7 +128,7 @@ def _is_constexpr(declaration):
                for child in declaration.children)
 
 
-# uses-cert: stamp GOLD 774D-DCCD-05A9-B499
+# uses-cert: stamp GOLD 4236-91C9-51AE-7BBB
 def _outer_pointer(declarator):
     """The pointer declarator closest to the variable name, or None."""
     node = declarator
@@ -139,13 +139,13 @@ def _outer_pointer(declarator):
     return None
 
 
-# uses-cert: stamp GOLD D23D-089C-11B2-7951
+# uses-cert: stamp GOLD CCF0-6E6A-166F-0782
 def _has_const_specifier(declaration):
     """True when the declaration is const or constexpr."""
     return _is_const_qualified(declaration)
 
 
-# uses-cert: stamp GOLD 2371-3746-2F0F-6F02
+# uses-cert: stamp GOLD BF85-945A-6470-EFF3
 def _is_const_qualified(node):
     """True when a child of the node is a const or constexpr qualifier."""
     return any(child.type == CPP_TYPE_QUALIFIER_NODE
@@ -153,7 +153,7 @@ def _is_const_qualified(node):
                for child in node.children)
 
 
-# uses-cert: stamp GOLD 60C3-EBF3-5C0A-8239
+# uses-cert: stamp GOLD 07ED-9C14-3926-FA85
 def _is_global_statement(node, names):
     """True for a write to a global, a call that may write one, or a
     static local that is not const."""
@@ -162,7 +162,7 @@ def _is_global_statement(node, names):
             or _is_static_local(node))
 
 
-# uses-cert: stamp GOLD CE9B-DCBC-4ABE-808E
+# uses-cert: stamp GOLD 78FE-74C2-AEF5-1990
 def _writes_global(node, names):
     """True for an assignment or an increment whose target is a global."""
     if node.type == CPP_ASSIGNMENT_NODE:
@@ -174,7 +174,7 @@ def _writes_global(node, names):
     return _root_name(target) in names
 
 
-# uses-cert: stamp GOLD 9CC9-B08A-E53E-F18A
+# uses-cert: stamp GOLD 75C5-A36A-AA5B-34CF
 def _root_name(node):
     """Name of the variable an access expression starts from, or None.
     The names of g, g.x, g[i] and *g all start from g."""
@@ -185,7 +185,7 @@ def _root_name(node):
     return node.text.decode("utf-8")
 
 
-# uses-cert: stamp GOLD DC9A-AB8E-A931-9A36
+# uses-cert: stamp GOLD BFB9-B02E-7D5F-3C00
 def _calls_mutating_method(node, names):
     """True for a call of a method, other than a read-only one, on a
     global object."""
@@ -200,7 +200,7 @@ def _calls_mutating_method(node, names):
             in names and method not in CPP_READONLY_METHODS)
 
 
-# uses-cert: stamp GOLD 86A1-36A8-EB74-8184
+# uses-cert: stamp GOLD 367E-448F-4F04-DC74
 def _is_static_local(node):
     """True for a static declaration that is not const or constexpr."""
     return (node.type == CPP_DECLARATION_NODE
@@ -208,7 +208,7 @@ def _is_static_local(node):
             and not _has_const_specifier(node))
 
 
-# uses-cert: stamp GOLD C9A2-F058-A325-1B6B
+# uses-cert: stamp GOLD 1582-B1DA-702C-EA47
 def _has_static_storage(declaration):
     """True when the declaration has the static storage class."""
     return any(child.type == CPP_STORAGE_CLASS_NODE

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F300-DFC8-75F2-7C9B
+# uses-cert: stamp-file GOLD E9F6-87E9-03A2-24E6
 """Sources that the build compiles but the certificate does not cover.
 
 The certifier looks at the files of the project folder that it supports
@@ -17,7 +17,7 @@ from pathlib import Path
 from .constants import COMPILED_SUFFIXES
 
 
-# uses-cert: stamp GOLD 6F68-24E6-0C8C-B58B
+# uses-cert: stamp GOLD 191A-5A41-E48B-4EC1
 @dataclass(frozen=True)
 class Listing:
     """The build folder and the code compiled by each target, as pairs
@@ -27,7 +27,7 @@ class Listing:
     sources: tuple
 
 
-# uses-cert: stamp GOLD 01F6-160D-6B6A-1045
+# uses-cert: stamp GOLD 5E5D-B6D8-06BE-04D8
 def parse(text):
     """The listing written by the CMake module."""
     build, *targets = text.splitlines()
@@ -35,7 +35,7 @@ def parse(text):
                    tuple(pair for line in targets for pair in _pairs(line)))
 
 
-# uses-cert: stamp GOLD 7AB2-2B52-E564-D368
+# uses-cert: stamp GOLD C294-9C73-78E8-71B9
 def _pairs(line):
     """(target folder, source) for the code compiled by one target."""
     folder, _, names = line.partition("\t")
@@ -44,7 +44,7 @@ def _pairs(line):
             if Path(name).suffix.lower() in COMPILED_SUFFIXES]
 
 
-# uses-cert: stamp GOLD F09F-AF71-612D-2F33
+# uses-cert: stamp GOLD 8850-3548-E436-3E6F
 def uncovered(listing, root, certified):
     """Sorted paths, relative to root, of the sources compiled by the
     targets of the project and absent from the certified paths.
@@ -61,20 +61,20 @@ def uncovered(listing, root, certified):
                   for source in found - known)
 
 
-# uses-cert: stamp GOLD E54B-1B34-D80C-63F6
+# uses-cert: stamp GOLD A715-855D-CD8F-2E25
 def _belongs(folder, build, root):
     """True for the folder of a target defined by the project itself."""
     return (folder.is_relative_to(root)
             and not _is_generated(folder, build, root))
 
 
-# uses-cert: stamp GOLD 3F21-C6FD-C13F-EB3F
+# uses-cert: stamp GOLD 7E77-BC73-074C-ED1A
 def _is_generated(path, build, root):
     """True below the build folder, unless that holds the sources too."""
     return path.is_relative_to(build) and not root.is_relative_to(build)
 
 
-# uses-cert: stamp GOLD A2CE-3C10-A752-1702
+# uses-cert: stamp GOLD 9EDA-CC6B-BA6C-CFAC
 def report(result, listing_path, scope):
     """Add to a check result the compiled sources that are not covered.
 
@@ -86,7 +86,7 @@ def report(result, listing_path, scope):
             result.add("uncertified", name)
 
 
-# uses-cert: stamp GOLD F697-917A-5602-A3DC
+# uses-cert: stamp GOLD 7BB9-96AA-CB8F-31E0
 def _certified_paths(data):
     """Paths of the files in the certificate."""
     return [entry["path"] for entry in data["files"]]

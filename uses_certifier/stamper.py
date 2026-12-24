@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD D03E-D8C3-310E-6857
+# uses-cert: stamp-file GOLD 3C3A-6ECB-6766-5665
 """Writing of stamp comments into the sources.
 
 Every method and class gets a line such as
@@ -21,19 +21,19 @@ HEADER = re.compile(r"^(#!|#.*coding[:=])")
 UNSTAMPED_SUFFIXES = (".tsx", ".jsx")
 
 
-# uses-cert: stamp GOLD 9314-B1F7-0D9D-F11F
+# uses-cert: stamp GOLD 0C82-EBB1-7351-F7E3
 def keeps_stamps(module):
     """False for sources where a stamp comment could change the program."""
     return not module.path.endswith(UNSTAMPED_SUFFIXES)
 
 
-# uses-cert: stamp GOLD 1837-3210-38F3-0A32
+# uses-cert: stamp GOLD 7E61-76C2-6A23-AED8
 def comment_for(language):
     """Line comment opener of a language."""
     return COMMENTS.get(language, "//")
 
 
-# uses-cert: stamp GOLD 4660-7113-1C7E-EFA9
+# uses-cert: stamp GOLD 4EAE-52D0-22C3-3233
 def stamp_line(entity, indent=""):
     """Stamp comment of an element, without newline."""
     marker = "stamp-file" if entity.kind == "module" else "stamp"
@@ -41,7 +41,7 @@ def stamp_line(entity, indent=""):
             f"{entity.level.upper()} {entity.stamp}")
 
 
-# uses-cert: stamp GOLD 9EC8-2852-238C-3761
+# uses-cert: stamp GOLD 47E4-1BD9-FB29-1197
 def stamped_text(original, module):
     """The source with its old stamps replaced by fresh ones.
 
@@ -58,7 +58,7 @@ def stamped_text(original, module):
     return "".join(lines)
 
 
-# uses-cert: stamp GOLD A7C3-7184-90A1-3CCC
+# uses-cert: stamp GOLD AB3E-916E-BA12-4C06
 def _insert(lines, number, entity, newline):
     """Insert an element's stamp above its definition and directives."""
     line = lines[number - 1]
@@ -67,14 +67,14 @@ def _insert(lines, number, entity, newline):
     lines.insert(at, stamp_line(entity, indent) + newline)
 
 
-# uses-cert: stamp GOLD D556-DBF4-5AD8-0011
+# uses-cert: stamp GOLD 6489-B0AE-A25B-333D
 def _targets(module):
     """Elements that get an inline stamp: real functions and classes."""
     return [e for e in module.walk()
             if e.kind != "module" and not e.synthetic]
 
 
-# uses-cert: stamp GOLD FB5E-1E96-95BD-56D3
+# uses-cert: stamp GOLD 7A97-5D16-65B4-832D
 def _header_end(lines):
     """Index after a shebang or encoding line, where the file stamp goes."""
     count = 0
@@ -83,7 +83,7 @@ def _header_end(lines):
     return count
 
 
-# uses-cert: stamp GOLD 8B28-BF06-24E6-D24D
+# uses-cert: stamp GOLD 2B34-31AE-02E0-1A86
 def write(path, module):
     """Rewrite a source with fresh stamps; True when the file changed."""
     path = Path(path)

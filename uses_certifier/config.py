@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C38D-D91A-1543-33A0
+# uses-cert: stamp-file GOLD 4D45-22E4-DCBE-4262
 """Configuration of the project being certified (.uses-certifier.yaml)."""
 from dataclasses import dataclass, field, replace
 from fnmatch import fnmatch
@@ -16,12 +16,12 @@ CERTIFICATE = "certification/uses-certificate.json"
 AUTHORIZATIONS = "certification/authorizations.yaml"
 
 
-# uses-cert: stamp GOLD D9B9-EB9A-4EFF-847A
+# uses-cert: stamp GOLD D509-EB08-AE79-5CF7
 class ConfigError(ValueError):
     """The project configuration is not valid."""
 
 
-# uses-cert: stamp GOLD 40E4-3EBC-0DE0-9816
+# uses-cert: stamp GOLD 338F-CF9E-ECF7-CA85
 # uses-cert: ignore[CC-008] one field per key of .uses-certifier.yaml
 @dataclass
 class ProjectConfig:
@@ -39,41 +39,41 @@ class ProjectConfig:
     migration_min_coverage: float = 0
     authorizations: str = AUTHORIZATIONS
 
-    # uses-cert: stamp GOLD B748-2B6B-9914-2B17
+    # uses-cert: stamp GOLD 3259-A348-C5CC-B3DB
     def __post_init__(self):
         if self.mode not in (STRICT, MIGRATION):
             raise ConfigError(f"unknown mode {self.mode!r}: use "
                              f"{STRICT} or {MIGRATION}")
 
-    # uses-cert: stamp GOLD 6341-6F4C-FDD2-D72F
+    # uses-cert: stamp GOLD FB37-1ABB-71B8-4F5C
     def certificate_path(self, root):
         """Where the project's certificate lives, under root."""
         return Path(root) / self.certificate
 
-    # uses-cert: stamp GOLD F5D0-FE3F-0828-4685
+    # uses-cert: stamp GOLD 0094-E550-DB5D-3A7C
     def authorizations_path(self, root):
         """Where the project's authorizations live, under root."""
         return Path(root) / self.authorizations
 
-    # uses-cert: stamp GOLD 3CF0-0B81-454A-038F
+    # uses-cert: stamp GOLD 7400-772D-D83E-06D8
     @property
     def migrating(self):
         """True while an existing program is being migrated."""
         return self.mode == MIGRATION
 
-    # uses-cert: stamp GOLD C5EA-ECF6-ED71-38D1
+    # uses-cert: stamp GOLD 6B7E-A0BA-8B88-947B
     def is_excluded(self, relpath):
         """True when the relative path matches an exclusion."""
         patterns = DEFAULT_EXCLUDE + self.exclude
         return any(fnmatch(relpath, pattern) for pattern in patterns)
 
-    # uses-cert: stamp GOLD D54A-BCFD-6A3A-FFBE
+    # uses-cert: stamp GOLD 9FAD-EFF5-0EDF-1017
     def apply_overrides(self, rules):
         """Apply the per-id rule changes."""
         return [replace(r, **self.overrides.get(r.id, {})) for r in rules]
 
 
-# uses-cert: stamp GOLD BEE1-6E38-2A17-FD10
+# uses-cert: stamp GOLD 5451-7CEA-DF8E-4CC7
 def find_root(folder):
     """The nearest folder, from folder upwards, with a configuration;
     folder itself when there is none."""
@@ -84,7 +84,7 @@ def find_root(folder):
     return folder
 
 
-# uses-cert: stamp GOLD AFDF-BF09-0906-899F
+# uses-cert: stamp GOLD 9BB1-39EB-6BCA-C49A
 def load(root, explicit=None):
     """Read the project configuration, when present."""
     path = Path(explicit) if explicit else Path(root) / FILENAME

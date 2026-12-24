@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD AE02-FD03-CEF1-8EAE
+# uses-cert: stamp-file GOLD 5493-9E40-CF7D-2316
 """Analysis of other languages through lizard."""
 import re
 from dataclasses import dataclass
@@ -15,7 +15,7 @@ from .text import max_width, module_entity
 SEPARATOR = re.compile(r"::|\.")
 
 
-# uses-cert: stamp GOLD DE10-A1D9-BEA6-2AA4
+# uses-cert: stamp GOLD DE4F-4E04-BD1C-F676
 @dataclass(frozen=True)
 class _CppFile:
     """A C++ source measured for its functions: the bytes of its text, the
@@ -27,20 +27,20 @@ class _CppFile:
     global_names: list
 
 
-# uses-cert: stamp GOLD BCB3-7F2C-A790-7F20
+# uses-cert: stamp GOLD 4170-6773-8750-1935
 def supports(path):
     """True when lizard has a reader for the file extension."""
     return lizardnames.reader_for(path) is not None
 
 
-# uses-cert: stamp GOLD F408-BB11-73A4-ADA9
+# uses-cert: stamp GOLD 175B-EB07-FEF2-E2FE
 def language_of(path):
     """Language name according to lizard (e.g. java, cpp, javascript)."""
     reader = lizardnames.reader_for(path)
     return reader.language_names[0] if reader else "unknown"
 
 
-# uses-cert: stamp GOLD F774-1EDB-446F-529D
+# uses-cert: stamp GOLD 3ED1-E9FB-1E5D-30B9
 def analyze(path, text, relpath):
     """Analyse a non-Python source and return the module element."""
     module = module_entity(text, relpath, language_of(path))
@@ -57,14 +57,14 @@ def analyze(path, text, relpath):
     return module
 
 
-# uses-cert: stamp GOLD 426B-1AC5-6DED-4A25
+# uses-cert: stamp GOLD C8F3-1890-322F-0626
 def _attach_cpp(module, functions, source):
     """Class elements and measured functions of a C++ module."""
     module.children = cppstructure.build_tree(module, functions, source)
     _add_cpp_metrics(module, functions, source)
 
 
-# uses-cert: stamp GOLD 9D61-B90A-262F-ECD0
+# uses-cert: stamp GOLD 5F80-5B67-8633-28A7
 def _name_cpp_overloads(module, text):
     """Name the C++ overloads by their parameter types.
 
@@ -81,7 +81,7 @@ def _name_cpp_overloads(module, text):
     cppidentity.name_overloads(pairs)
 
 
-# uses-cert: stamp GOLD 1F3C-47CD-C5A1-BBF6
+# uses-cert: stamp GOLD 80EE-2E01-4E38-2CD8
 def _signature_for(entity, nodes, source):
     """Signature of a function entity, or None when no node matches it."""
     node = _matching_node(nodes, entity)
@@ -90,7 +90,7 @@ def _signature_for(entity, nodes, source):
     return cppidentity.signature_of(node, source)
 
 
-# uses-cert: stamp GOLD BA83-3668-7CAD-892F
+# uses-cert: stamp GOLD CC57-AE96-AD01-A242
 def _add_cpp_metrics(module, functions, source):
     """Add max_nesting to the C++ functions, measured on the syntax tree.
 
@@ -108,14 +108,14 @@ def _add_cpp_metrics(module, functions, source):
     _measure_functions(functions, syntax.root, cpp_file)
 
 
-# uses-cert: stamp GOLD 8F14-0400-11A4-057A
+# uses-cert: stamp GOLD 2053-178F-5FA1-E1B8
 def _cpp_file(source, global_names):
     """The bytes, path, header classes and mutable globals of a C++ source."""
     return _CppFile(source.text.encode("utf-8"), source.path,
                     cppowners.header_classes(source.path), global_names)
 
 
-# uses-cert: stamp GOLD 0BFC-CD25-065B-2C9B
+# uses-cert: stamp GOLD DFD1-79A9-4E26-AAED
 def _measure_functions(functions, root, cpp_file):
     """Add the syntax metrics to each function that has a syntax node."""
     nodes = cppmetrics.function_nodes(root)
@@ -127,7 +127,7 @@ def _measure_functions(functions, root, cpp_file):
             func.metrics.update(cppdesign.design_metrics(node))
 
 
-# uses-cert: stamp GOLD B986-2E8B-DA71-963E
+# uses-cert: stamp GOLD 0170-1CB9-9289-C86D
 def _node_metrics(node, cpp_file, fields):
     """Metrics of one C++ function measured on its syntax node.
 
@@ -150,7 +150,7 @@ def _node_metrics(node, cpp_file, fields):
     }
 
 
-# uses-cert: stamp GOLD 61EA-60CA-BD58-85CA
+# uses-cert: stamp GOLD E92E-ACBE-FAEE-93A9
 def _fields_of(node, qualname, cpp_file):
     """Data members a C++ function can use: those of the class that holds
     it, or for an out-of-line definition those of its owner in the header."""
@@ -160,7 +160,7 @@ def _fields_of(node, qualname, cpp_file):
     return cppowners.owner_fields(cpp_file.declarations, qualname)
 
 
-# uses-cert: stamp GOLD E10B-3A75-690D-1802
+# uses-cert: stamp GOLD 48D9-0EA6-7F8A-EFE6
 def _matching_node(nodes, func):
     """The syntax node of a lizard function, or None when not found.
 
@@ -177,7 +177,7 @@ def _matching_node(nodes, func):
                default=None)
 
 
-# uses-cert: stamp GOLD 5E11-9B20-84A9-E0B9
+# uses-cert: stamp GOLD B33F-139F-5AA3-5EDF
 def _function(info, lines, module):
     """Function element from lizard's information."""
     span = lines[info.start_line - 1:info.end_line]
@@ -200,7 +200,7 @@ def _function(info, lines, module):
     return entity
 
 
-# uses-cert: stamp GOLD 9FA6-F7E5-8E1E-E2D8
+# uses-cert: stamp GOLD C767-209F-6263-D3CB
 def _count_magic_numbers(module, functions, lines):
     """Magic numbers of every function and of the rest of the file."""
     for func in functions:
@@ -210,7 +210,7 @@ def _count_magic_numbers(module, functions, lines):
         lines, [(f.start_line, f.end_line) for f in functions])
 
 
-# uses-cert: stamp GOLD 44E9-D246-DFBD-735D
+# uses-cert: stamp GOLD 0769-7FD7-E9F1-210F
 def _body_hash(span):
     """Fingerprint of a body on its non-blank lines without indentation,
     or "" when it is too short to count as duplication."""
@@ -220,7 +220,7 @@ def _body_hash(span):
     return lines_digest(lines)
 
 
-# uses-cert: stamp GOLD 2212-15A4-F8E4-DD9B
+# uses-cert: stamp GOLD 11D1-BBDA-96E4-74EF
 def _group_by_class(functions, module):
     """Group methods under classes derived from their qualified names."""
     classes, top = {}, []
@@ -234,7 +234,7 @@ def _group_by_class(functions, module):
                   for name, methods in classes.items()]
 
 
-# uses-cert: stamp GOLD C2C8-056B-D64D-5A54
+# uses-cert: stamp GOLD 009D-DD29-B116-E170
 def _class(qualname, methods, module):
     """Synthetic class element rebuilt from its methods."""
     start = min(m.start_line for m in methods)
