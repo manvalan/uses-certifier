@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 10A3-11FD-E261-F984
+# uses-cert: stamp-file GOLD 6A91-67DB-FED1-0E5A
 """Score, level and stamp code of every element."""
 from collections import Counter
 
@@ -54,9 +54,13 @@ def _satisfies(level, score, counts):
     return within and score >= level.get("min_score", 0)
 
 
-# uses-cert: stamp GOLD 1D6D-0E43-1FF7-A0F9
+# uses-cert: stamp GOLD 0FD0-768E-A801-1EDD
 class Scorer:
-    """Assigns scores, levels and stamps according to certification.yaml."""
+    """Assigns scores, levels and stamps according to certification.yaml.
+
+    Suppressed violations and violations in the grace period of their
+    rule are reported but do not count.
+    """
 
     # uses-cert: stamp GOLD ADEC-E8C8-7E64-0F75
     def __init__(self, certification, rules_digest, signer):
@@ -65,12 +69,12 @@ class Scorer:
         self.rules_digest = rules_digest
         self.signer = signer
 
-    # uses-cert: stamp GOLD E8D1-8E6B-8A51-B2EC
+    # uses-cert: stamp GOLD 3782-B298-965D-12AF
     def score_tree(self, entity):
         """Stamp the element after stamping its children."""
         for child in entity.children:
             self.score_tree(child)
-        active = [v for v in entity.violations if not v.suppressed]
+        active = [v for v in entity.violations if v.counts]
         entity.score = self._score(active)
         own = self.ladder.level_of(entity.score, active)
         entity.level = self.ladder.worst(

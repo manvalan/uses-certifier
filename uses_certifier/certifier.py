@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 4893-0014-86AB-73C5
+# uses-cert: stamp-file GOLD 8E6F-809E-BFC9-B2F4
 """Certification of a tree of sources."""
 import os
 from dataclasses import dataclass, field
@@ -52,12 +52,13 @@ def certify(root, rulebook, config, signer):
     return result
 
 
-# uses-cert: stamp GOLD 4809-DB8C-D4CF-0FC9
+# uses-cert: stamp GOLD 9212-7292-F633-A8BB
 def _evaluate_all(result):
     """Apply the rules and stamp every analysed source."""
     duplicates.mark(result.modules)
     for module in result.modules:
-        evaluator.evaluate(module, result.rulebook.rules)
+        evaluator.evaluate(module, result.rulebook.rules,
+                           result.rulebook.grace)
         result.scorer.score_tree(module)
 
 

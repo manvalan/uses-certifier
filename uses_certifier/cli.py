@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD A413-46E8-5589-E7C6
+# uses-cert: stamp-file GOLD 6DC0-4BAF-A6EA-82BD
 """Command line interface: certify, stamp, verify, check, rules."""
 import argparse
 import os
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import __version__, certificate, certifier, config, rules, signing
 from . import authorization, guide, migration, rules_cache, stamper, verify
-from . import compiled, rules_gate
+from . import compiled, rules_gate, transition
 from .check import check, empty_certificate
 from .constants import EXIT_FAILED, EXIT_OK, EXIT_USAGE
 from .init import init_project
@@ -230,12 +230,23 @@ def _certificate_path(args, project):
     return args.certificate or project.certificate_path(_project_root(args))
 
 
-# uses-cert: stamp GOLD 79E8-B584-F2CE-F91B
+# uses-cert: stamp GOLD 9511-FF32-20B5-048A
 def _certify(args):
-    """Certify the path given on the command line."""
+    """Certify the path given on the command line; the project's
+    certificate, when there is one, gives the grace periods."""
     project, rulebook = _load(args)
+    rulebook.grace = transition.load(_previous_certificate(args, project),
+                                     transition.today_utc())
     signer = signing.load(args.key_file)
     return project, certifier.certify(args.path, rulebook, project, signer)
+
+
+# uses-cert: stamp GOLD 999F-C744-3F51-C05E
+def _previous_certificate(args, project):
+    """Certificate issued before this run: the one --certificate names,
+    or the project's."""
+    given = getattr(args, "certificate", None)
+    return given or project.certificate_path(_project_root(args))
 
 
 # uses-cert: stamp GOLD 8426-6119-F931-C529
@@ -400,7 +411,7 @@ def _checked(path, args):
     return gate.admit(result), granted
 
 
-# uses-cert: stamp GOLD 07DC-829F-59DF-A6C0
+# uses-cert: stamp GOLD 134E-2654-588A-ABAB
 def _unauthorized_check(path, args):
     """(check result before the authorizations, project, sources root)."""
     data, root = _read_certificate(path, getattr(args, "root", None))
@@ -410,6 +421,7 @@ def _unauthorized_check(path, args):
     policy = migration.Policy.of(project, getattr(args, "min_level", None))
     result = check(data, certifier.discover(root, project),
                    signing.load(args.key_file), policy)
+    transition.report(result, data, transition.today_utc())
     if getattr(args, "compiled", None):
         compiled.report(result, args.compiled, (root, data))
     return result, project, root

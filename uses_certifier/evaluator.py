@@ -1,24 +1,20 @@
-# uses-cert: stamp-file GOLD 91A5-E9DD-5354-C986
+# uses-cert: stamp-file GOLD 58A5-A20D-456B-9B53
 """Application of the rules to the analysed elements."""
-import operator
-
 from . import suppressions
+from .comparison import passes
 from .model import Violation
-
-OPERATORS = {
-    "<=": operator.le, "<": operator.lt, ">=": operator.ge,
-    ">": operator.gt, "==": operator.eq, "!=": operator.ne,
-}
+from .transition import NO_GRACE
 
 
-# uses-cert: stamp GOLD 5521-1BCF-852C-61FB
-def evaluate(module, rules):
-    """Compute the violations of every element of a source file."""
+# uses-cert: stamp GOLD 4E76-F177-3410-53D3
+def evaluate(module, rules, grace=NO_GRACE):
+    """Compute the violations of every element of a source file; grace
+    tells which of them fall in the grace period of their rule."""
     file_wide = module.suppressions
     for entity in module.walk():
         suppressed = entity.suppressions | file_wide
         entity.violations = [
-            _violation(rule, entity, suppressed)
+            _violation(rule, entity, suppressed, grace)
             for rule in rules if _applies(rule, entity)
             and not _passes(rule, entity.metrics[rule.metric])
         ]
@@ -43,19 +39,21 @@ def _measures(rule, entity):
     return not (rule.signature_rule and entity.external_signature)
 
 
-# uses-cert: stamp GOLD 3F0E-6DE9-93E7-07AC
+# uses-cert: stamp GOLD 5B9D-8D45-080A-5687
 def _passes(rule, value):
     """True when the measured value meets the threshold."""
-    return OPERATORS[rule.operator](value, rule.threshold)
+    return passes(rule.operator, value, rule.threshold)
 
 
-# uses-cert: stamp GOLD D5EB-CB38-8B48-08FF
-def _violation(rule, entity, suppressed):
+# uses-cert: stamp GOLD FB07-6CE9-713D-450E
+def _violation(rule, entity, suppressed, grace):
     """Violation of the rule by the element."""
+    deadline = grace.deadline(rule, entity)
     return Violation(
         rule_id=rule.id, severity=rule.severity, title=rule.title,
         metric=rule.metric, value=entity.metrics[rule.metric],
         threshold=rule.threshold, operator=rule.operator,
         line=entity.start_line,
         suppressed=suppressions.is_suppressed(rule.id, suppressed),
+        deprecated_until=deadline.isoformat() if deadline else "",
     )

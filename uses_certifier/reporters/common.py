@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD DBC5-082E-0469-FF5F
+# uses-cert: stamp-file GOLD 2B24-BC50-DCA4-D9CD
 """Helpers shared by the output formats."""
 from ..constants import BADGE_WIDTH
 
@@ -12,12 +12,14 @@ def badge(level):
     return f"[{level.upper()}]".ljust(BADGE_WIDTH)
 
 
-# uses-cert: stamp GOLD D116-9B36-EB53-DA96
+# uses-cert: stamp GOLD FA62-23A3-8E23-E9C9
 def describe(violation):
     """One-line description of a violation."""
     text = (f"{violation.rule_id} {violation.title} "
             f"(measured {violation.value}, threshold {violation.operator} "
             f"{violation.threshold})")
+    if violation.deprecated_until:
+        return text + f" [DEPRECATED, fix by {violation.deprecated_until}]"
     return text + (" [suppressed]" if violation.suppressed else "")
 
 

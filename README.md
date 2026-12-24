@@ -27,6 +27,7 @@ Effectively with Legacy Code.
 - [The stamp](#the-stamp) and [the JSON certificate](#the-json-certificate)
 - [Build check](#build-check), [CMake](#cmake-c-and-c) and
   [authorizations](#authorizations)
+- [Grace periods of stricter rules](#grace-periods-of-stricter-rules)
 - [Migrating existing programs](#migrating-existing-programs)
 - [Design principles](#design-principles) and
   [instructions for agents](#instructions-for-agents)
@@ -296,6 +297,35 @@ expired entries (which stop working) and entries no longer needed. The
 certificate tampering and migration coverage checks cannot be
 authorized. Agents never add or extend authorizations: the file is
 reviewed like code.
+
+## Grace periods of stricter rules
+
+When a rule of uses-rules becomes stricter, or a new rule is added, the
+rule may carry a `transition` decided by a person:
+
+```yaml
+  - id: CTF-008
+    threshold: 7
+    transition:
+      previous_threshold: 12      # absent for a new rule
+      until: "2027-03-01"
+      decided_by: Michele (2026-12-24)
+```
+
+`certify` reads the project's certificate before writing a new one.
+Until 00:00 UTC of `until`, an element that was Gold there and whose
+code has not changed since keeps its level: a violation of the rule is
+reported as `[DEPRECATED, fix by 2027-03-01]` and does not count,
+provided the element meets `previous_threshold` when there is one. New
+or changed code, and code that was below Gold, meets `threshold` at
+once.
+
+The certificate lists the deprecated elements under `deprecated` (path,
+kind, name, rule and date). `check` prints a `DEPRECATED` note for each
+of them, and from `until` on reports each as `GRACE_EXPIRED` and fails,
+even when nothing was certified again. From that day `certify` applies
+the rule to every element. As for any failing code, only a person can
+let it build with an [authorization](#authorizations).
 
 ## Migrating existing programs
 
