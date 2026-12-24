@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 6DC0-4BAF-A6EA-82BD
+# uses-cert: stamp-file GOLD A046-5A0F-F82B-AD79
 """Command line interface: certify, stamp, verify, check, rules."""
 import argparse
 import os
@@ -401,14 +401,20 @@ def _check_certificate(path, args):
     return EXIT_OK if result.ok else EXIT_FAILED
 
 
-# uses-cert: stamp GOLD E8A6-BB82-493D-FC41
+# uses-cert: stamp GOLD 0794-9F73-F394-C998
 def _checked(path, args):
     """(check result with the authorizations applied, their file)."""
     result, project, root = _unauthorized_check(path, args)
     granted = (getattr(args, "authorizations", None)
                or project.authorizations_path(root))
-    gate = authorization.Gate(authorization.load(granted), date.today())
+    gate = authorization.Gate(authorization.load(granted), _local_today())
     return gate.admit(result), granted
+
+
+# uses-cert: stamp GOLD 4CE0-C193-D2EF-A2A8
+def _local_today():
+    """Today's local date, the one authorizations expire on."""
+    return date.today()
 
 
 # uses-cert: stamp GOLD 134E-2654-588A-ABAB
