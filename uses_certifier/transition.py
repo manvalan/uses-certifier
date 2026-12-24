@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD DF40-A9F8-DB31-E08C
+# uses-cert: stamp-file GOLD E61B-4168-19D5-950F
 """Grace periods of stricter or new rules (the `transition` of a rule).
 
 A rule of uses-rules may carry a transition decided by a person:
@@ -23,7 +23,6 @@ from pathlib import Path
 from typing import Any, Optional
 
 from .certificate import read, walk
-from .comparison import passes
 
 
 # uses-cert: stamp GOLD 691E-E739-34AC-A630
@@ -83,7 +82,7 @@ def today_utc():
     return datetime.now(timezone.utc).date()
 
 
-# uses-cert: stamp GOLD F390-3D13-8CC9-8A16
+# uses-cert: stamp GOLD E933-9698-3A4C-6239
 class Grace:
     """Which elements keep, for now, the level of the previous rules."""
 
@@ -92,28 +91,24 @@ class Grace:
         self.unchanged_best = _best_fingerprints(previous)
         self.today = today
 
-    # uses-cert: stamp GOLD F0ED-D7C9-3EDF-C38F
+    # uses-cert: stamp GOLD D359-F5F6-160B-178C
     def deadline(self, rule, entity):
         """The date by which the element must meet the rule, or None when
         the rule applies to it now."""
         transition = rule.transition
         if transition is None or not transition.is_open(self.today):
             return None
-        if not self._was_best(entity):
-            return None
-        previous = transition.previous_threshold
-        value = entity.metrics[rule.metric]
-        if previous is not None and not passes(rule.operator, value,
-                                               previous):
+        if not (self._was_best(entity)
+                and rule.meets_previous_threshold(entity)):
             return None
         return transition.until
 
-    # uses-cert: stamp GOLD 7995-8DAD-658A-9526
+    # uses-cert: stamp GOLD 86CF-3F67-C50D-6399
     def _was_best(self, entity):
         """True when the element had the best level in the previous
         certificate and its code has not changed since."""
-        key = (entity.path, entity.kind, entity.qualname)
-        return self.unchanged_best.get(key) == entity.source_hash
+        return (self.unchanged_best.get(entity.identity())
+                == entity.source_hash)
 
 
 # uses-cert: stamp GOLD E15A-7E62-442E-3C15
