@@ -1,5 +1,5 @@
-# uses-cert: stamp-file GOLD A046-5A0F-F82B-AD79
-"""Command line interface: certify, stamp, verify, check, rules."""
+# uses-cert: stamp-file GOLD 1AED-6C52-B213-3608
+"""Command line interface: certify, stamp, verify, check, rules, upgrade."""
 import argparse
 import os
 import sys
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import __version__, certificate, certifier, config, rules, signing
 from . import authorization, guide, migration, rules_cache, stamper, verify
-from . import compiled, rules_gate, transition
+from . import compiled, rules_gate, transition, upgrade
 from .check import check, empty_certificate
 from .constants import EXIT_FAILED, EXIT_OK, EXIT_USAGE
 from .init import init_project
@@ -31,7 +31,7 @@ def main(argv=None):
         return EXIT_USAGE
 
 
-# uses-cert: stamp GOLD 503E-D7B6-FB78-A511
+# uses-cert: stamp GOLD C85C-FB45-45CD-89EC
 def _parser():
     """Argument definitions."""
     parser = argparse.ArgumentParser(
@@ -48,6 +48,8 @@ def _parser():
     _add_rules(sub)
     _add_init(sub)
     _add_onboarding(sub)
+    upgrade.add_command(sub, _check_options,
+                        upgrade.Commands(_check_certificate, _certify))
     return parser
 
 
