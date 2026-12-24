@@ -63,6 +63,23 @@ Optional arguments:
 | `MIN_LEVEL level` | the project's `min_level` |
 | `GUARD targets...` | every executable and library |
 
+### What is compiled
+
+When the build is generated, the module writes the sources of the guarded
+targets in `<build>/uses-certifier/<target>-<config>.txt`, and
+`uses-certifier check --compiled <file>` reports as `UNCERTIFIED` each C,
+C++, Objective-C or CUDA source that the certificate does not cover: a
+file excluded in `.uses-certifier.yaml`, or outside the project folder.
+Vendored code compiled by a target of the project therefore needs an
+authorization, and one entry can cover its whole folder
+(`path: third_party/*`). A person can write the entries with
+`uses-certifier authorize --compiled <file> --reason ... --by ...`.
+
+Left out: the files generated in the build folder, and the targets
+defined outside the project or in the build folder (`FetchContent`).
+Not seen: assembly, a source with an unusual extension compiled through
+the `LANGUAGE` property, and an excluded header that is only included.
+
 Instead of `execute_process`, the module can be vendored (copy
 `uses_certifier/cmake/UsesCertifier.cmake`) or fetched with
 `FetchContent`; `USES_CERTIFIER_EXECUTABLE` points it to a

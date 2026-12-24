@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 2F01-16D9-A217-6A1D
+# uses-cert: stamp-file GOLD 49D4-1AC6-7515-4362
 """Methods defined out of line in the sources paired with a header
 (micro-step 0.7C3).
 
@@ -11,12 +11,10 @@ Sources that cannot be read or do not parse define nothing.
 from dataclasses import dataclass
 from pathlib import Path
 
-import lizard
-
 from .. import markers
 from ..constants import CPP_SCOPE_SEPARATOR
 from ..hashing import lines_digest
-from . import cppresolve, cppsyntax
+from . import cppresolve, cppsyntax, lizardnames
 
 
 # uses-cert: stamp GOLD C8FB-F990-8A96-F122
@@ -40,7 +38,7 @@ def outofline_methods(class_qualname, header_path):
     return methods
 
 
-# uses-cert: stamp GOLD AD44-8A2F-01BE-FD08
+# uses-cert: stamp GOLD E031-F194-6180-CCEB
 def _methods_of_source(path, class_qualname):
     """Methods of one source defined under the class; none when the
     source cannot be read or does not parse."""
@@ -48,8 +46,7 @@ def _methods_of_source(path, class_qualname):
     if text is None or cppsyntax.parse(text).errors:
         return []
     lines = text.splitlines()
-    functions = lizard.analyze_file.analyze_source_code(
-        str(path), text).function_list
+    functions = lizardnames.functions_of(path, text)
     return sorted(
         (_method(func, lines) for func in functions
          if _owner(func.name) == class_qualname),

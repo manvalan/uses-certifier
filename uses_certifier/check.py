@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E144-7F36-F750-4F34
+# uses-cert: stamp-file GOLD 0CEC-E233-91C6-7253
 """Build-time check: do the sources match their certificate?
 
 The certificate is the JSON file and, when the project keeps them, the
@@ -16,6 +16,7 @@ authorization.py).
 """
 from . import certifier, migration
 from .certificate import certificate_id, walk
+from .constants import CERTIFICATE_FORMAT
 from .model import NOT_CERTIFIED
 from .signing import Signer
 from .verify import VerifyResult, take_stamp, written_stamps
@@ -190,10 +191,11 @@ def _effective_signer(data, signer):
     return Signer()
 
 
-# uses-cert: stamp GOLD 6F08-234E-6256-1BA1
+# uses-cert: stamp GOLD AC99-E753-FE30-713B
 def empty_certificate():
     """Certificate of a project that has not been certified yet."""
-    data = {"signed": False, "rules": {"digest": ""}, "levels": [],
+    data = {"format": CERTIFICATE_FORMAT, "signed": False,
+            "rules": {"digest": ""}, "levels": [],
             "level": NOT_CERTIFIED, "files": [], "failures": {}}
     data["certificate_id"] = certificate_id(data, Signer())
     return data

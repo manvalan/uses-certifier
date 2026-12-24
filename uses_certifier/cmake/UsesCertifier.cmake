@@ -13,7 +13,10 @@
 # every build, and makes every executable and library of the project
 # depend on it: no target compiles until the sources match the committed
 # certificate. Code that is not certified, is below the required level or
-# changed after it was certified fails the build. It builds only when a
+# changed after it was certified fails the build. So does a source that a
+# target of the project compiles and the certificate does not cover: one
+# excluded in .uses-certifier.yaml or outside the project folder. (Files
+# generated in the build folder are left out.) It builds only when a
 # person authorizes it in certification/authorizations.yaml (see
 # `uses-certifier authorize`); every authorized file is printed on each
 # build. There is no option to skip the check.
@@ -46,8 +49,11 @@ function(uses_certifier_check)
   if(NOT ARG_PROJECT_DIR)
     set(ARG_PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
   endif()
+  set(listing "${CMAKE_BINARY_DIR}/uses-certifier/${ARG_TARGET}")
+  string(APPEND listing "-$<CONFIG>.txt")
   _uses_certifier_find()
   _uses_certifier_command(command)
+  list(APPEND command --compiled "${listing}")
   add_custom_target(${ARG_TARGET} ALL
     COMMAND ${command}
     WORKING_DIRECTORY "${ARG_PROJECT_DIR}"
@@ -55,11 +61,12 @@ function(uses_certifier_check)
     VERBATIM)
   if(ARG_GUARD)
     _uses_certifier_guard(${ARG_TARGET} ${ARG_GUARD})
+    _uses_certifier_list_sources("${listing}" ${ARG_GUARD})
   else()
     cmake_language(EVAL CODE "
       cmake_language(DEFER DIRECTORY [[${CMAKE_SOURCE_DIR}]]
         CALL _uses_certifier_guard_all [[${ARG_TARGET}]]
-             [[${CMAKE_SOURCE_DIR}]])")
+             [[${CMAKE_SOURCE_DIR}]] [[${listing}]])")
   endif()
 endfunction()
 
@@ -99,18 +106,39 @@ function(_uses_certifier_guard check)
   endforeach()
 endfunction()
 
-# Make every buildable target of dir and its subdirectories wait for the
-# check; runs at the end of the top-level directory.
-function(_uses_certifier_guard_all check dir)
+# Write, when the build system is generated, the sources that the given
+# targets compile: the check fails on those missing from the certificate.
+function(_uses_certifier_list_sources listing)
+  set(lines "${CMAKE_BINARY_DIR}\n")
+  foreach(target IN LISTS ARGN)
+    string(APPEND lines "$<TARGET_PROPERTY:${target},SOURCE_DIR>\t"
+                        "$<TARGET_PROPERTY:${target},SOURCES>\n")
+  endforeach()
+  file(GENERATE OUTPUT "${listing}" CONTENT "${lines}")
+endfunction()
+
+# Make every buildable target of the project wait for the check, and list
+# their sources; runs at the end of the top-level directory.
+function(_uses_certifier_guard_all check dir listing)
+  _uses_certifier_targets(targets "${dir}")
+  _uses_certifier_guard(${check} ${targets})
+  _uses_certifier_list_sources("${listing}" ${targets})
+endfunction()
+
+# The executables and libraries of dir and its subdirectories.
+function(_uses_certifier_targets out dir)
+  set(found "")
   get_property(targets DIRECTORY "${dir}" PROPERTY BUILDSYSTEM_TARGETS)
   foreach(target IN LISTS targets)
     get_property(type TARGET ${target} PROPERTY TYPE)
     if(type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
-      add_dependencies(${target} ${check})
+      list(APPEND found ${target})
     endif()
   endforeach()
   get_property(subdirs DIRECTORY "${dir}" PROPERTY SUBDIRECTORIES)
   foreach(subdir IN LISTS subdirs)
-    _uses_certifier_guard_all(${check} "${subdir}")
+    _uses_certifier_targets(nested "${subdir}")
+    list(APPEND found ${nested})
   endforeach()
+  set(${out} "${found}" PARENT_SCOPE)
 endfunction()

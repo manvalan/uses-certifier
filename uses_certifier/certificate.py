@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 0F99-5EFA-7A50-32DB
+# uses-cert: stamp-file GOLD 1075-E5B8-600E-D9AC
 """JSON certificate: every element's stamp with its fingerprint.
 
 The certificate is reproducible: the same sources, rules and key always
@@ -10,7 +10,8 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import __version__
-from .constants import CERTIFICATE_FORMAT
+from .constants import CERTIFICATE_FORMAT, FULL_CONTENT_FORMAT
+from .hashing import json_digest
 from .model import NOT_CERTIFIED
 
 
@@ -35,9 +36,19 @@ def build(cert, root="."):
     return data
 
 
-# uses-cert: stamp GOLD 3938-F85E-595A-782B
+# uses-cert: stamp GOLD 32BD-938E-94E1-2267
 def certificate_id(data, signer):
-    """Code of the whole certificate: binds every stamp, rules and level."""
+    """Code of the whole certificate, valid only for this content."""
+    if data.get("format", 0) < FULL_CONTENT_FORMAT:
+        return _stamps_id(data, signer)
+    content = {k: v for k, v in data.items() if k != "certificate_id"}
+    return signer.code("certificate", json_digest(content))
+
+
+# uses-cert: stamp GOLD 80F5-0A31-0D21-862E
+def _stamps_id(data, signer):
+    """Code of a certificate issued before FULL_CONTENT_FORMAT: binds
+    only the stamps, the rules and the level."""
     stamps = [e["stamp"] for f in data["files"] for e in walk(f)]
     return signer.code("certificate", data["rules"]["digest"],
                        data["level"], *stamps)

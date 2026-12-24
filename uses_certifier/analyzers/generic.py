@@ -1,9 +1,7 @@
-# uses-cert: stamp-file GOLD C603-B88C-DA65-9B87
+# uses-cert: stamp-file GOLD FDB6-09E6-1C66-51E6
 """Analysis of other languages through lizard."""
 import re
 from dataclasses import dataclass
-
-import lizard
 
 from .. import suppressions
 from ..constants import MIN_DUPLICATE_LINES
@@ -11,7 +9,7 @@ from ..hashing import lines_digest
 from ..model import Entity
 from . import (apimetrics, cppapi, cppclasses, cppdocs, cppglobals,
                cppidentity, cppmetrics, cppowners, cppstructure, cppsyntax,
-               literals)
+               literals, lizardnames)
 from .text import max_width, module_entity
 
 SEPARATOR = re.compile(r"::|\.")
@@ -29,27 +27,26 @@ class _CppFile:
     global_names: list
 
 
-# uses-cert: stamp GOLD 5BE5-92E1-C849-90BC
+# uses-cert: stamp GOLD BB1A-63C4-5275-FB59
 def supports(path):
     """True when lizard has a reader for the file extension."""
-    return lizard.get_reader_for(str(path)) is not None
+    return lizardnames.reader_for(path) is not None
 
 
-# uses-cert: stamp GOLD 3162-0172-FC9C-E167
+# uses-cert: stamp GOLD A19A-3E1C-FBA0-A79B
 def language_of(path):
     """Language name according to lizard (e.g. java, cpp, javascript)."""
-    reader = lizard.get_reader_for(str(path))
+    reader = lizardnames.reader_for(path)
     return reader.language_names[0] if reader else "unknown"
 
 
-# uses-cert: stamp GOLD F73B-6B16-38E3-4240
+# uses-cert: stamp GOLD 67AB-2CF2-DB73-094C
 def analyze(path, text, relpath):
     """Analyse a non-Python source and return the module element."""
     module = module_entity(text, relpath, language_of(path))
-    result = lizard.analyze_file.analyze_source_code(str(path), text)
     lines = text.splitlines()
     functions = [_function(f, lines, module)
-                 for f in result.function_list]
+                 for f in lizardnames.functions_of(path, text)]
     if module.language in literals.C_LIKE:
         _count_magic_numbers(module, functions, lines)
     if module.language == "cpp":
