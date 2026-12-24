@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 8C59-A5AD-EFC8-A666
+# uses-cert: stamp-file GOLD 1AED-6C52-B213-3608
 """Command line interface: certify, stamp, verify, check, rules, upgrade."""
 import argparse
 import os
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import __version__, certificate, certifier, config, rules, signing
 from . import authorization, guide, migration, rules_cache, stamper, verify
-from . import compiled, rules_gate, upgrade
+from . import compiled, rules_gate, transition, upgrade
 from .check import check, empty_certificate
 from .constants import EXIT_FAILED, EXIT_OK, EXIT_USAGE
 from .init import init_project
@@ -31,7 +31,7 @@ def main(argv=None):
         return EXIT_USAGE
 
 
-# uses-cert: stamp GOLD BA75-16C5-7E0A-5C07
+# uses-cert: stamp GOLD C85C-FB45-45CD-89EC
 def _parser():
     """Argument definitions."""
     parser = argparse.ArgumentParser(
@@ -48,7 +48,8 @@ def _parser():
     _add_rules(sub)
     _add_init(sub)
     _add_onboarding(sub)
-    upgrade.add_command(sub, _check_options, run_upgrade)
+    upgrade.add_command(sub, _check_options,
+                        upgrade.Commands(_check_certificate, _certify))
     return parser
 
 
@@ -231,12 +232,23 @@ def _certificate_path(args, project):
     return args.certificate or project.certificate_path(_project_root(args))
 
 
-# uses-cert: stamp GOLD 79E8-B584-F2CE-F91B
+# uses-cert: stamp GOLD 9511-FF32-20B5-048A
 def _certify(args):
-    """Certify the path given on the command line."""
+    """Certify the path given on the command line; the project's
+    certificate, when there is one, gives the grace periods."""
     project, rulebook = _load(args)
+    rulebook.grace = transition.load(_previous_certificate(args, project),
+                                     transition.today_utc())
     signer = signing.load(args.key_file)
     return project, certifier.certify(args.path, rulebook, project, signer)
+
+
+# uses-cert: stamp GOLD 999F-C744-3F51-C05E
+def _previous_certificate(args, project):
+    """Certificate issued before this run: the one --certificate names,
+    or the project's."""
+    given = getattr(args, "certificate", None)
+    return given or project.certificate_path(_project_root(args))
 
 
 # uses-cert: stamp GOLD 8426-6119-F931-C529
@@ -318,20 +330,20 @@ def _emit(text, output):
         sys.stdout.write(text)
 
 
-# uses-cert: stamp GOLD 5CB8-F4B5-20B3-704F
+# uses-cert: stamp GOLD 0303-9997-E41B-F91D
 def _exit_code(cert, wanted):
     """Exit code depending on the minimum required level."""
     if not wanted:
         return EXIT_OK
-    reached = cert.scorer.order(cert.level)
-    if wanted != NOT_CERTIFIED and reached > cert.scorer.order(wanted):
-        print(f"Level {cert.scorer.label(cert.level)} is below the "
-              f"required {cert.scorer.label(wanted)}", file=sys.stderr)
+    reached = cert.ladder.order(cert.level)
+    if wanted != NOT_CERTIFIED and reached > cert.ladder.order(wanted):
+        print(f"Level {cert.ladder.label(cert.level)} is below the "
+              f"required {cert.ladder.label(wanted)}", file=sys.stderr)
         return EXIT_FAILED
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD 4B27-62C4-D6FD-57BB
+# uses-cert: stamp GOLD B934-2CAA-69BF-F4C9
 def run_stamp(args):
     """Write fresh stamps into every certified source."""
     project, cert = _certify(args)
@@ -340,18 +352,18 @@ def run_stamp(args):
     for path in changed:
         print(f"stamped {path}")
     print(f"{len(changed)} files updated, {len(cert.modules)} certified, "
-          f"project level: {cert.scorer.label(cert.level)}")
+          f"project level: {cert.ladder.label(cert.level)}")
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD E7E4-974F-9D44-6D23
+# uses-cert: stamp GOLD DFD6-E5C6-8B46-D9D0
 def _to_stamp(cert, project):
     """Sources to stamp: all of them, or in migration mode only the
     migrated ones (legacy code is left untouched)."""
     policy = migration.Policy.of(project)
     if not policy.migration:
         return cert.modules
-    levels = [level["id"] for level in cert.scorer.levels]
+    levels = [level["id"] for level in cert.ladder.levels]
     wanted = policy.wanted(levels)
     return [m for m in cert.modules
             if migration.at_level(m.level, wanted, levels)]
@@ -391,17 +403,23 @@ def _check_certificate(path, args):
     return EXIT_OK if result.ok else EXIT_FAILED
 
 
-# uses-cert: stamp GOLD E8A6-BB82-493D-FC41
+# uses-cert: stamp GOLD 0794-9F73-F394-C998
 def _checked(path, args):
     """(check result with the authorizations applied, their file)."""
     result, project, root = _unauthorized_check(path, args)
     granted = (getattr(args, "authorizations", None)
                or project.authorizations_path(root))
-    gate = authorization.Gate(authorization.load(granted), date.today())
+    gate = authorization.Gate(authorization.load(granted), _local_today())
     return gate.admit(result), granted
 
 
-# uses-cert: stamp GOLD 07DC-829F-59DF-A6C0
+# uses-cert: stamp GOLD 4CE0-C193-D2EF-A2A8
+def _local_today():
+    """Today's local date, the one authorizations expire on."""
+    return date.today()
+
+
+# uses-cert: stamp GOLD 134E-2654-588A-ABAB
 def _unauthorized_check(path, args):
     """(check result before the authorizations, project, sources root)."""
     data, root = _read_certificate(path, getattr(args, "root", None))
@@ -411,6 +429,7 @@ def _unauthorized_check(path, args):
     policy = migration.Policy.of(project, getattr(args, "min_level", None))
     result = check(data, certifier.discover(root, project),
                    signing.load(args.key_file), policy)
+    transition.report(result, data, transition.today_utc())
     if getattr(args, "compiled", None):
         compiled.report(result, args.compiled, (root, data))
     return result, project, root
@@ -511,13 +530,6 @@ Next steps:
      (see docs/build-integration.md in manvalan/uses-certifier)
   6. Commit .uses-certifier.yaml, AGENTS.md, CLAUDE.md,
      certification/ and the build change."""
-
-
-# uses-cert: stamp GOLD 46EB-49B2-5161-170A
-def run_upgrade(args):
-    """Upgrade the certifier and the rules, then check the project."""
-    commands = upgrade.Commands(_check_certificate, _certify)
-    return upgrade.upgrade_and_check(args, commands)
 
 
 # uses-cert: stamp GOLD 5C7B-6E33-B100-E139

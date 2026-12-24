@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 4429-FA84-7ED3-0B21
+# uses-cert: stamp-file GOLD 02E0-1F7C-A7F7-A3B5
 """Upgrade of the certifier for projects that already use it.
 
 `uses-certifier upgrade` installs the latest certifier, refreshes the
@@ -16,6 +16,7 @@ import subprocess
 import sys
 from collections import namedtuple
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 
 from . import certificate, config, rules, rules_cache, rules_gate
@@ -42,10 +43,10 @@ FORWARDED = (("--ref", "ref"), ("--rules", "rules"),
 Commands = namedtuple("Commands", "check certify")
 
 
-# uses-cert: stamp GOLD 759B-E558-EF05-C932
-def add_command(sub, check_options, handler):
+# uses-cert: stamp GOLD 6475-D30E-5D36-3376
+def add_command(sub, check_options, commands):
     """Add the upgrade command to the CLI subcommands, with the options
-    of check (check_options) and the function that runs it."""
+    of check (check_options) and the CLI commands it runs."""
     cmd = sub.add_parser(
         "upgrade", help="install the latest certifier and rules, then "
                         "check the project (writes no certificate, stamp, "
@@ -60,7 +61,8 @@ def add_command(sub, check_options, handler):
                      help="keep the installed certifier, only update the "
                           "rules and check")
     check_options(cmd)
-    cmd.set_defaults(certificate=None, handler=handler)
+    cmd.set_defaults(certificate=None,
+                     handler=partial(upgrade_and_check, commands=commands))
 
 
 # uses-cert: stamp GOLD D0C9-6881-553B-0FE3
@@ -150,20 +152,20 @@ def _preview(certified, args, path):
     return entries
 
 
-# uses-cert: stamp GOLD 9A03-6CC5-4254-84C7
+# uses-cert: stamp GOLD 5864-C0F3-910E-3F80
 def _report_level(cert, wanted):
     """Level the project would reach, and the files below the wanted
     one."""
-    label = cert.scorer.label
+    label = cert.ladder.label
     _step(f"With the new rules the project would reach {label(cert.level)}")
     for module in below(cert, wanted):
         print(f"BELOW_LEVEL  {module.path}: {label(module.level)}")
 
 
-# uses-cert: stamp GOLD 744E-CF81-92F5-1160
+# uses-cert: stamp GOLD B34B-25B0-6739-68C8
 def below(cert, wanted):
     """Source files of a certification below the wanted level."""
-    order = cert.scorer.order
+    order = cert.ladder.order
     return [m for m in cert.modules if order(m.level) > order(wanted)]
 
 

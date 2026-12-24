@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 4CD6-0788-9678-E9FD
+# uses-cert: stamp-file GOLD 2B24-BC50-DCA4-D9CD
 """Helpers shared by the output formats."""
 from ..constants import BADGE_WIDTH
 
@@ -12,12 +12,14 @@ def badge(level):
     return f"[{level.upper()}]".ljust(BADGE_WIDTH)
 
 
-# uses-cert: stamp GOLD D116-9B36-EB53-DA96
+# uses-cert: stamp GOLD FA62-23A3-8E23-E9C9
 def describe(violation):
     """One-line description of a violation."""
     text = (f"{violation.rule_id} {violation.title} "
             f"(measured {violation.value}, threshold {violation.operator} "
             f"{violation.threshold})")
+    if violation.deprecated_until:
+        return text + f" [DEPRECATED, fix by {violation.deprecated_until}]"
     return text + (" [suppressed]" if violation.suppressed else "")
 
 
@@ -33,7 +35,7 @@ def everything(entity):
     return entity is not None
 
 
-# uses-cert: stamp GOLD AB49-D42B-19EA-EBAD
+# uses-cert: stamp GOLD 57D7-4CBB-E2EF-CEDA
 def summary_rows(cert):
     """(kind, level, count) rows sorted by kind and level."""
     counts = {}
@@ -43,4 +45,4 @@ def summary_rows(cert):
     order = list(KIND_LABELS)
     return sorted(((k, lvl, n) for (k, lvl), n in counts.items()),
                   key=lambda row: (order.index(row[0]),
-                                   cert.scorer.order(row[1])))
+                                   cert.ladder.order(row[1])))

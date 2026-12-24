@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 2EC2-D498-5967-0BC6
+# uses-cert: stamp-file GOLD 6F24-85EE-9F5D-5510
 """Build-time check: do the sources match their certificate?
 
 The certificate is the JSON file and, when the project keeps them, the
@@ -22,16 +22,22 @@ from .signing import Signer
 from .verify import VerifyResult, take_stamp, written_stamps
 
 
-# uses-cert: stamp GOLD 8609-8AF8-A1A3-AA64
+# uses-cert: stamp GOLD 1BB3-3DFB-ACE8-71B2
 class _Checker:
     """Compares current sources with one certificate."""
 
-    # uses-cert: stamp GOLD B212-1734-8B5A-6B75
+    # uses-cert: stamp GOLD F9FF-4E2E-ACFC-E601
     def __init__(self, data, signer, policy):
         self.data = data
-        self.signer = _effective_signer(data, signer)
         self.policy = policy
-        self.result = VerifyResult()
+        self.files = _FileCheck(data, _effective_signer(data, signer),
+                                VerifyResult())
+
+    # uses-cert: stamp GOLD 7220-A64B-4AAE-FC55
+    @property
+    def result(self):
+        """The outcome of the check, shared with the file comparisons."""
+        return self.files.result
 
     # uses-cert: stamp GOLD 2B8B-C839-E372-C348
     def run(self, sources):
@@ -47,18 +53,19 @@ class _Checker:
             self._check_coverage(len(sources))
         return self.result
 
-    # uses-cert: stamp GOLD 4C89-F3CD-7411-9565
+    # uses-cert: stamp GOLD D8B1-65A6-49AE-5122
     def _check_id(self):
         """Check that the certificate was not edited by hand."""
-        if self.signer is None:
+        signer = self.files.signer
+        if signer is None:
             self.result.notes.append(
                 "signed certificate and no key: signatures not checked, "
                 "fingerprints compared instead")
             return
-        expected = certificate_id(self.data, self.signer)
+        expected = certificate_id(self.data, signer)
         self.result.certificate_ok = expected == self.data["certificate_id"]
 
-    # uses-cert: stamp GOLD 4D6E-8A41-ECB3-AC19
+    # uses-cert: stamp GOLD 2EE4-2F5F-B461-2CEA
     def _check_source(self, path, relpath, entry):
         """Check one source; legacy code being migrated is only
         reported, not compared."""
@@ -70,9 +77,9 @@ class _Checker:
             return
         self.result.files_checked += 1
         source = _Source(path, relpath)
-        self._compare(source, entry)
-        self._check_signatures(source)
-        self._check_levels(entry)
+        self.files.compare(source, entry)
+        self.files.check_signatures(source)
+        self.files.check_levels(entry, self.policy.min_level)
 
     # uses-cert: stamp GOLD 6DF7-D9CA-8B56-DF0F
     def _migrated(self, entry):
@@ -80,60 +87,6 @@ class _Checker:
         levels = self.data["levels"]
         return migration.at_level(entry["level"],
                                   self.policy.wanted(levels), levels)
-
-    # uses-cert: stamp GOLD 041D-CA85-FD0D-1A62
-    def _compare(self, source, entry):
-        """Compare the elements of one source with its certificate entry."""
-        remaining = {(i["kind"], i["name"]): i for i in walk(entry)}
-        for key, entity in source.elements.items():
-            self._check_element(source, entity, remaining.pop(key, None))
-        source.stamps.report_stray(self.result, source.relpath)
-        self.result.problems["missing"] += [
-            f"{source.relpath}:{name}" for _, name in remaining]
-
-    # uses-cert: stamp GOLD B305-CC4D-12EC-C2D3
-    def _check_element(self, source, entity, item):
-        """Compare one current element with its certificate entry."""
-        if item is None:
-            self.result.add("uncertified",
-                            f"{source.relpath}:{entity.qualname}")
-            return
-        self.result.check(f"{item['path']}:{item['name']}",
-                          *self._codes(entity, item))
-        source.stamps.check(self.result, entity, item)
-
-    # uses-cert: stamp GOLD EFBA-DA31-E311-9E47
-    def _codes(self, entity, item):
-        """(certified, current) codes; fingerprints when there is no key."""
-        if self.signer is None:
-            return item["sha256"], entity.source_hash
-        digest = self.data["rules"]["digest"]
-        return item["stamp"], self.signer.stamp(entity, digest, item["level"])
-
-    # uses-cert: stamp GOLD 64B6-E314-BF3C-A803
-    def _check_signatures(self, source):
-        """Flag a source whose external-signature declarations differ
-        from the certified ones: they change which rules apply."""
-        certified = [item for item in self.data.get("external_signatures",
-                                                    [])
-                     if item["path"] == source.relpath]
-        current = signatures.declared(source.elements.values())
-        if _identities(certified) != _identities(current):
-            self.result.add("invalid", f"{source.relpath} (external "
-                            "signatures changed since certification)")
-
-    # uses-cert: stamp GOLD 5E40-4635-E66F-0469
-    def _check_levels(self, entry):
-        """Flag the elements of a checked file below the required level."""
-        if not self.policy.min_level:
-            return
-        levels = self.data["levels"]
-        for item in walk(entry):
-            if not migration.at_level(item["level"], self.policy.min_level,
-                                      levels):
-                self.result.add("below_level",
-                                f"{item['path']}:{item['name']} "
-                                f"({item['level']})")
 
     # uses-cert: stamp GOLD 90B7-0319-D61E-7C0C
     def _check_coverage(self, total):
@@ -144,6 +97,70 @@ class _Checker:
             migration.coverage_note(done, total, self.policy, wanted))
         self.result.coverage_ok = (migration.coverage(done, total) >=
                                    self.policy.min_coverage)
+
+
+# uses-cert: stamp GOLD E551-055B-B54F-83FF
+class _FileCheck:
+    """Compares the elements of one source with its certificate entry."""
+
+    # uses-cert: stamp GOLD 3F06-3782-E3F2-B44D
+    def __init__(self, data, signer, result):
+        self.data = data
+        self.signer = signer
+        self.result = result
+
+    # uses-cert: stamp GOLD 680E-E6D9-B75D-155D
+    def compare(self, source, entry):
+        """Compare the elements of one source with its certificate entry."""
+        remaining = {(i["kind"], i["name"]): i for i in walk(entry)}
+        for key, entity in source.elements.items():
+            self._check_element(source, entity, remaining.pop(key, None))
+        source.stamps.report_stray(self.result, source.relpath)
+        self.result.problems["missing"] += [
+            f"{source.relpath}:{name}" for _, name in remaining]
+
+    # uses-cert: stamp GOLD 77A9-9224-6A34-4D25
+    def _check_element(self, source, entity, item):
+        """Compare one current element with its certificate entry."""
+        if item is None:
+            self.result.add("uncertified",
+                            f"{source.relpath}:{entity.qualname}")
+            return
+        self.result.check(f"{item['path']}:{item['name']}",
+                          *self._codes(entity, item))
+        source.stamps.check(self.result, entity, item)
+
+    # uses-cert: stamp GOLD 095C-F4FE-4211-04D2
+    def _codes(self, entity, item):
+        """(certified, current) codes; fingerprints when there is no key."""
+        if self.signer is None:
+            return item["sha256"], entity.source_hash
+        digest = self.data["rules"]["digest"]
+        return item["stamp"], self.signer.stamp(entity, digest, item["level"])
+
+    # uses-cert: stamp GOLD 85E4-B6D5-09B1-A51E
+    def check_signatures(self, source):
+        """Flag a source whose external-signature declarations differ
+        from the certified ones: they change which rules apply."""
+        certified = [item for item in self.data.get("external_signatures",
+                                                    [])
+                     if item["path"] == source.relpath]
+        current = signatures.declared(source.elements.values())
+        if _identities(certified) != _identities(current):
+            self.result.add("invalid", f"{source.relpath} (external "
+                            "signatures changed since certification)")
+
+    # uses-cert: stamp GOLD 8959-C2A6-6E4C-BB22
+    def check_levels(self, entry, min_level):
+        """Flag the elements of a checked file below min_level."""
+        if not min_level:
+            return
+        levels = self.data["levels"]
+        for item in walk(entry):
+            if not migration.at_level(item["level"], min_level, levels):
+                self.result.add("below_level",
+                                f"{item['path']}:{item['name']} "
+                                f"({item['level']})")
 
 
 # uses-cert: stamp GOLD EB8C-936F-D6F2-5B8D

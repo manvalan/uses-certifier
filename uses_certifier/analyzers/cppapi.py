@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD AC97-3DE4-FF8A-023E
+# uses-cert: stamp-file GOLD BBE5-2264-AAEC-73A5
 """Swallowed errors of C++ functions, measured on the tree-sitter tree.
 
 A swallowed error is one of three things in the body of a function:
@@ -120,7 +120,7 @@ def _is_error_call(node):
             and text not in espidf.void_functions())
 
 
-# uses-cert: stamp GOLD F077-AB8A-5DCE-595A
+# uses-cert: stamp GOLD 2CF4-FB43-D880-A856
 def mixes_command_and_query(function, fields):
     """True when a method changes one of its members and also returns a
     value a caller can use (AD-002).
@@ -129,11 +129,11 @@ def mixes_command_and_query(function, fields):
     may change only its mutable members. The fields are the data members
     of the class that holds the method, as bare names.
     """
-    return _returns_value(function) and _changes_members(function, fields)
+    return returns_value(function) and _changes_members(function, fields)
 
 
-# uses-cert: stamp GOLD E16C-6512-066A-8E2F
-def _returns_value(function):
+# uses-cert: stamp GOLD 49E1-3C98-3092-1D7E
+def returns_value(function):
     """True when the function has a return type that carries a value: not
     void, not a status, and not an assignment operator returning *this."""
     type_node = function.child_by_field_name(CPP_TYPE_FIELD)

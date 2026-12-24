@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E022-8B8F-717D-92F2
+# uses-cert: stamp-file GOLD 6F3B-57F5-AB8A-E0E7
 """Checks that stamps written in the sources still match their code.
 
 A stamp code depends on file path, element, code fingerprint, rules and
@@ -17,6 +17,8 @@ PROBLEMS = {
     "below_level": "certified below the required level",
     "legacy": "file of a program being migrated, not yet at the "
               "required level",
+    "grace_expired": "kept its level under a stricter rule, and the grace "
+                     "period is over",
 }
 
 

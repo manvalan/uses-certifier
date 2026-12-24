@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD CD42-34F8-F324-7DD1
+# uses-cert: stamp-file GOLD A6A1-0D9C-EA88-DAA2
 """Metrics of the API design rules (uses-rules, rules/api-design.yaml).
 
 They measure the parts of the API design principles that a static
@@ -42,10 +42,10 @@ def text_metrics(name, span):
             "swallowed_errors": len(EMPTY_CATCH.findall(code))}
 
 
-# uses-cert: stamp GOLD 1331-463E-5C0D-32E9
+# uses-cert: stamp GOLD 7D07-982F-D772-E844
 def python_metrics(node, is_method):
     """API metrics of a Python function or method."""
-    own = list(_own_nodes(node))
+    own = list(own_nodes(node))
     return {
         "generic_name": is_generic_name(node.name),
         "swallowed_errors": sum(1 for n in own if _is_swallowed(n)),
@@ -56,8 +56,8 @@ def python_metrics(node, is_method):
     }
 
 
-# uses-cert: stamp GOLD C564-A19F-2B65-3306
-def _own_nodes(node):
+# uses-cert: stamp GOLD 9D18-C42D-6AED-C45F
+def own_nodes(node):
     """Nodes of a function body, without those of nested functions,
     classes and lambdas."""
     pending = list(ast.iter_child_nodes(node))

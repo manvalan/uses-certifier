@@ -1,5 +1,5 @@
-# uses-cert: stamp-file GOLD 99A2-E585-FE3A-9190
+# uses-cert: stamp-file GOLD CE85-CF19-A933-7DE6
 """USES certifier: stamps methods, classes and source files using YAML
 rules."""
 
-__version__ = "0.9.0"
+__version__ = "0.10.0"

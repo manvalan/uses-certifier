@@ -1,11 +1,11 @@
-# uses-cert: stamp-file GOLD 5387-9B8D-3E51-7D70
+# uses-cert: stamp-file GOLD 6917-D6C5-311B-BE29
 """Analysis of Python sources through the AST."""
 import ast
 
 from .. import suppressions
 from ..hashing import lines_digest
 from ..model import Entity
-from . import apimetrics, literals, pymetrics
+from . import apimetrics, designmetrics, literals, pymetrics
 from .text import max_width, module_entity
 
 DEFS = (ast.FunctionDef, ast.AsyncFunctionDef)
@@ -65,12 +65,16 @@ def _children(node, src, prefix):
     return found
 
 
-# uses-cert: stamp GOLD 1967-FF2C-C43B-CE17
+# uses-cert: stamp GOLD E260-2D03-1EF4-1D95
 def _function(node, src, qualname, is_method):
     """Function element with its metrics."""
     entity = src.entity(node, "function", qualname)
     entity.metrics = pymetrics.function_metrics(node, is_method)
     entity.metrics.update(apimetrics.python_metrics(node, is_method))
+    entity.metrics.update(designmetrics.design_metrics(node, is_method,
+                                                       src.lines))
+    entity.metrics.update(designmetrics.test_metrics(node, src.lines,
+                                                     src.relpath))
     entity.metrics["length_lines"] = node.end_lineno - node.lineno + 1
     entity.metrics["max_line_width"] = max_width(src.span(node))
     entity.metrics["magic_numbers"] = literals.python_function(node)

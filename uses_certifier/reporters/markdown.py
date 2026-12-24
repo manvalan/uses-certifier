@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 4B02-2639-F682-C52A
+# uses-cert: stamp-file GOLD 0A21-3185-9D44-5A32
 """Markdown report, for pull request comments and wikis."""
 from ..constants import DIGEST_PREFIX
 from .common import KIND_LABELS, badge, describe, summary_rows, \
@@ -14,17 +14,17 @@ def render(cert, select=with_violations):
     return "\n".join(out) + "\n"
 
 
-# uses-cert: stamp GOLD D61D-7899-76A7-0D75
+# uses-cert: stamp GOLD 5419-A85D-CE75-352D
 def _header(cert):
     """Title, project level and summary table."""
     out = ["# Code certification", "",
-           f"**Project level: {cert.scorer.label(cert.level)}**", "",
+           f"**Project level: {cert.ladder.label(cert.level)}**", "",
            f"Rules: {', '.join(cert.rulebook.rulesets())} "
            f"(fingerprint `{cert.rulebook.digest[:DIGEST_PREFIX]}`)", "",
            "| Elements | Level | Count |", "|---|---|---|"]
     for kind, level, count in summary_rows(cert):
         out.append(f"| {KIND_LABELS[kind]} | "
-                   f"{cert.scorer.label(level)} | {count} |")
+                   f"{cert.ladder.label(level)} | {count} |")
     return out
 
 
