@@ -17,6 +17,9 @@ Effectively with Legacy Code.
 > [AGENT_SETUP.md](AGENT_SETUP.md). In short:
 > `pip install git+https://github.com/manvalan/uses-certifier`, then
 > `uses-certifier setup .` and `uses-certifier guide .` in the project root.
+>
+> To write or change code in a certified project, follow
+> [AGENT_INSTRUCTIONS.md](AGENT_INSTRUCTIONS.md).
 
 ## Contents
 
@@ -427,6 +430,10 @@ changes `self` and returns a value (AD-002, Python), `global` statements
   coding agents how to write code that passes the rules, how to issue
   the certificate and what they must never do,
 - `CLAUDE.md` pointing Claude to `AGENTS.md`.
+
+The full reference for agents working on certified code (rules,
+workflow, DEPRECATED warnings, upgrades, exceptions, authorizations and
+the final report) is [AGENT_INSTRUCTIONS.md](AGENT_INSTRUCTIONS.md).
 
 This repository uses them itself: see [AGENTS.md](AGENTS.md).
 

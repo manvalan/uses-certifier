@@ -22,6 +22,10 @@ first build step, verifies that both match the current code.
 - Download the rules: `uses-certifier fetch-rules` (they are cached and
   used automatically; `USES_RULES_PATH` or `--rules` override them).
 - Read the rules and how certification works: `uses-certifier guide .`
+- Upgrade an installed certifier: `uses-certifier upgrade .` (it writes
+  nothing in the project; recertifying is a separate step).
+- Full instructions for agents:
+  [AGENT_INSTRUCTIONS.md](https://github.com/manvalan/uses-certifier/blob/main/AGENT_INSTRUCTIONS.md)
 
 ### Write code that passes the rules
 
@@ -104,8 +108,8 @@ strictly.
   `.uses-certifier.yaml` to make the check pass.
 - Add `uses-cert: ignore[...]` without a concrete reason on the same
   line. Every suppression you add must be listed in your final report.
-- Use `uses-cert: external-signature[...]` on a function whose signature
-  we decide. It is only for a function whose signature an external
+- Use `uses-cert: external-signature[<external type>] <framework>` on a
+  function whose signature we decide. It is only for a function whose signature an external
   framework imposes (a callback in one of its tables, an override of one
   of its virtual methods), and that function only translates its
   parameters into our types and delegates (DP-028). Every marker you add
