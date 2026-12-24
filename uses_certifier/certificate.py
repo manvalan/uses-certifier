@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1BCD-E4B2-B4A3-26F0
+# uses-cert: stamp-file GOLD 983E-ACE0-4629-C62A
 """JSON certificate: every element's stamp with its fingerprint.
 
 The certificate is reproducible: the same sources, rules and key always
@@ -15,7 +15,7 @@ from .hashing import json_digest
 from .model import NOT_CERTIFIED
 
 
-# uses-cert: stamp GOLD 6E37-7CAF-A34D-2CDE
+# uses-cert: stamp GOLD D741-6113-8DC0-3EF3
 def build(cert, root="."):
     """Certificate structure, ready for JSON; root as seen from the
     certificate's folder."""
@@ -26,7 +26,7 @@ def build(cert, root="."):
         "signed": cert.scorer.signer.keyed,
         "rules": {"rulesets": cert.rulebook.rulesets(),
                   "digest": cert.rulebook.digest},
-        "levels": [level["id"] for level in cert.scorer.levels],
+        "levels": [level["id"] for level in cert.ladder.levels],
         "level": cert.level,
         "summary": summary(cert),
         "failures": cert.failures,

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C6D6-2E66-18BD-376F
+# uses-cert: stamp-file GOLD A413-46E8-5589-E7C6
 """Command line interface: certify, stamp, verify, check, rules."""
 import argparse
 import os
@@ -317,20 +317,20 @@ def _emit(text, output):
         sys.stdout.write(text)
 
 
-# uses-cert: stamp GOLD 5CB8-F4B5-20B3-704F
+# uses-cert: stamp GOLD 0303-9997-E41B-F91D
 def _exit_code(cert, wanted):
     """Exit code depending on the minimum required level."""
     if not wanted:
         return EXIT_OK
-    reached = cert.scorer.order(cert.level)
-    if wanted != NOT_CERTIFIED and reached > cert.scorer.order(wanted):
-        print(f"Level {cert.scorer.label(cert.level)} is below the "
-              f"required {cert.scorer.label(wanted)}", file=sys.stderr)
+    reached = cert.ladder.order(cert.level)
+    if wanted != NOT_CERTIFIED and reached > cert.ladder.order(wanted):
+        print(f"Level {cert.ladder.label(cert.level)} is below the "
+              f"required {cert.ladder.label(wanted)}", file=sys.stderr)
         return EXIT_FAILED
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD 4B27-62C4-D6FD-57BB
+# uses-cert: stamp GOLD B934-2CAA-69BF-F4C9
 def run_stamp(args):
     """Write fresh stamps into every certified source."""
     project, cert = _certify(args)
@@ -339,18 +339,18 @@ def run_stamp(args):
     for path in changed:
         print(f"stamped {path}")
     print(f"{len(changed)} files updated, {len(cert.modules)} certified, "
-          f"project level: {cert.scorer.label(cert.level)}")
+          f"project level: {cert.ladder.label(cert.level)}")
     return EXIT_OK
 
 
-# uses-cert: stamp GOLD E7E4-974F-9D44-6D23
+# uses-cert: stamp GOLD DFD6-E5C6-8B46-D9D0
 def _to_stamp(cert, project):
     """Sources to stamp: all of them, or in migration mode only the
     migrated ones (legacy code is left untouched)."""
     policy = migration.Policy.of(project)
     if not policy.migration:
         return cert.modules
-    levels = [level["id"] for level in cert.scorer.levels]
+    levels = [level["id"] for level in cert.ladder.levels]
     wanted = policy.wanted(levels)
     return [m for m in cert.modules
             if migration.at_level(m.level, wanted, levels)]

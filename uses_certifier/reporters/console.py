@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E247-0570-BD65-EF0C
+# uses-cert: stamp-file GOLD E027-B626-2810-E523
 """Readable terminal report."""
 from .. import signatures
 from .common import KIND_LABELS, badge, describe, summary_rows, \
@@ -51,12 +51,12 @@ def external_signatures(cert):
         f"{e['framework']}" for e in found]
 
 
-# uses-cert: stamp GOLD F2EB-5A84-D414-2FA9
+# uses-cert: stamp GOLD E48C-4596-DC30-2B8A
 def summary(cert):
     """Summary by kind and level, with the project level."""
     out = ["Summary:"]
     for kind, level, count in summary_rows(cert):
         out.append(f"  {KIND_LABELS[kind]:<22} "
-                   f"{cert.scorer.label(level):<14} {count}")
-    out.append(f"Project level: {cert.scorer.label(cert.level)}")
+                   f"{cert.ladder.label(level):<14} {count}")
+    out.append(f"Project level: {cert.ladder.label(cert.level)}")
     return out

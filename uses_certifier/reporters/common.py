@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 4CD6-0788-9678-E9FD
+# uses-cert: stamp-file GOLD DBC5-082E-0469-FF5F
 """Helpers shared by the output formats."""
 from ..constants import BADGE_WIDTH
 
@@ -33,7 +33,7 @@ def everything(entity):
     return entity is not None
 
 
-# uses-cert: stamp GOLD AB49-D42B-19EA-EBAD
+# uses-cert: stamp GOLD 57D7-4CBB-E2EF-CEDA
 def summary_rows(cert):
     """(kind, level, count) rows sorted by kind and level."""
     counts = {}
@@ -43,4 +43,4 @@ def summary_rows(cert):
     order = list(KIND_LABELS)
     return sorted(((k, lvl, n) for (k, lvl), n in counts.items()),
                   key=lambda row: (order.index(row[0]),
-                                   cert.scorer.order(row[1])))
+                                   cert.ladder.order(row[1])))
