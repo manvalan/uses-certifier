@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD B41F-D2CC-5A20-F8B0
+# uses-cert: stamp-file GOLD 84EF-F303-124E-7755
 """Build-time check: do the sources match their certificate?
 
 The certificate is the JSON file and, when the project keeps them, the
@@ -99,7 +99,7 @@ class _Checker:
                                    self.policy.min_coverage)
 
 
-# uses-cert: stamp GOLD DF92-4405-5823-CFB7
+# uses-cert: stamp GOLD 776A-D212-AC7E-9DAD
 class _FileCheck:
     """Compares the elements of one source with its certificate entry."""
 
@@ -109,15 +109,20 @@ class _FileCheck:
         self.signer = signer
         self.result = result
 
-    # uses-cert: stamp GOLD 23B6-D4C1-A9B3-07D9
+    # uses-cert: stamp GOLD 3602-A612-5ADC-6EF5
     def compare(self, source, entry):
         """Compare the elements of one source with its certificate entry."""
         remaining = {(i["kind"], i["name"]): i for i in walk(entry)}
         for key, entity in source.elements.items():
             self._check_element(source, entity, remaining.pop(key, None))
-        source.stamps.report_stray(self.result, source.relpath)
+        source.report_stray_stamps(self.result)
+        self._report_missing(source.relpath, remaining)
+
+    # uses-cert: stamp GOLD BE40-149C-9FFA-28E1
+    def _report_missing(self, relpath, remaining):
+        """Certified elements of a source that no longer exist."""
         self.result.problems["missing"] += [
-            f"{source.relpath}:{name}" for _, name in remaining]
+            f"{relpath}:{name}" for _, name in remaining]
 
     # uses-cert: stamp GOLD 3611-0D8B-69E9-789D
     def _check_element(self, source, entity, item):
@@ -163,7 +168,7 @@ class _FileCheck:
                                 f"({item['level']})")
 
 
-# uses-cert: stamp GOLD 5A1D-6220-0770-9426
+# uses-cert: stamp GOLD A54E-75ED-57EB-BF64
 class _Source:
     """A source file: its current elements and its written stamps."""
 
@@ -179,8 +184,13 @@ class _Source:
                          for e in (module.walk() if module else [])}
         self.stamps = _WrittenStamps(text)
 
+    # uses-cert: stamp GOLD EA80-EE3C-C7C0-F876
+    def report_stray_stamps(self, result):
+        """Stamps of the source that belong to no current element."""
+        self.stamps.report_stray(result, self.relpath)
 
-# uses-cert: stamp GOLD C538-311E-7697-FE5B
+
+# uses-cert: stamp GOLD DCC0-CFB4-409B-09C2
 class _WrittenStamps:
     """Stamps written in a source, consumed as its elements are checked.
 
@@ -194,15 +204,15 @@ class _WrittenStamps:
         self.codes = written_stamps(text)
         self.in_use = 0 in self.codes
 
-    # uses-cert: stamp GOLD 886D-2FE3-8435-E2B8
+    # uses-cert: stamp GOLD AF00-150D-6647-2CD4
     def check(self, result, entity, item):
         """Compare the stamp written above an element with the JSON."""
         if not self.in_use or entity.synthetic:
             return
-        line = 0 if entity.kind == "module" else entity.first_line
         expected = f"{item['level']} {item['stamp']}"
         result.check(f"{item['path']}:{item['name']} (inline stamp)",
-                     take_stamp(self.codes, line, expected), expected)
+                     take_stamp(self.codes, entity.stamp_line, expected),
+                     expected)
 
     # uses-cert: stamp GOLD 3142-BD38-FFEF-989C
     def report_stray(self, result, relpath):

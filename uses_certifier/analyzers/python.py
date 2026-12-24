@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 4D12-C216-0F4E-4E41
+# uses-cert: stamp-file GOLD 26AB-8F62-3793-B3A6
 """Analysis of Python sources through the AST."""
 import ast
 
@@ -11,7 +11,7 @@ from .text import max_width, module_entity
 DEFS = (ast.FunctionDef, ast.AsyncFunctionDef)
 
 
-# uses-cert: stamp GOLD 6885-5D9C-6BD1-F7B6
+# uses-cert: stamp GOLD 23E6-19B3-B78E-850A
 class _Source:
     """Source lines and relative path, shared during the analysis."""
 
@@ -25,19 +25,34 @@ class _Source:
         """Lines of a node, from its definition to its last statement."""
         return self.lines[node.lineno - 1:node.end_lineno]
 
-    # uses-cert: stamp GOLD 51CD-444C-6628-055A
+    # uses-cert: stamp GOLD 7198-8C8A-552B-3EDA
     def entity(self, node, kind, qualname):
         """Base element for a function or class node."""
-        first = min([d.lineno for d in node.decorator_list] + [node.lineno])
+        first = _first_line(node)
         return Entity(
             kind=kind, name=node.name, qualname=qualname, language="python",
             path=self.relpath, first_line=first, start_line=node.lineno,
             end_line=node.end_lineno,
-            source_hash=lines_digest(self.lines[first - 1:node.end_lineno]),
-            suppressions=suppressions.for_definition(
-                self.lines, first, node.lineno),
+            source_hash=self._digest(first, node),
+            suppressions=self._suppressions(first, node),
         )
 
+    # uses-cert: stamp GOLD D476-3CDE-1759-4168
+    def _digest(self, first, node):
+        """Fingerprint of a node's lines from its first decorator."""
+        return lines_digest(self.lines[first - 1:node.end_lineno])
+
+    # uses-cert: stamp GOLD BDFC-D3CF-1D21-D8D2
+    def _suppressions(self, first, node):
+        """Rules suppressed by the comments above a definition."""
+        return suppressions.for_definition(self.lines, first, node.lineno)
+
+
+
+# uses-cert: stamp GOLD DE44-3896-A353-1E68
+def _first_line(node):
+    """Line where a definition starts, its decorators included."""
+    return min([d.lineno for d in node.decorator_list] + [node.lineno])
 
 # uses-cert: stamp GOLD 4A95-C55E-810B-3F4F
 def analyze(text, relpath):

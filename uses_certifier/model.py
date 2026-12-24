@@ -1,14 +1,15 @@
-# uses-cert: stamp-file GOLD 44AB-AE78-DA13-22FE
+# uses-cert: stamp-file GOLD BAC0-EA98-D732-6916
 """Data structures shared by the certifier."""
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
+from .comparison import passes
 from .constants import FULL_SCORE
 
 NOT_CERTIFIED = "none"
 
 
-# uses-cert: stamp GOLD 9A5B-9DD7-CB3E-16C3
+# uses-cert: stamp GOLD 262B-F097-800A-D764
 # uses-cert: ignore[CC-008] fields mirror the YAML rule format
 @dataclass
 class Rule:
@@ -30,6 +31,14 @@ class Rule:
     rationale: str = ""
     signature_rule: bool = False
     transition: Optional[Any] = None
+
+    # uses-cert: stamp GOLD 1AF4-16DE-FCCF-890A
+    def meets_previous_threshold(self, entity):
+        """True when the element meets the threshold the rule had before
+        its transition, or when the rule is new and had none."""
+        previous = self.transition.previous_threshold
+        return previous is None or passes(
+            self.operator, entity.metrics[self.metric], previous)
 
 
 # uses-cert: stamp GOLD 4D44-7C4A-F532-9AF2
@@ -57,7 +66,7 @@ class Violation:
         return not (self.suppressed or self.deprecated_until)
 
 
-# uses-cert: stamp GOLD E9FE-F341-A8A7-4142
+# uses-cert: stamp GOLD 326E-C440-516D-66D0
 # uses-cert: ignore[CC-008] data holder for the certificate
 @dataclass
 class Entity:
@@ -97,6 +106,18 @@ class Entity:
         it (C++ declarations in headers). Otherwise, true when the name does
         not start with an underscore."""
         return self.metrics.get("is_public", not self.name.startswith("_"))
+
+    # uses-cert: stamp GOLD 71B0-944F-778A-A7A3
+    def identity(self):
+        """(path, kind, qualname): what names the element in a project,
+        whatever its code."""
+        return self.path, self.kind, self.qualname
+
+    # uses-cert: stamp GOLD 5988-3999-34DB-76B9
+    @property
+    def stamp_line(self):
+        """Line of the element's inline stamp: 0 for the file stamp."""
+        return 0 if self.kind == "module" else self.first_line
 
     # uses-cert: stamp GOLD 5DC9-1CB1-941F-8CB6
     def walk(self):
