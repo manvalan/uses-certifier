@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1B52-E2BC-DA99-7B09
+# uses-cert: stamp-file GOLD 4429-FA84-7ED3-0B21
 """Upgrade of the certifier for projects that already use it.
 
 `uses-certifier upgrade` installs the latest certifier, refreshes the
@@ -42,9 +42,14 @@ FORWARDED = (("--ref", "ref"), ("--rules", "rules"),
 Commands = namedtuple("Commands", "check certify")
 
 
-# uses-cert: stamp GOLD 9CFA-7C93-E14C-DD55
-def add_arguments(cmd):
-    """Options of the upgrade command; cli adds those of check."""
+# uses-cert: stamp GOLD 759B-E558-EF05-C932
+def add_command(sub, check_options, handler):
+    """Add the upgrade command to the CLI subcommands, with the options
+    of check (check_options) and the function that runs it."""
+    cmd = sub.add_parser(
+        "upgrade", help="install the latest certifier and rules, then "
+                        "check the project (writes no certificate, stamp, "
+                        "source or authorization)")
     cmd.add_argument("path", nargs="?", default=".", help="project root")
     cmd.add_argument("--source", default=PACKAGE_SOURCE,
                      help="what pip installs (default: "
@@ -54,7 +59,8 @@ def add_arguments(cmd):
     cmd.add_argument("--skip-install", action="store_true",
                      help="keep the installed certifier, only update the "
                           "rules and check")
-    cmd.set_defaults(certificate=None)
+    check_options(cmd)
+    cmd.set_defaults(certificate=None, handler=handler)
 
 
 # uses-cert: stamp GOLD D0C9-6881-553B-0FE3

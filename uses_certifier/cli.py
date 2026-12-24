@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 7FA1-86A1-076B-716C
+# uses-cert: stamp-file GOLD 8C59-A5AD-EFC8-A666
 """Command line interface: certify, stamp, verify, check, rules, upgrade."""
 import argparse
 import os
@@ -31,7 +31,7 @@ def main(argv=None):
         return EXIT_USAGE
 
 
-# uses-cert: stamp GOLD 72D1-B6A0-C693-AC5B
+# uses-cert: stamp GOLD BA75-16C5-7E0A-5C07
 def _parser():
     """Argument definitions."""
     parser = argparse.ArgumentParser(
@@ -48,7 +48,7 @@ def _parser():
     _add_rules(sub)
     _add_init(sub)
     _add_onboarding(sub)
-    _add_upgrade(sub)
+    upgrade.add_command(sub, _check_options, run_upgrade)
     return parser
 
 
@@ -172,18 +172,6 @@ def _add_onboarding(sub):
     module = sub.add_parser("cmake-module",
                             help="print the path of UsesCertifier.cmake")
     module.set_defaults(handler=run_cmake_module)
-
-
-# uses-cert: stamp GOLD 1A88-AFFE-83FB-DECB
-def _add_upgrade(sub):
-    """Arguments of the upgrade command."""
-    cmd = sub.add_parser(
-        "upgrade", help="install the latest certifier and rules, then "
-                        "check the project (writes no certificate, stamp, "
-                        "source or authorization)")
-    upgrade.add_arguments(cmd)
-    _check_options(cmd)
-    cmd.set_defaults(handler=run_upgrade)
 
 
 # uses-cert: stamp GOLD 3443-89D6-EA81-0FB5
