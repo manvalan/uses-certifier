@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 2D0B-705B-B926-DB75
+# uses-cert: stamp-file GOLD 91A5-E9DD-5354-C986
 """Application of the rules to the analysed elements."""
 import operator
 
@@ -11,7 +11,7 @@ OPERATORS = {
 }
 
 
-# uses-cert: stamp GOLD 40D3-1AE1-EF4B-0020
+# uses-cert: stamp GOLD 5521-1BCF-852C-61FB
 def evaluate(module, rules):
     """Compute the violations of every element of a source file."""
     file_wide = module.suppressions
@@ -24,7 +24,7 @@ def evaluate(module, rules):
         ]
 
 
-# uses-cert: stamp GOLD B9B7-3FA3-A37A-397D
+# uses-cert: stamp GOLD 2F30-17FD-DB60-5D42
 def _applies(rule, entity):
     """True when the rule concerns this element."""
     if not _measures(rule, entity):
@@ -34,7 +34,7 @@ def _applies(rule, entity):
     return rule.applies_to != "public" or entity.is_public
 
 
-# uses-cert: stamp GOLD 359D-05DC-53CF-DE6E
+# uses-cert: stamp GOLD CD7C-A8A5-A8D6-A03D
 def _measures(rule, entity):
     """True when the rule measures this kind of element. Signature rules
     do not measure a function whose signature is imposed from outside."""
@@ -43,13 +43,13 @@ def _measures(rule, entity):
     return not (rule.signature_rule and entity.external_signature)
 
 
-# uses-cert: stamp GOLD 7F62-2A61-5E13-9D38
+# uses-cert: stamp GOLD 3F0E-6DE9-93E7-07AC
 def _passes(rule, value):
     """True when the measured value meets the threshold."""
     return OPERATORS[rule.operator](value, rule.threshold)
 
 
-# uses-cert: stamp GOLD A9E3-4E8E-42DC-8ACC
+# uses-cert: stamp GOLD D5EB-CB38-8B48-08FF
 def _violation(rule, entity, suppressed):
     """Violation of the rule by the element."""
     return Violation(

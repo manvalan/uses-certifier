@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 89A0-8CB0-998B-4156
+# uses-cert: stamp-file GOLD 4205-B598-F4F0-DA44
 """Classes and structs of C++ source, read on the tree-sitter tree.
 
 Each class or struct with a body becomes a ClassInfo: its scoped name,
@@ -32,7 +32,7 @@ from ..constants import (
 from . import cppdocs, cppsyntax
 
 
-# uses-cert: stamp GOLD F207-EB8E-B6C0-A179
+# uses-cert: stamp GOLD B699-7BF9-9684-31BE
 @dataclass(frozen=True)
 class ClassInfo:
     """What the certifier measures of one class or struct definition.
@@ -53,7 +53,7 @@ class ClassInfo:
     has_docstring: bool
 
 
-# uses-cert: stamp GOLD DC49-6B24-B1DE-54E7
+# uses-cert: stamp GOLD 0116-4EAC-1534-ED0A
 def classes(root, source):
     """Every class or struct with a body under root, in source order.
 
@@ -64,14 +64,14 @@ def classes(root, source):
             for node in cppsyntax.walk(root) if _has_body(node)]
 
 
-# uses-cert: stamp GOLD F4CF-7FC0-B857-9B01
+# uses-cert: stamp GOLD 92F5-F03D-A8E8-2A6F
 def _has_body(node):
     """True for a class or struct specifier that defines a body."""
     return (node.type in (CPP_CLASS_NODE, CPP_STRUCT_NODE)
             and node.child_by_field_name(CPP_CLASS_BODY_FIELD) is not None)
 
 
-# uses-cert: stamp GOLD EAAF-9958-FF17-9179
+# uses-cert: stamp GOLD 4C3C-CBE2-316D-FE01
 def _class_info(node, source):
     """The ClassInfo of one class or struct node."""
     members = _members(node.child_by_field_name(CPP_CLASS_BODY_FIELD))
@@ -87,7 +87,7 @@ def _class_info(node, source):
     )
 
 
-# uses-cert: stamp GOLD 7F87-8468-1622-513E
+# uses-cert: stamp GOLD 36D9-51A6-3568-A975
 def _members(body):
     """The (outer, inner) pairs of the members of a class body.
 
@@ -98,7 +98,7 @@ def _members(body):
     return [(outer, inner) for outer, inner in pairs if _is_member(inner)]
 
 
-# uses-cert: stamp GOLD EC83-1005-983E-3AB3
+# uses-cert: stamp GOLD A2A3-DC1F-30BE-8516
 def _unwrap(node):
     """The declaration under a chain of template declarations."""
     while node.type == CPP_TEMPLATE_NODE:
@@ -106,7 +106,7 @@ def _unwrap(node):
     return node
 
 
-# uses-cert: stamp GOLD 566E-8DD0-8EDB-D59F
+# uses-cert: stamp GOLD 454E-D051-EEDC-35C0
 def _is_member(node):
     """True for a method definition, or a declaration of a method or of
     a data member."""
@@ -117,7 +117,7 @@ def _is_member(node):
     return _is_method(node) or _declarator_count(node) > 0
 
 
-# uses-cert: stamp GOLD 32D7-63F2-70CE-1435
+# uses-cert: stamp GOLD A8B5-FEFB-D339-9489
 def _is_method(node):
     """True for a method definition or a function declaration."""
     if node.type == CPP_FUNCTION_NODE:
@@ -126,7 +126,7 @@ def _is_method(node):
             and any(_wraps_function(child) for child in node.children))
 
 
-# uses-cert: stamp GOLD 28C2-B042-F2A2-CFBB
+# uses-cert: stamp GOLD 90D4-908F-16FA-26A5
 def _wraps_function(node):
     """True when a declarator is a function, directly or through the
     pointer and reference declarators that wrap it."""
@@ -137,13 +137,13 @@ def _wraps_function(node):
     return any(_wraps_function(child) for child in node.named_children)
 
 
-# uses-cert: stamp GOLD 7A76-DD98-707E-0512
+# uses-cert: stamp GOLD 1772-6B95-2665-5D4B
 def _declarator_count(node):
     """Number of declarators of a declaration: ``int a, b;`` has two."""
     return len(node.children_by_field_name(CPP_DECLARATOR_FIELD))
 
 
-# uses-cert: stamp GOLD E8A4-9D65-0F38-4F20
+# uses-cert: stamp GOLD 4B4A-DCCA-C629-58BD
 def _field_count(node):
     """Data members a member adds: none for a method or a static member."""
     if node.type not in CPP_MEMBER_DECLARATION_NODES:
@@ -153,7 +153,7 @@ def _field_count(node):
     return _declarator_count(node)
 
 
-# uses-cert: stamp GOLD AEC5-4EC7-D723-77C0
+# uses-cert: stamp GOLD 7602-EB9E-C2C2-C3EC
 def _is_static(node):
     """True when the declaration has the static storage class."""
     return any(child.type == CPP_STORAGE_CLASS_NODE
@@ -161,21 +161,21 @@ def _is_static(node):
                for child in node.children)
 
 
-# uses-cert: stamp GOLD 35BE-59E0-0E8A-5D0D
+# uses-cert: stamp GOLD D885-D728-9FE6-6CC5
 def _undocumented(members, source):
     """Number of public members with no doc comment above or beside them."""
     return sum(1 for outer, inner in members
                if _is_undocumented_public(outer, inner, source))
 
 
-# uses-cert: stamp GOLD B49C-EAB3-3057-BA44
+# uses-cert: stamp GOLD 051F-C7EB-8343-65BC
 def _is_undocumented_public(outer, inner, source):
     """True for a public member that has no doc comment."""
     return (cppdocs.is_public_declaration(outer)
             and not cppdocs.has_doc_before(inner, source))
 
 
-# uses-cert: stamp GOLD D40E-B674-2C5D-CD91
+# uses-cert: stamp GOLD FC9F-34DB-24E8-D21A
 def _holder(node):
     """The declaration that holds a class: a doc comment sits above it.
 
@@ -188,7 +188,7 @@ def _holder(node):
     return node
 
 
-# uses-cert: stamp GOLD 2636-6CF5-ECD4-5524
+# uses-cert: stamp GOLD 818C-05A0-1EDE-E719
 def _qualname(node):
     """The scoped name of a class: enclosing scopes, then its own name."""
     names = []
@@ -201,7 +201,7 @@ def _qualname(node):
     return CPP_SCOPE_SEPARATOR.join(reversed(names))
 
 
-# uses-cert: stamp GOLD 850F-8734-9C31-A6C4
+# uses-cert: stamp GOLD 3FC6-926A-67BB-A832
 def _scope_name(node):
     """The name of a namespace, class or struct; empty when it has none."""
     if node.type not in CPP_SCOPE_NODES:
@@ -210,7 +210,7 @@ def _scope_name(node):
     return "" if name is None else name.text.decode("utf-8")
 
 
-# uses-cert: stamp GOLD 642E-E27E-E966-B17E
+# uses-cert: stamp GOLD 3920-D9D0-27B3-4CE6
 def field_names(node, source):
     """Names of the data members of a class node, the ones field_count
     counts. The source is the bytes the tree was parsed from."""
@@ -219,7 +219,7 @@ def field_names(node, source):
                      for name in _member_names(inner, source))
 
 
-# uses-cert: stamp GOLD 9BF5-952F-4685-1A09
+# uses-cert: stamp GOLD EF66-5D84-F779-708B
 def enclosing_class(node):
     """The innermost class or struct with a body that holds node, or None."""
     scope = node.parent
@@ -228,7 +228,7 @@ def enclosing_class(node):
     return scope
 
 
-# uses-cert: stamp GOLD 160F-6685-71D8-F5F5
+# uses-cert: stamp GOLD 4BC7-B081-15C0-6E4A
 def _member_names(node, source):
     """Names declared by a member; none for a method or a static member."""
     if _field_count(node) == 0:
@@ -238,7 +238,7 @@ def _member_names(node, source):
             for declarator in declarators]
 
 
-# uses-cert: stamp GOLD 3D5B-E3A8-10CF-BC72
+# uses-cert: stamp GOLD 58A9-14FD-E50E-4C0A
 def _declarator_name(node, source):
     """The name a declarator declares, through the declarators around it."""
     if node.type in CPP_NAME_NODES:
@@ -247,7 +247,7 @@ def _declarator_name(node, source):
     return "" if inner is None else _declarator_name(inner, source)
 
 
-# uses-cert: stamp GOLD A8EE-8447-27B4-35C7
+# uses-cert: stamp GOLD 9575-E1D7-C41A-F328
 def _wrapped_declarator(node):
     """The declarator that a pointer, array or reference declarator wraps;
     None when there is none."""

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 413F-4EB6-7D52-837F
+# uses-cert: stamp-file GOLD AC97-3DE4-FF8A-023E
 """Swallowed errors of C++ functions, measured on the tree-sitter tree.
 
 A swallowed error is one of three things in the body of a function:
@@ -55,7 +55,7 @@ from . import cppclasses, cppmetrics, cppsyntax, espidf
 from .cppmetrics import own_nodes
 
 
-# uses-cert: stamp GOLD E599-C749-4B60-94FE
+# uses-cert: stamp GOLD 51D9-294F-CEBF-7711
 def swallowed_errors(function):
     """Number of swallowed errors in the body of a function definition node.
 
@@ -66,7 +66,7 @@ def swallowed_errors(function):
     return sum(1 for node in own_nodes(body) if _is_swallowed(node))
 
 
-# uses-cert: stamp GOLD 78BF-20CA-F79F-7D22
+# uses-cert: stamp GOLD 8608-845B-CE9C-83FF
 def _is_swallowed(node):
     """True for an empty catch clause or a statement that drops an error."""
     if node.type == CPP_CATCH_NODE:
@@ -76,7 +76,7 @@ def _is_swallowed(node):
     return False
 
 
-# uses-cert: stamp GOLD 0C33-AD35-D9C5-8075
+# uses-cert: stamp GOLD 08E8-F453-3519-D418
 def _is_empty_catch(node):
     """True when the block of a catch clause has no statement inside its
     braces. A comment alone, such as "nothing to do", does not make the
@@ -87,7 +87,7 @@ def _is_empty_catch(node):
                     for child in body.named_children))
 
 
-# uses-cert: stamp GOLD 3F9D-39F2-049C-7485
+# uses-cert: stamp GOLD A743-AC2C-A787-E7B7
 def _is_discarded_error(statement):
     """True when a statement is only an error call, or a void cast of one."""
     if statement.named_child_count != 1:
@@ -98,7 +98,7 @@ def _is_discarded_error(statement):
     return _is_error_call(expression)
 
 
-# uses-cert: stamp GOLD 78BD-EE03-1AA4-7A61
+# uses-cert: stamp GOLD B856-D178-A9FF-75F6
 def _void_cast_value(cast):
     """The value of a cast to void, or None when the cast is not to void."""
     type_node = cast.child_by_field_name(CPP_CAST_TYPE_FIELD)
@@ -107,7 +107,7 @@ def _void_cast_value(cast):
     return cast.child_by_field_name(CPP_CAST_VALUE_FIELD)
 
 
-# uses-cert: stamp GOLD 8EBB-1BAB-983F-C131
+# uses-cert: stamp GOLD 49DA-A13C-B2D5-D51F
 def _is_error_call(node):
     """True for a call of an ESP-IDF function that returns an error code."""
     if node is None or node.type != CPP_CALL_NODE:
@@ -120,7 +120,7 @@ def _is_error_call(node):
             and text not in espidf.void_functions())
 
 
-# uses-cert: stamp GOLD AA03-A966-3A5E-DC22
+# uses-cert: stamp GOLD F077-AB8A-5DCE-595A
 def mixes_command_and_query(function, fields):
     """True when a method changes one of its members and also returns a
     value a caller can use (AD-002).
@@ -132,7 +132,7 @@ def mixes_command_and_query(function, fields):
     return _returns_value(function) and _changes_members(function, fields)
 
 
-# uses-cert: stamp GOLD 1D37-25A2-68DB-1DE6
+# uses-cert: stamp GOLD E16C-6512-066A-8E2F
 def _returns_value(function):
     """True when the function has a return type that carries a value: not
     void, not a status, and not an assignment operator returning *this."""
@@ -142,7 +142,7 @@ def _returns_value(function):
     return not _is_self_returning_operator(function)
 
 
-# uses-cert: stamp GOLD BF4B-6ED7-13F0-E29A
+# uses-cert: stamp GOLD 0070-B73C-93E0-57A2
 def _is_status_type(text):
     """True for void, the ESP-IDF status types, std::expected<void, ...>
     and the names that end in Error or Status."""
@@ -152,7 +152,7 @@ def _is_status_type(text):
             or text.endswith(CPP_STATUS_SUFFIXES))
 
 
-# uses-cert: stamp GOLD D58B-5E2A-81D9-1754
+# uses-cert: stamp GOLD 447D-EBEB-8C0A-A407
 def _is_self_returning_operator(function):
     """True for operator= and the compound assignment operators that
     return *this by reference."""
@@ -162,7 +162,7 @@ def _is_self_returning_operator(function):
             and _returns_this(function))
 
 
-# uses-cert: stamp GOLD 835A-85E4-B324-62F4
+# uses-cert: stamp GOLD 98D1-E78B-B867-BCCD
 def _returns_this(function):
     """True when a return statement of the body returns *this."""
     body = function.child_by_field_name("body")
@@ -172,7 +172,7 @@ def _returns_this(function):
                for node in own_nodes(body))
 
 
-# uses-cert: stamp GOLD 0A62-4E9F-CE1E-6847
+# uses-cert: stamp GOLD 4307-24A1-66D6-2F5A
 def _changes_members(function, fields):
     """True when the body writes a member. A const method may write only
     its mutable members."""
@@ -182,7 +182,7 @@ def _changes_members(function, fields):
     return bool(written)
 
 
-# uses-cert: stamp GOLD 3E1C-7B42-F8A6-267E
+# uses-cert: stamp GOLD 1802-FDB4-C23F-935E
 def _written_members(function, fields):
     """Names of the members that the body of a function writes: this->x,
     or a bare field that no parameter or local hides."""
@@ -193,7 +193,7 @@ def _written_members(function, fields):
     return {name for name in names if name is not None}
 
 
-# uses-cert: stamp GOLD 59D0-F236-18BD-D1B0
+# uses-cert: stamp GOLD 63EE-845C-6672-F79A
 def _write_targets(body):
     """Target expressions of the assignments and increments of a body."""
     targets = []
@@ -205,7 +205,7 @@ def _write_targets(body):
     return targets
 
 
-# uses-cert: stamp GOLD 6AB4-7695-F98E-E892
+# uses-cert: stamp GOLD 0BA2-3EA8-5220-14C0
 def _member_name(target, shared):
     """Name of the member that a write target changes; None when the
     target is not a member."""
@@ -220,7 +220,7 @@ def _member_name(target, shared):
     return None
 
 
-# uses-cert: stamp GOLD B01D-20A1-C21E-A4A7
+# uses-cert: stamp GOLD E619-EE74-7ACA-9CCC
 def _is_this_field(node):
     """True for this->name."""
     if node.type != CPP_FIELD_EXPRESSION:
@@ -229,7 +229,7 @@ def _is_this_field(node):
     return argument is not None and argument.type == CPP_THIS_NODE
 
 
-# uses-cert: stamp GOLD 0860-E264-B973-F64C
+# uses-cert: stamp GOLD 163D-014F-C7AF-9D1D
 def _mutable_members(function):
     """Names of the mutable data members of the class that holds the
     function; none when the function is not defined inside its class."""
@@ -242,7 +242,7 @@ def _mutable_members(function):
                      for name in _field_identifiers(declaration))
 
 
-# uses-cert: stamp GOLD D597-02F4-F4C4-61E0
+# uses-cert: stamp GOLD BA2B-C5BF-97B7-649D
 def _is_mutable_declaration(node):
     """True for a member declaration with the mutable specifier."""
     return (node.type in CPP_MEMBER_DECLARATION_NODES
@@ -251,7 +251,7 @@ def _is_mutable_declaration(node):
                     for child in node.children))
 
 
-# uses-cert: stamp GOLD 2B60-8CD8-3099-ABDA
+# uses-cert: stamp GOLD 410A-E09B-44D4-8830
 def _field_identifiers(declaration):
     """Names of the field identifiers under a declaration."""
     return [node.text.decode("utf-8")
@@ -259,7 +259,7 @@ def _field_identifiers(declaration):
             if node.type == CPP_FIELD_IDENTIFIER_NODE]
 
 
-# uses-cert: stamp GOLD 05C3-3B76-C693-DB89
+# uses-cert: stamp GOLD FBCB-7C5E-BC1E-9720
 def commented_code_lines(root, source):
     """Number of comment lines that hold code (CC-012).
 
@@ -277,7 +277,7 @@ def commented_code_lines(root, source):
                if _is_code_text(text))
 
 
-# uses-cert: stamp GOLD A3EB-4A80-CD8A-56B7
+# uses-cert: stamp GOLD A260-E4D0-13A2-CBC4
 def _comment_lines(text):
     """The (content, candidate) pairs of a comment, one per line. A Doxygen
     comment is never a candidate, but its markers still count."""
@@ -285,7 +285,7 @@ def _comment_lines(text):
     return [(content, candidate) for content in _contents(text)]
 
 
-# uses-cert: stamp GOLD 60E0-E960-B502-EDF6
+# uses-cert: stamp GOLD 92C1-90E4-D215-54C5
 def _contents(text):
     """The text of each line of a comment, without its markers."""
     if text.startswith("//"):
@@ -295,7 +295,7 @@ def _contents(text):
             for line in inner.splitlines()]
 
 
-# uses-cert: stamp GOLD 7286-6A9B-67B4-FAD8
+# uses-cert: stamp GOLD FBDF-B3ED-721B-C262
 def _outside_code_blocks(lines):
     """The candidate contents outside the @code and fenced blocks. Marker
     lines themselves are dropped."""
@@ -308,14 +308,14 @@ def _outside_code_blocks(lines):
     return kept
 
 
-# uses-cert: stamp GOLD 23F2-07D4-0BA0-26CE
+# uses-cert: stamp GOLD 39FB-1EE9-07A7-E5EF
 def _is_marker(content):
     """True for a line that opens or closes a code example."""
     return any(marker in content for marker in (
         CPP_CODE_OPEN_MARKER, CPP_CODE_CLOSE_MARKER, CPP_CODE_FENCE))
 
 
-# uses-cert: stamp GOLD 4BE7-07BF-BA58-462E
+# uses-cert: stamp GOLD 129F-A52D-87E6-B098
 def _after_marker(inside, content):
     """Whether a code example is open after a marker line; a fence toggles
     it, @code opens it and @endcode closes it."""
@@ -326,7 +326,7 @@ def _after_marker(inside, content):
     return not inside
 
 
-# uses-cert: stamp GOLD 0214-B3DF-DC32-9C5A
+# uses-cert: stamp GOLD 2945-C57D-1DDD-B47A
 def _is_code_text(text):
     """True for a comment text that ends like a statement and parses."""
     if (not text.endswith(CPP_CODE_LINE_ENDINGS)

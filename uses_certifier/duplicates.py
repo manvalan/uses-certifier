@@ -1,9 +1,9 @@
-# uses-cert: stamp-file GOLD F6DB-CDA5-C775-000B
+# uses-cert: stamp-file GOLD A24A-C5E8-C4AE-A509
 """Detection of duplicated function bodies across the project (DRY)."""
 from collections import defaultdict
 
 
-# uses-cert: stamp GOLD 62AA-3CCF-77FE-C874
+# uses-cert: stamp GOLD C118-1C0E-1386-9F4C
 def mark(modules):
     """Set duplicate_count on every function: how many other functions in
     the project have the same body fingerprint."""

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 6D76-9285-F42E-9A7C
+# uses-cert: stamp-file GOLD 4CD6-0788-9678-E9FD
 """Helpers shared by the output formats."""
 from ..constants import BADGE_WIDTH
 
@@ -6,13 +6,13 @@ KIND_LABELS = {"module": "source files", "class": "classes",
                "function": "methods and functions"}
 
 
-# uses-cert: stamp GOLD 1EA8-4D6C-528F-181F
+# uses-cert: stamp GOLD 5ED4-C7C5-6F1C-07E1
 def badge(level):
     """Short text badge of the level."""
     return f"[{level.upper()}]".ljust(BADGE_WIDTH)
 
 
-# uses-cert: stamp GOLD A667-537E-92C2-6CEB
+# uses-cert: stamp GOLD D116-9B36-EB53-DA96
 def describe(violation):
     """One-line description of a violation."""
     text = (f"{violation.rule_id} {violation.title} "
@@ -21,19 +21,19 @@ def describe(violation):
     return text + (" [suppressed]" if violation.suppressed else "")
 
 
-# uses-cert: stamp GOLD 0AA6-01ED-688F-5ACD
+# uses-cert: stamp GOLD 506E-233D-FB8A-AF38
 def with_violations(entity):
     """Default filter: only elements with violations."""
     return bool(entity.violations)
 
 
-# uses-cert: stamp GOLD 4B48-B3F3-4583-B002
+# uses-cert: stamp GOLD D8DE-B7EF-35B9-4ADF
 def everything(entity):
     """Full filter: every element."""
     return entity is not None
 
 
-# uses-cert: stamp GOLD B076-9FBA-B14A-153A
+# uses-cert: stamp GOLD AB49-D42B-19EA-EBAD
 def summary_rows(cert):
     """(kind, level, count) rows sorted by kind and level."""
     counts = {}

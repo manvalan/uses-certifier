@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 7F54-A41E-52DD-CC4C
+# uses-cert: stamp-file GOLD 7A2A-D23C-1494-53C5
 """File names as lizard needs them.
 
 lizard chooses its reader by extension and does not know all the C++
@@ -11,7 +11,7 @@ import lizard
 from ..constants import CPP_READER_SUFFIX, CPP_SUFFIXES
 
 
-# uses-cert: stamp GOLD A97B-A20B-3D15-5B36
+# uses-cert: stamp GOLD 28A0-929A-174D-F5CA
 def reader_name(path):
     """The name that makes lizard pick the right reader for a file."""
     path = Path(path)
@@ -20,13 +20,13 @@ def reader_name(path):
     return str(path)
 
 
-# uses-cert: stamp GOLD A3E4-0898-6255-1483
+# uses-cert: stamp GOLD FCA0-E4E1-FE9E-51E2
 def reader_for(path):
     """The lizard reader of a file, or None when there is none."""
     return lizard.get_reader_for(reader_name(path))
 
 
-# uses-cert: stamp GOLD BED8-1285-8929-2B50
+# uses-cert: stamp GOLD D33D-C244-447E-FD93
 def functions_of(path, text):
     """The functions that lizard finds in the text of a file."""
     return lizard.analyze_file.analyze_source_code(
