@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 897B-4063-3A36-FB1B
+# uses-cert: stamp-file GOLD 086B-8219-52BE-A667
 """C++ syntax trees built with tree-sitter.
 
 This is the only module of the project that imports tree_sitter. The
@@ -25,7 +25,7 @@ ATTRIBUTE_PATTERN = re.compile(
 )
 
 
-# uses-cert: stamp GOLD 74FF-621E-38A3-50A1
+# uses-cert: stamp GOLD 711F-BC5D-CB37-1989
 @dataclass(frozen=True)
 class Syntax:
     """A parsed C++ source: its root node and its syntax errors.
@@ -38,7 +38,7 @@ class Syntax:
     errors: list[tuple[int, str]]
 
 
-# uses-cert: stamp GOLD 810E-753A-041C-C6D8
+# uses-cert: stamp GOLD 96C2-3687-0A11-C6B3
 def parse(text: str) -> Syntax:
     """Parse C++ source text and collect its syntax errors."""
     source = _blank_attribute_macros(text).encode("utf-8")
@@ -51,7 +51,7 @@ def parse(text: str) -> Syntax:
     return Syntax(root=root, errors=errors)
 
 
-# uses-cert: stamp GOLD 8ED8-00A1-8FD7-A0EB
+# uses-cert: stamp GOLD 22A4-7D28-FC4C-5E0C
 def _blank_attribute_macros(text: str) -> str:
     """Replace ESP-IDF attribute macros with spaces of the same length.
 
@@ -61,13 +61,13 @@ def _blank_attribute_macros(text: str) -> str:
     return ATTRIBUTE_PATTERN.sub(lambda match: " " * len(match.group()), text)
 
 
-# uses-cert: stamp GOLD E661-579E-CBF7-CB7D
+# uses-cert: stamp GOLD 8DD0-C1B1-AA29-ACFE
 def parse_error_count(text: str) -> int:
     """Return how many ERROR or MISSING nodes the C++ source contains."""
     return len(parse(text).errors)
 
 
-# uses-cert: stamp GOLD 9B14-231F-2CBB-70E7
+# uses-cert: stamp GOLD 6164-303D-A00E-333D
 def walk(node: Node) -> Iterator[Node]:
     """Yield the node and all its descendants, depth first, iteratively."""
     stack = [node]
@@ -77,13 +77,13 @@ def walk(node: Node) -> Iterator[Node]:
         stack.extend(reversed(current.children))
 
 
-# uses-cert: stamp GOLD 4409-2EC8-2E78-1743
+# uses-cert: stamp GOLD 43FF-CC0E-773D-17CB
 def node_text(node: Node, source_bytes: bytes) -> str:
     """Return the source text covered by a syntax node."""
     return source_bytes[node.start_byte:node.end_byte].decode("utf-8")
 
 
-# uses-cert: stamp GOLD 395B-11AA-C4DE-A1A0
+# uses-cert: stamp GOLD 5740-3DB1-0D56-CFF9
 def declaration_start_row(node: Node) -> int:
     """Line (from 1) where a class starts: the template declaring it, when
     there is one, otherwise the class itself."""
@@ -92,13 +92,13 @@ def declaration_start_row(node: Node) -> int:
     return node.start_point.row + 1
 
 
-# uses-cert: stamp GOLD 8211-5612-8DC4-2457
+# uses-cert: stamp GOLD 46A9-CED3-3316-18BA
 def _is_error(node: Node) -> bool:
     """Tell whether a node is a parse error or a missing token."""
     return node.type == ERROR_NODE_TYPE or node.is_missing
 
 
-# uses-cert: stamp GOLD 98AA-9E28-1F15-6A35
+# uses-cert: stamp GOLD 4665-FBAA-5F64-C9EC
 def _describe(node: Node, source: bytes) -> str:
     """Return a short label for an error node."""
     if node.is_missing:

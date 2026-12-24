@@ -1,11 +1,11 @@
-# uses-cert: stamp-file GOLD E027-B626-2810-E523
+# uses-cert: stamp-file GOLD C7E6-5248-DFCB-B73B
 """Readable terminal report."""
 from .. import signatures
 from .common import KIND_LABELS, badge, describe, summary_rows, \
     with_violations
 
 
-# uses-cert: stamp GOLD 553B-B26D-5276-90E5
+# uses-cert: stamp GOLD 795C-87F6-7605-2795
 def render(cert, select=with_violations):
     """Report text for the terminal."""
     out = [f"Certification of {cert.root}",
@@ -20,7 +20,7 @@ def render(cert, select=with_violations):
     return "\n".join(out) + "\n"
 
 
-# uses-cert: stamp GOLD 0C59-7312-66CF-25D6
+# uses-cert: stamp GOLD D98E-CA97-8263-FC41
 def _module_lines(module, select):
     """Lines of a source file and of its elements worth showing."""
     out = [f"{badge(module.level)} {module.qualname} "
@@ -32,7 +32,7 @@ def _module_lines(module, select):
     return out
 
 
-# uses-cert: stamp GOLD E87A-EE3E-2621-3FD2
+# uses-cert: stamp GOLD 9268-733A-D9C7-1DE5
 def _entity_lines(entity):
     """Lines of an element with its violations."""
     head = (f"    {badge(entity.level)} {entity.kind} {entity.qualname} "
@@ -40,7 +40,7 @@ def _entity_lines(entity):
     return [head] + [f"        - {describe(v)}" for v in entity.violations]
 
 
-# uses-cert: stamp GOLD 67E7-5E8C-5B2B-664D
+# uses-cert: stamp GOLD 7E45-D468-3F6C-74AE
 def external_signatures(cert):
     """Functions with an imposed signature, exempt from signature rules."""
     found = signatures.declared(cert.entities())
@@ -51,7 +51,7 @@ def external_signatures(cert):
         f"{e['framework']}" for e in found]
 
 
-# uses-cert: stamp GOLD E48C-4596-DC30-2B8A
+# uses-cert: stamp GOLD 977D-7EC5-0415-CD4F
 def summary(cert):
     """Summary by kind and level, with the project level."""
     out = ["Summary:"]

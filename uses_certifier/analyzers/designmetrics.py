@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 77F6-4B09-0DED-7290
+# uses-cert: stamp-file GOLD 2EE2-4503-7B48-96A5
 """Design metrics of Python functions: practices of Code That Fits in
 Your Head that a syntax tree can see.
 
@@ -36,7 +36,7 @@ from .apimetrics import WORD, own_nodes
 SELF_NAMES = ("self", "cls")
 
 
-# uses-cert: stamp GOLD 99C7-0AEB-E335-5E3F
+# uses-cert: stamp GOLD 7941-D095-D9F1-0861
 def design_metrics(node, is_method, lines):
     """Design metrics of a function; lines are those of the source."""
     own = list(own_nodes(node))
@@ -47,7 +47,7 @@ def design_metrics(node, is_method, lines):
     }
 
 
-# uses-cert: stamp GOLD 404A-DAE0-7B01-D15C
+# uses-cert: stamp GOLD 0E6B-DF32-FBB9-BC29
 def test_metrics(node, lines, relpath):
     """Arrange Act Assert metric of a test function in a test file; an
     empty dict for any other function."""
@@ -56,7 +56,7 @@ def test_metrics(node, lines, relpath):
     return {"test_phase_count": phase_count(node, lines)}
 
 
-# uses-cert: stamp GOLD 7682-1539-F888-CCA8
+# uses-cert: stamp GOLD 16D9-642B-4BEF-171F
 def is_test_file(relpath):
     """True for test_*.py, *_test.py and files under a tests folder."""
     parts = PurePosixPath(relpath).parts
@@ -66,7 +66,7 @@ def is_test_file(relpath):
             or any(part in TEST_FOLDERS for part in parts[:-1]))
 
 
-# uses-cert: stamp GOLD 9AF6-287B-D222-588B
+# uses-cert: stamp GOLD 18D1-959E-E74A-0A18
 def _nondeterministic_queries(node, own):
     """Non-deterministic calls of a function that returns a value."""
     if _is_adapter(node) or not any(_returns_value(n) for n in own):
@@ -75,7 +75,7 @@ def _nondeterministic_queries(node, own):
                if isinstance(n, ast.Call) and is_nondeterministic(n.func))
 
 
-# uses-cert: stamp GOLD C89B-88CE-19C3-55EF
+# uses-cert: stamp GOLD 15CC-8FCD-A4FB-1B65
 def _is_adapter(node):
     """True when the body, docstring aside, is one return statement."""
     body = node.body
@@ -84,7 +84,7 @@ def _is_adapter(node):
     return len(body) == 1 and isinstance(body[0], ast.Return)
 
 
-# uses-cert: stamp GOLD D2BB-8FAB-3513-8872
+# uses-cert: stamp GOLD E84B-E6F9-AFF9-02B3
 def is_nondeterministic(func):
     """True when the called expression reads a clock, a random source or
     the user (time.time, datetime.now, random.choice, uuid4, input)."""
@@ -95,7 +95,7 @@ def is_nondeterministic(func):
             or names[0] in NONDETERMINISTIC_MODULES)
 
 
-# uses-cert: stamp GOLD 0CBA-2F25-7845-B6DC
+# uses-cert: stamp GOLD 696C-61C0-E46D-6110
 def _dotted(func):
     """Names of a dotted call target (['datetime', 'now']), or [] for
     any other expression."""
@@ -106,7 +106,7 @@ def _dotted(func):
     return [func.id] + names if isinstance(func, ast.Name) else []
 
 
-# uses-cert: stamp GOLD 000D-EBFF-62D8-14F3
+# uses-cert: stamp GOLD 5A76-651C-E48E-B47F
 def _returns_value(node):
     """True for a return statement with a value other than None."""
     return (isinstance(node, ast.Return) and node.value is not None
@@ -114,7 +114,7 @@ def _returns_value(node):
                      and node.value.value is None))
 
 
-# uses-cert: stamp GOLD CD76-12FA-EB2C-45E4
+# uses-cert: stamp GOLD 1EBE-F012-1AD2-2BF3
 def _answers_with_bool(node, own):
     """True for a function named as a validator that answers with a
     bool."""
@@ -126,14 +126,14 @@ def _answers_with_bool(node, own):
     return bool(values) and all(_is_boolean(v) for v in values)
 
 
-# uses-cert: stamp GOLD 4169-CD1F-0D9D-4135
+# uses-cert: stamp GOLD 82A5-B297-AFFA-0203
 def names_a_check(name):
     """True when one of the words of a name says validation."""
     words = {word.lower() for word in WORD.findall(name)}
     return bool(words & VALIDATOR_WORDS)
 
 
-# uses-cert: stamp GOLD C18B-78C7-B96F-1997
+# uses-cert: stamp GOLD CE0F-7807-E247-DD80
 def _annotation_name(annotation):
     """Name of a simple return annotation (bool), or ''."""
     if isinstance(annotation, ast.Name):
@@ -143,7 +143,7 @@ def _annotation_name(annotation):
     return ""
 
 
-# uses-cert: stamp GOLD 7796-024A-62F6-35D7
+# uses-cert: stamp GOLD 5220-7AFF-B9AC-32B1
 def _is_boolean(value):
     """True for an expression that can only be a bool."""
     if isinstance(value, ast.Constant):
@@ -157,7 +157,7 @@ def _is_boolean(value):
     return isinstance(value, ast.Compare)
 
 
-# uses-cert: stamp GOLD E172-6BB8-46FA-FF32
+# uses-cert: stamp GOLD E61F-9416-7AAA-1F87
 def _envies(node, own):
     """True when one parameter's features outnumber those of self and
     reach FEATURE_ENVY_MIN_FEATURES."""
@@ -171,7 +171,7 @@ def _envies(node, own):
     return envied >= FEATURE_ENVY_MIN_FEATURES and envied > mine
 
 
-# uses-cert: stamp GOLD 244D-41B4-CD6F-140C
+# uses-cert: stamp GOLD F3E8-0524-8770-9AEB
 def _features(own, names):
     """Distinct attributes used on each of the names (param.attr)."""
     found = {}
@@ -183,7 +183,7 @@ def _features(own, names):
     return found
 
 
-# uses-cert: stamp GOLD 5542-0D44-4428-362A
+# uses-cert: stamp GOLD EE49-ABFF-1EB6-43A0
 def phase_count(node, lines):
     """Blocks of the body of a test separated by blank lines; blank lines
     inside strings do not separate."""
@@ -194,7 +194,7 @@ def phase_count(node, lines):
     return len([n for n in blanks if n - 1 not in blanks]) + 1
 
 
-# uses-cert: stamp GOLD C41C-3322-794D-7ECE
+# uses-cert: stamp GOLD 28D7-3842-F6B4-AB6F
 def _first_code_line(node):
     """First line of the body after the docstring."""
     body = node.body
@@ -203,7 +203,7 @@ def _first_code_line(node):
     return body[0].lineno
 
 
-# uses-cert: stamp GOLD 844D-4982-184D-BA2A
+# uses-cert: stamp GOLD EF2F-F415-505C-0B2A
 def _string_lines(node):
     """Line numbers inside multi-line string constants of a function."""
     return {line for child in ast.walk(node)

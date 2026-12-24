@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD CE85-CF19-A933-7DE6
+# uses-cert: stamp-file GOLD A144-6CB7-AF5F-2A02
 """USES certifier: stamps methods, classes and source files using YAML
 rules."""
 

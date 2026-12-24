@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 2607-CB6E-8177-E077
+# uses-cert: stamp-file GOLD DF40-A9F8-DB31-E08C
 """Grace periods of stricter or new rules (the `transition` of a rule).
 
 A rule of uses-rules may carry a transition decided by a person:
@@ -26,12 +26,12 @@ from .certificate import read, walk
 from .comparison import passes
 
 
-# uses-cert: stamp GOLD 0677-2F34-989A-A81A
+# uses-cert: stamp GOLD 691E-E739-34AC-A630
 class TransitionError(ValueError):
     """A transition that cannot be read."""
 
 
-# uses-cert: stamp GOLD E358-8194-B19E-DB48
+# uses-cert: stamp GOLD 1BEE-0034-B25C-08A3
 @dataclass(frozen=True)
 class Transition:
     """Grace period of a rule that became stricter or is new."""
@@ -40,7 +40,7 @@ class Transition:
     previous_threshold: Optional[Any] = None
     decided_by: str = ""
 
-    # uses-cert: stamp GOLD 5DE4-1E33-F7F3-6533
+    # uses-cert: stamp GOLD 97C5-C131-4DD0-0206
     @classmethod
     def parse(cls, raw, rule_id):
         """Transition of a rule from its YAML mapping; TransitionError
@@ -52,20 +52,20 @@ class Transition:
                    raw.get("previous_threshold"),
                    str(raw.get("decided_by") or ""))
 
-    # uses-cert: stamp GOLD 1A0F-08C0-4D13-1934
+    # uses-cert: stamp GOLD 1B9A-B8AA-A2FB-D929
     def as_yaml(self):
         """The fields as written in the ruleset, for the rules digest."""
         return {"until": self.until.isoformat(),
                 "previous_threshold": self.previous_threshold,
                 "decided_by": self.decided_by}
 
-    # uses-cert: stamp GOLD AF28-D05C-314D-D1C6
+    # uses-cert: stamp GOLD 419F-93B1-A46C-1D43
     def is_open(self, today):
         """True before 00:00 UTC of the day the grace period ends."""
         return today < self.until
 
 
-# uses-cert: stamp GOLD A50A-20CC-6B5C-98BC
+# uses-cert: stamp GOLD ED6D-F0CB-10EA-711B
 def _date(value, rule_id):
     """A date from YAML (a date or a YYYY-MM-DD string)."""
     if isinstance(value, date):
@@ -77,22 +77,22 @@ def _date(value, rule_id):
                               f"a date (YYYY-MM-DD), not {value!r}") from exc
 
 
-# uses-cert: stamp GOLD 5933-E506-57A0-0106
+# uses-cert: stamp GOLD EAD7-E003-B26A-441D
 def today_utc():
     """The current date in UTC, the time zone of every grace period."""
     return datetime.now(timezone.utc).date()
 
 
-# uses-cert: stamp GOLD F236-263F-66AF-5CBD
+# uses-cert: stamp GOLD F390-3D13-8CC9-8A16
 class Grace:
     """Which elements keep, for now, the level of the previous rules."""
 
-    # uses-cert: stamp GOLD DB5B-C5A6-0253-EB49
+    # uses-cert: stamp GOLD CE25-319A-F018-4085
     def __init__(self, previous, today):
         self.unchanged_best = _best_fingerprints(previous)
         self.today = today
 
-    # uses-cert: stamp GOLD E9DD-2160-40D1-4030
+    # uses-cert: stamp GOLD F0ED-D7C9-3EDF-C38F
     def deadline(self, rule, entity):
         """The date by which the element must meet the rule, or None when
         the rule applies to it now."""
@@ -108,7 +108,7 @@ class Grace:
             return None
         return transition.until
 
-    # uses-cert: stamp GOLD 828E-C651-5E98-A943
+    # uses-cert: stamp GOLD 7995-8DAD-658A-9526
     def _was_best(self, entity):
         """True when the element had the best level in the previous
         certificate and its code has not changed since."""
@@ -116,7 +116,7 @@ class Grace:
         return self.unchanged_best.get(key) == entity.source_hash
 
 
-# uses-cert: stamp GOLD 1453-80C3-9513-27E5
+# uses-cert: stamp GOLD E15A-7E62-442E-3C15
 def _best_fingerprints(previous):
     """Fingerprint of every element at the best level of a certificate,
     by (path, kind, name)."""
@@ -131,7 +131,7 @@ def _best_fingerprints(previous):
 NO_GRACE = Grace(None, date.min)
 
 
-# uses-cert: stamp GOLD 3B5F-B2FA-A0B3-AE4A
+# uses-cert: stamp GOLD 589A-2614-F3D1-D1A1
 def load(path, today):
     """Grace given by the project's certificate at path on today: none
     when there is no certificate yet."""
@@ -140,7 +140,7 @@ def load(path, today):
     return Grace(read(path), today)
 
 
-# uses-cert: stamp GOLD E6EA-15D3-9C25-4880
+# uses-cert: stamp GOLD 6762-A090-2961-163E
 def report(result, data, today):
     """Note the open grace periods of a certificate and record the
     expired ones as problems of the build check."""

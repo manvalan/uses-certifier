@@ -12,7 +12,7 @@
       "clean-code",
       "ctfiyh"
     ],
-    "digest": "5f7b448f6624f86864976892a4943e9565c9a83cdf7c02b7f74b460383345dc7"
+    "digest": "8429daff2e79f73975ce8deb3a82bacc22deaf7bfe08b346bd5a85dcd969c553"
   },
   "levels": [
     "gold",
@@ -55,7 +55,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CE85-CF19-A933-7DE6",
+      "stamp": "A144-6CB7-AF5F-2A02",
       "children": []
     },
     {
@@ -80,7 +80,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "86BD-F9EC-1B8B-52FE",
+      "stamp": "303E-3776-773E-D754",
       "children": []
     },
     {
@@ -105,7 +105,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F509-BF1D-26B2-663B",
+      "stamp": "A275-78EE-069E-44BE",
       "children": [
         {
           "kind": "function",
@@ -142,7 +142,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1908-82D2-76D1-E8DD",
+          "stamp": "E827-599E-9BA3-4080",
           "children": []
         },
         {
@@ -180,7 +180,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "10A9-52BE-AFE4-81FA",
+          "stamp": "55DE-7760-F676-196C",
           "children": []
         }
       ]
@@ -207,7 +207,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A6A1-0D9C-EA88-DAA2",
+      "stamp": "7487-7CED-0E51-2F8D",
       "children": [
         {
           "kind": "function",
@@ -244,7 +244,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C043-F48C-BF04-3169",
+          "stamp": "0959-D611-AC83-6408",
           "children": []
         },
         {
@@ -282,7 +282,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B751-1F94-5C6B-19B6",
+          "stamp": "E0E1-8AD8-310A-197A",
           "children": []
         },
         {
@@ -320,7 +320,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7D07-982F-D772-E844",
+          "stamp": "35FB-6A5C-C384-DBF8",
           "children": []
         },
         {
@@ -358,7 +358,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9D18-C42D-6AED-C45F",
+          "stamp": "8B60-E2C9-62DA-6ABD",
           "children": []
         },
         {
@@ -396,7 +396,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C91A-6711-F364-7EA7",
+          "stamp": "EC7C-68EF-54EF-5A6D",
           "children": []
         },
         {
@@ -434,7 +434,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AC15-77E0-3ED0-45B8",
+          "stamp": "FE03-83A5-7151-933F",
           "children": []
         },
         {
@@ -472,7 +472,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7C5E-909B-2C1C-AD01",
+          "stamp": "A468-D7D9-9258-5FD6",
           "children": []
         },
         {
@@ -510,7 +510,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8622-CF66-0878-5AF7",
+          "stamp": "9475-6E80-EC62-142B",
           "children": []
         },
         {
@@ -548,7 +548,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F91B-E99B-C4B8-4FE3",
+          "stamp": "C745-4D9C-E270-388C",
           "children": []
         },
         {
@@ -586,7 +586,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "88C9-A0F6-683E-0BC3",
+          "stamp": "9C5A-C867-17DF-CE8F",
           "children": []
         }
       ]
@@ -613,7 +613,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BBE5-2264-AAEC-73A5",
+      "stamp": "3DCF-9055-9D56-1B4A",
       "children": [
         {
           "kind": "function",
@@ -650,7 +650,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "51D9-294F-CEBF-7711",
+          "stamp": "9E17-5A46-8D29-CA46",
           "children": []
         },
         {
@@ -688,7 +688,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8608-845B-CE9C-83FF",
+          "stamp": "D260-DAF9-9FF6-248E",
           "children": []
         },
         {
@@ -726,7 +726,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "08E8-F453-3519-D418",
+          "stamp": "DEAA-039D-D0BE-09E5",
           "children": []
         },
         {
@@ -764,7 +764,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A743-AC2C-A787-E7B7",
+          "stamp": "28F7-065B-C33F-2519",
           "children": []
         },
         {
@@ -802,7 +802,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B856-D178-A9FF-75F6",
+          "stamp": "6901-D547-128F-A71D",
           "children": []
         },
         {
@@ -840,7 +840,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "49DA-A13C-B2D5-D51F",
+          "stamp": "F4FA-9DBA-4C12-3C90",
           "children": []
         },
         {
@@ -878,7 +878,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2CF4-FB43-D880-A856",
+          "stamp": "DE47-777C-8B9C-F085",
           "children": []
         },
         {
@@ -916,7 +916,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "49E1-3C98-3092-1D7E",
+          "stamp": "053F-9801-459A-E6B4",
           "children": []
         },
         {
@@ -954,7 +954,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0070-B73C-93E0-57A2",
+          "stamp": "6637-1CB2-9014-2FBE",
           "children": []
         },
         {
@@ -992,7 +992,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "447D-EBEB-8C0A-A407",
+          "stamp": "8049-6A09-C315-D14C",
           "children": []
         },
         {
@@ -1030,7 +1030,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "98D1-E78B-B867-BCCD",
+          "stamp": "73EE-63D5-E996-304F",
           "children": []
         },
         {
@@ -1068,7 +1068,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4307-24A1-66D6-2F5A",
+          "stamp": "0141-28B1-15CD-46F4",
           "children": []
         },
         {
@@ -1106,7 +1106,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1802-FDB4-C23F-935E",
+          "stamp": "F966-37BC-652E-67A0",
           "children": []
         },
         {
@@ -1144,7 +1144,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "63EE-845C-6672-F79A",
+          "stamp": "BCB1-506A-DCD4-4387",
           "children": []
         },
         {
@@ -1182,7 +1182,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0BA2-3EA8-5220-14C0",
+          "stamp": "0B32-3A0B-1AB7-28AE",
           "children": []
         },
         {
@@ -1220,7 +1220,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E619-EE74-7ACA-9CCC",
+          "stamp": "153F-4878-A43C-D4C4",
           "children": []
         },
         {
@@ -1258,7 +1258,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "163D-014F-C7AF-9D1D",
+          "stamp": "B8CA-4C46-E9FD-E052",
           "children": []
         },
         {
@@ -1296,7 +1296,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BA2B-C5BF-97B7-649D",
+          "stamp": "353A-3D67-BC87-B9E0",
           "children": []
         },
         {
@@ -1334,7 +1334,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "410A-E09B-44D4-8830",
+          "stamp": "9524-A7EC-2EBB-CB29",
           "children": []
         },
         {
@@ -1372,7 +1372,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FBCB-7C5E-BC1E-9720",
+          "stamp": "783A-93E8-8FB9-AF58",
           "children": []
         },
         {
@@ -1410,7 +1410,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A260-E4D0-13A2-CBC4",
+          "stamp": "45EA-7C93-CDC5-FC5E",
           "children": []
         },
         {
@@ -1448,7 +1448,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "92C1-90E4-D215-54C5",
+          "stamp": "417E-7FD5-08C6-DE22",
           "children": []
         },
         {
@@ -1486,7 +1486,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FBDF-B3ED-721B-C262",
+          "stamp": "337A-1FAA-4779-29CA",
           "children": []
         },
         {
@@ -1524,7 +1524,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "39FB-1EE9-07A7-E5EF",
+          "stamp": "D210-0D88-630C-EE2F",
           "children": []
         },
         {
@@ -1562,7 +1562,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "129F-A52D-87E6-B098",
+          "stamp": "E84F-84ED-6F5E-DE8E",
           "children": []
         },
         {
@@ -1600,7 +1600,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2945-C57D-1DDD-B47A",
+          "stamp": "F26C-00BD-FCA2-DBE5",
           "children": []
         }
       ]
@@ -1627,7 +1627,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4205-B598-F4F0-DA44",
+      "stamp": "9D71-A296-D7AE-F12A",
       "children": [
         {
           "kind": "class",
@@ -1650,7 +1650,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B699-7BF9-9684-31BE",
+          "stamp": "04FC-FE12-EABB-F2DC",
           "children": []
         },
         {
@@ -1688,7 +1688,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0116-4EAC-1534-ED0A",
+          "stamp": "5575-3E67-D343-66CC",
           "children": []
         },
         {
@@ -1726,7 +1726,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "92F5-F03D-A8E8-2A6F",
+          "stamp": "2AE4-359E-690C-5693",
           "children": []
         },
         {
@@ -1764,7 +1764,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4C3C-CBE2-316D-FE01",
+          "stamp": "9883-B8BC-08AC-A69B",
           "children": []
         },
         {
@@ -1802,7 +1802,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "36D9-51A6-3568-A975",
+          "stamp": "5F67-8389-994B-E0FA",
           "children": []
         },
         {
@@ -1840,7 +1840,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A2A3-DC1F-30BE-8516",
+          "stamp": "725F-F57E-1EF8-44F5",
           "children": []
         },
         {
@@ -1878,7 +1878,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "454E-D051-EEDC-35C0",
+          "stamp": "2BD3-1E6B-7322-BCC8",
           "children": []
         },
         {
@@ -1916,7 +1916,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A8B5-FEFB-D339-9489",
+          "stamp": "1CC3-8F0E-50F0-3D63",
           "children": []
         },
         {
@@ -1954,7 +1954,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "90D4-908F-16FA-26A5",
+          "stamp": "F7D7-9DD8-816A-8F7A",
           "children": []
         },
         {
@@ -1992,7 +1992,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1772-6B95-2665-5D4B",
+          "stamp": "81CF-6955-EEF9-8A98",
           "children": []
         },
         {
@@ -2030,7 +2030,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4B4A-DCCA-C629-58BD",
+          "stamp": "5C32-F2DC-3A14-7412",
           "children": []
         },
         {
@@ -2068,7 +2068,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7602-EB9E-C2C2-C3EC",
+          "stamp": "EB39-670E-3ADF-1744",
           "children": []
         },
         {
@@ -2106,7 +2106,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D885-D728-9FE6-6CC5",
+          "stamp": "672A-6FA5-3DB6-975A",
           "children": []
         },
         {
@@ -2144,7 +2144,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "051F-C7EB-8343-65BC",
+          "stamp": "E0CD-5954-7563-15DD",
           "children": []
         },
         {
@@ -2182,7 +2182,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FC9F-34DB-24E8-D21A",
+          "stamp": "9678-AD9E-7776-1816",
           "children": []
         },
         {
@@ -2220,7 +2220,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "818C-05A0-1EDE-E719",
+          "stamp": "5E84-4CB2-5040-8491",
           "children": []
         },
         {
@@ -2258,7 +2258,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3FC6-926A-67BB-A832",
+          "stamp": "AA21-00EF-1887-D624",
           "children": []
         },
         {
@@ -2296,7 +2296,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3920-D9D0-27B3-4CE6",
+          "stamp": "F846-1363-DA94-8507",
           "children": []
         },
         {
@@ -2334,7 +2334,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EF66-5D84-F779-708B",
+          "stamp": "95DA-405F-795B-5EDC",
           "children": []
         },
         {
@@ -2372,7 +2372,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4BC7-B081-15C0-6E4A",
+          "stamp": "6D29-00FC-6469-B10B",
           "children": []
         },
         {
@@ -2410,7 +2410,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "58A9-14FD-E50E-4C0A",
+          "stamp": "850D-0E4A-0F6D-35D2",
           "children": []
         },
         {
@@ -2448,7 +2448,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9575-E1D7-C41A-F328",
+          "stamp": "C30A-6A2F-6243-0B7A",
           "children": []
         }
       ]
@@ -2475,7 +2475,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2B09-ECAA-FC97-6E6D",
+      "stamp": "082A-A4DF-34C9-112A",
       "children": [
         {
           "kind": "function",
@@ -2512,7 +2512,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "80E5-F2F5-EFB6-DF15",
+          "stamp": "8C8C-CC7C-17A8-4D9E",
           "children": []
         },
         {
@@ -2550,7 +2550,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3071-34FE-0837-E491",
+          "stamp": "D192-DEE5-728E-EA86",
           "children": []
         },
         {
@@ -2588,7 +2588,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F0AE-23B9-E107-6F5A",
+          "stamp": "6DA7-C388-563D-F6EE",
           "children": []
         },
         {
@@ -2626,7 +2626,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5595-20A1-725A-488F",
+          "stamp": "2D06-0149-6666-5D1C",
           "children": []
         },
         {
@@ -2664,7 +2664,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E8F6-E6C1-2640-BE89",
+          "stamp": "E0B2-DDF5-67C8-EEC7",
           "children": []
         }
       ]
@@ -2691,7 +2691,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D5D3-68DC-EFF4-C71D",
+      "stamp": "2E58-91E1-566D-5AF5",
       "children": [
         {
           "kind": "function",
@@ -2728,7 +2728,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3CC7-E18E-8A67-34F0",
+          "stamp": "0CFA-1450-BF25-888D",
           "children": []
         },
         {
@@ -2766,7 +2766,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7072-2D07-180E-5949",
+          "stamp": "C200-97C4-A155-A58C",
           "children": []
         },
         {
@@ -2804,7 +2804,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7606-8191-8107-43E0",
+          "stamp": "0680-FBF7-4101-47EA",
           "children": []
         },
         {
@@ -2842,7 +2842,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D77F-9599-4356-CA40",
+          "stamp": "F0B9-C5EA-F529-23CD",
           "children": []
         },
         {
@@ -2880,7 +2880,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "56B3-4B35-7DE6-6961",
+          "stamp": "17C0-2791-5089-935B",
           "children": []
         },
         {
@@ -2918,7 +2918,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AE58-5B63-7D76-22F4",
+          "stamp": "012C-6481-E939-804D",
           "children": []
         },
         {
@@ -2956,7 +2956,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8D19-D9FF-C0D9-0CDB",
+          "stamp": "A6C9-39B5-B503-D829",
           "children": []
         },
         {
@@ -2994,7 +2994,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5B3A-D843-FF5F-E114",
+          "stamp": "B7F5-DDBA-9B07-7CC4",
           "children": []
         },
         {
@@ -3032,7 +3032,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D5DB-E039-EDBF-01BC",
+          "stamp": "6CFE-EF13-EEFF-6AE2",
           "children": []
         },
         {
@@ -3070,7 +3070,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D7FA-F9CB-B5C9-37D7",
+          "stamp": "9042-D255-14A4-BB81",
           "children": []
         },
         {
@@ -3108,7 +3108,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D8A3-0DDE-35DC-F544",
+          "stamp": "472E-0E0A-C48C-20BF",
           "children": []
         },
         {
@@ -3146,7 +3146,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F411-1336-352E-8BCE",
+          "stamp": "D706-3664-1FAB-6FD4",
           "children": []
         },
         {
@@ -3184,7 +3184,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7717-43CE-350E-231A",
+          "stamp": "0416-A1D6-AC16-352D",
           "children": []
         },
         {
@@ -3222,7 +3222,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D96F-2284-8802-B655",
+          "stamp": "CA9A-1D81-8D70-4D20",
           "children": []
         },
         {
@@ -3260,7 +3260,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0A0D-DAC8-A404-2A61",
+          "stamp": "DB3E-BD2C-F94C-BBF4",
           "children": []
         }
       ]
@@ -3287,7 +3287,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "29E4-987E-09C9-2288",
+      "stamp": "F144-F9FD-7883-3AFE",
       "children": [
         {
           "kind": "function",
@@ -3324,7 +3324,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EC02-923C-5F31-92F4",
+          "stamp": "2E09-6B83-DA9A-22DA",
           "children": []
         },
         {
@@ -3362,7 +3362,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "728F-30C8-3394-C259",
+          "stamp": "9900-2B09-AE5C-A0BE",
           "children": []
         },
         {
@@ -3400,7 +3400,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9FB1-1FF1-C3DB-0EC3",
+          "stamp": "D797-C89D-9463-F21D",
           "children": []
         },
         {
@@ -3438,7 +3438,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1E57-D950-49BA-B141",
+          "stamp": "41A3-65F2-24AC-5D5F",
           "children": []
         },
         {
@@ -3476,7 +3476,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1830-2531-C67A-1D5B",
+          "stamp": "8500-1941-5BFA-E26A",
           "children": []
         },
         {
@@ -3514,7 +3514,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "ECE0-8A38-F1C7-D67F",
+          "stamp": "3EE2-DA00-29CB-1203",
           "children": []
         },
         {
@@ -3552,7 +3552,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "64A6-E512-06E9-9A3C",
+          "stamp": "7B1E-1306-174D-D3C5",
           "children": []
         },
         {
@@ -3590,7 +3590,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0F5C-9A63-E958-0A2C",
+          "stamp": "8D35-E419-73A2-170E",
           "children": []
         },
         {
@@ -3628,7 +3628,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "25F9-7B39-82B1-B86C",
+          "stamp": "4236-91C9-51AE-7BBB",
           "children": []
         },
         {
@@ -3666,7 +3666,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "399D-0722-4F52-02D5",
+          "stamp": "CCF0-6E6A-166F-0782",
           "children": []
         },
         {
@@ -3704,7 +3704,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BD5A-ED5B-1A7E-3A59",
+          "stamp": "BF85-945A-6470-EFF3",
           "children": []
         },
         {
@@ -3742,7 +3742,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2996-E9E8-A759-1371",
+          "stamp": "07ED-9C14-3926-FA85",
           "children": []
         },
         {
@@ -3780,7 +3780,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "645C-52AA-AC7A-F208",
+          "stamp": "78FE-74C2-AEF5-1990",
           "children": []
         },
         {
@@ -3818,7 +3818,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6E29-F28E-9758-BD1D",
+          "stamp": "75C5-A36A-AA5B-34CF",
           "children": []
         },
         {
@@ -3856,7 +3856,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5D30-35FF-04CC-A827",
+          "stamp": "BFB9-B02E-7D5F-3C00",
           "children": []
         },
         {
@@ -3894,7 +3894,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9F7A-4A2A-694D-7CCE",
+          "stamp": "367E-448F-4F04-DC74",
           "children": []
         },
         {
@@ -3932,7 +3932,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CEE3-5C9E-D889-C28D",
+          "stamp": "1582-B1DA-702C-EA47",
           "children": []
         }
       ]
@@ -3959,7 +3959,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A67B-216A-4BFB-0354",
+      "stamp": "03B1-82C9-311D-FB82",
       "children": [
         {
           "kind": "function",
@@ -3996,7 +3996,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "07D0-346D-1673-09EF",
+          "stamp": "8BD4-F4AD-297A-2901",
           "children": []
         },
         {
@@ -4034,7 +4034,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "34E5-DC44-C493-8BF7",
+          "stamp": "EFBB-A975-1B3B-6AFC",
           "children": []
         },
         {
@@ -4072,7 +4072,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8039-50DA-472E-123C",
+          "stamp": "D745-1D0D-9446-E8BE",
           "children": []
         },
         {
@@ -4110,7 +4110,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A76A-95C2-4292-0D7F",
+          "stamp": "405E-E282-6CB5-FF52",
           "children": []
         },
         {
@@ -4148,7 +4148,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3EB2-83B7-E348-483D",
+          "stamp": "93BB-6F76-036B-E559",
           "children": []
         },
         {
@@ -4186,7 +4186,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AE93-2253-AEBE-D280",
+          "stamp": "2746-7411-CC6D-B539",
           "children": []
         },
         {
@@ -4224,7 +4224,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C911-3633-E979-FCF7",
+          "stamp": "C9AF-C642-977D-F957",
           "children": []
         },
         {
@@ -4262,7 +4262,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7F2E-BDA4-D9E0-463E",
+          "stamp": "EA86-C492-E01C-333D",
           "children": []
         },
         {
@@ -4300,7 +4300,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1C26-4451-58B2-8AE9",
+          "stamp": "24FF-0F88-B54F-A262",
           "children": []
         },
         {
@@ -4338,7 +4338,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C014-A2AD-7D0C-BFBE",
+          "stamp": "DAD1-10CC-900D-670F",
           "children": []
         },
         {
@@ -4376,7 +4376,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FF32-6FF1-4BC6-EF2B",
+          "stamp": "A987-0332-0777-F2E4",
           "children": []
         },
         {
@@ -4414,7 +4414,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F8AB-00EB-1DC2-6828",
+          "stamp": "8A81-D4AB-810F-0E31",
           "children": []
         },
         {
@@ -4452,7 +4452,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "78A7-5770-F263-A2BE",
+          "stamp": "384C-ECBF-B465-EBBE",
           "children": []
         },
         {
@@ -4490,7 +4490,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "74F0-61FD-E51D-F049",
+          "stamp": "3BCA-F2BE-0607-00A5",
           "children": []
         }
       ]
@@ -4517,7 +4517,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A091-2CC7-E4AC-6A63",
+      "stamp": "A9F8-3E98-40BE-A939",
       "children": [
         {
           "kind": "function",
@@ -4554,7 +4554,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "96D9-6068-7652-B18B",
+          "stamp": "0E3C-AEB3-C446-5C0E",
           "children": []
         },
         {
@@ -4592,7 +4592,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A984-20EE-054A-4EAB",
+          "stamp": "99EF-1F93-CE02-5B78",
           "children": []
         },
         {
@@ -4630,7 +4630,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EE90-C475-C6D5-CD1E",
+          "stamp": "EF65-DF43-F2E9-9EFA",
           "children": []
         },
         {
@@ -4668,7 +4668,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2EC4-9BEE-6A65-68C8",
+          "stamp": "CA98-7A82-DAE2-9AAF",
           "children": []
         },
         {
@@ -4706,7 +4706,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D973-03AC-62DC-A781",
+          "stamp": "E81A-327C-B748-2105",
           "children": []
         },
         {
@@ -4744,7 +4744,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FBC9-8E10-EB7F-EC4A",
+          "stamp": "A3CF-4DD9-EE87-2BFA",
           "children": []
         },
         {
@@ -4782,7 +4782,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AB22-5497-378F-09AD",
+          "stamp": "26BA-92E6-907B-71A9",
           "children": []
         },
         {
@@ -4820,7 +4820,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "53AB-D55E-8FE1-0709",
+          "stamp": "4A25-D527-E703-AEC0",
           "children": []
         },
         {
@@ -4858,7 +4858,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B539-22E3-7656-A80E",
+          "stamp": "791A-F55C-C98A-6BF9",
           "children": []
         },
         {
@@ -4896,7 +4896,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1691-FF64-5EA4-64E5",
+          "stamp": "A37D-BE0D-72EE-4955",
           "children": []
         },
         {
@@ -4934,7 +4934,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5016-790B-0340-B92F",
+          "stamp": "8BD1-45AD-C4A9-84BE",
           "children": []
         },
         {
@@ -4972,7 +4972,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A0D5-7E20-D7C5-FF11",
+          "stamp": "7F30-E6A4-F392-DC35",
           "children": []
         },
         {
@@ -5010,7 +5010,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C9CF-069E-41BF-264A",
+          "stamp": "FD29-C60E-D7D2-32F8",
           "children": []
         },
         {
@@ -5048,7 +5048,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9187-6457-6D9A-7D11",
+          "stamp": "F58B-39DE-F778-2CBE",
           "children": []
         },
         {
@@ -5086,7 +5086,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4CD4-4B9E-6367-3645",
+          "stamp": "2C92-C617-AE26-98B4",
           "children": []
         },
         {
@@ -5124,7 +5124,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2A99-2A81-A57C-5402",
+          "stamp": "61B4-8EB8-0F6C-E78A",
           "children": []
         },
         {
@@ -5162,7 +5162,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3EC3-9D60-D4CE-2C49",
+          "stamp": "18C0-E611-CDB0-4650",
           "children": []
         },
         {
@@ -5200,7 +5200,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "299A-27FD-B0F8-2732",
+          "stamp": "3109-3CA2-4322-B2DA",
           "children": []
         },
         {
@@ -5238,7 +5238,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AAFB-1C49-12B9-E602",
+          "stamp": "70EA-B51C-6CD8-D3E4",
           "children": []
         },
         {
@@ -5276,7 +5276,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DD4A-26A0-6A10-C950",
+          "stamp": "D1F8-4566-94CB-CCE2",
           "children": []
         },
         {
@@ -5314,7 +5314,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2186-DD58-9AFF-818D",
+          "stamp": "37C1-7073-11BC-D1BC",
           "children": []
         },
         {
@@ -5352,7 +5352,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1AD0-494C-469E-0451",
+          "stamp": "A945-9798-54E9-1802",
           "children": []
         },
         {
@@ -5390,7 +5390,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CD39-3E85-9653-0BA0",
+          "stamp": "B1D7-83B0-9D1B-C45D",
           "children": []
         },
         {
@@ -5428,7 +5428,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "65C0-0804-8356-BA6B",
+          "stamp": "2B69-FB26-56C1-9542",
           "children": []
         },
         {
@@ -5466,7 +5466,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1200-B67B-F4FB-CAE4",
+          "stamp": "55DB-A673-B65C-5555",
           "children": []
         },
         {
@@ -5504,7 +5504,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5F8C-B0EC-0EDD-5444",
+          "stamp": "61CD-B07D-69AE-9E26",
           "children": []
         },
         {
@@ -5542,7 +5542,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CE1D-287C-C7E0-04B1",
+          "stamp": "F213-0B46-E21E-CCC5",
           "children": []
         },
         {
@@ -5580,7 +5580,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6E7E-9BAF-1704-B811",
+          "stamp": "FF2B-B137-DDD7-49E2",
           "children": []
         }
       ]
@@ -5607,7 +5607,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5C8E-D0F1-4483-BAF1",
+      "stamp": "BFCA-5DFE-E2A8-D2F5",
       "children": [
         {
           "kind": "class",
@@ -5630,7 +5630,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "551E-9DD3-B6A4-F0C2",
+          "stamp": "B061-69A1-5E32-7CC7",
           "children": []
         },
         {
@@ -5668,7 +5668,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "013F-41B3-38D6-3EAF",
+          "stamp": "79EF-C83A-1D8A-9E78",
           "children": []
         },
         {
@@ -5706,7 +5706,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3FDD-B542-DA09-33D7",
+          "stamp": "C6D7-047D-5777-5CB3",
           "children": []
         },
         {
@@ -5744,7 +5744,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1712-E11E-F0DA-C701",
+          "stamp": "2B32-525C-88E9-2059",
           "children": []
         },
         {
@@ -5768,7 +5768,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B3E1-1387-220D-801E",
+          "stamp": "BEC8-FFDC-4A0A-7FAF",
           "children": []
         },
         {
@@ -5806,7 +5806,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9B92-8175-76C0-2AAA",
+          "stamp": "4431-D142-8C55-3498",
           "children": []
         },
         {
@@ -5844,7 +5844,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6E55-7E9A-8E57-96F1",
+          "stamp": "CB34-ECD6-E30F-3E9E",
           "children": []
         },
         {
@@ -5882,7 +5882,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3723-EBBF-162A-6BC3",
+          "stamp": "E29F-57E4-8A9F-790F",
           "children": []
         },
         {
@@ -5920,7 +5920,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BD7D-ECA5-421A-F9C1",
+          "stamp": "7E71-C8D6-E416-5696",
           "children": []
         },
         {
@@ -5958,7 +5958,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7659-927B-E280-CF70",
+          "stamp": "8C25-FA89-ED14-0F30",
           "children": []
         },
         {
@@ -5996,7 +5996,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AAC3-AAD5-C3C1-AA27",
+          "stamp": "6C94-9645-AFFF-EE55",
           "children": []
         }
       ]
@@ -6023,7 +6023,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "517E-3639-88A3-3D9D",
+      "stamp": "B869-64AB-8DCE-F660",
       "children": [
         {
           "kind": "function",
@@ -6060,7 +6060,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6040-9B62-5E2B-23A9",
+          "stamp": "1E8A-19F6-612F-4B3F",
           "children": []
         },
         {
@@ -6098,7 +6098,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1000-435B-214D-8536",
+          "stamp": "2BF9-6441-BED9-EED1",
           "children": []
         },
         {
@@ -6136,7 +6136,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "611F-BB0F-127D-6DF6",
+          "stamp": "30BE-184C-C92A-8448",
           "children": []
         },
         {
@@ -6174,7 +6174,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0C3A-1B58-44CB-3A38",
+          "stamp": "6675-CF08-BF9E-9AA9",
           "children": []
         },
         {
@@ -6212,7 +6212,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A58D-3F14-DA9E-7DDB",
+          "stamp": "06B1-7E9E-26A6-7446",
           "children": []
         },
         {
@@ -6250,7 +6250,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A159-00D6-DC75-E929",
+          "stamp": "E0E0-8F59-F66A-8F99",
           "children": []
         },
         {
@@ -6288,7 +6288,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0C34-4782-0FD5-3C71",
+          "stamp": "F3D0-5F30-45DC-7B19",
           "children": []
         },
         {
@@ -6326,7 +6326,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0091-3D9F-43A1-CD0A",
+          "stamp": "8A73-F093-99D6-CA55",
           "children": []
         }
       ]
@@ -6353,7 +6353,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6950-8478-9F9E-25BB",
+      "stamp": "51BC-F635-9364-F5F3",
       "children": [
         {
           "kind": "class",
@@ -6376,7 +6376,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F064-8104-9B1B-5893",
+          "stamp": "2D5C-70A4-2DBF-3D08",
           "children": []
         },
         {
@@ -6414,7 +6414,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9484-C83C-F0AF-B412",
+          "stamp": "9C7D-5CDD-641C-805B",
           "children": []
         },
         {
@@ -6452,7 +6452,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "62FF-4B42-2302-A25C",
+          "stamp": "C2AE-5AC4-D490-651A",
           "children": []
         },
         {
@@ -6490,7 +6490,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4305-B750-F90E-0ECB",
+          "stamp": "AFF1-DE33-2EAB-AAA3",
           "children": []
         },
         {
@@ -6528,7 +6528,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4D66-6B89-378E-E635",
+          "stamp": "87F1-B910-2F79-B9BF",
           "children": []
         },
         {
@@ -6566,7 +6566,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E861-DFD0-8EC9-6DA0",
+          "stamp": "5AAB-F7E0-A3FE-3030",
           "children": []
         }
       ]
@@ -6593,7 +6593,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C467-D8B8-AA05-8849",
+      "stamp": "C1F7-068A-6DE4-6D4C",
       "children": [
         {
           "kind": "function",
@@ -6630,7 +6630,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A381-0E8B-B8D3-C693",
+          "stamp": "4640-6D3C-B836-5CD1",
           "children": []
         },
         {
@@ -6668,7 +6668,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2FE0-A400-A9E1-3EBB",
+          "stamp": "C1D4-30FE-0962-D969",
           "children": []
         },
         {
@@ -6706,7 +6706,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B8BE-0D8F-ACA2-7EE7",
+          "stamp": "CA4E-C3E5-ADC6-50C0",
           "children": []
         },
         {
@@ -6744,7 +6744,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AEBC-F33B-D6F5-9D8B",
+          "stamp": "F4A4-02C2-4993-0F0F",
           "children": []
         },
         {
@@ -6782,7 +6782,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D9E3-60D1-0450-3454",
+          "stamp": "85C2-5302-A3DB-66FD",
           "children": []
         },
         {
@@ -6820,7 +6820,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EB13-A178-5312-3F75",
+          "stamp": "0011-565C-BFF5-E38A",
           "children": []
         },
         {
@@ -6858,7 +6858,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9395-3AED-831C-C551",
+          "stamp": "69E9-B15C-8ACD-BB97",
           "children": []
         },
         {
@@ -6896,7 +6896,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D707-61C3-F9BA-700B",
+          "stamp": "5618-1B8F-F993-A98F",
           "children": []
         },
         {
@@ -6934,7 +6934,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D925-1496-FAA6-1A8E",
+          "stamp": "6D0E-3E94-ED55-2982",
           "children": []
         },
         {
@@ -6972,7 +6972,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9472-1087-4D37-1CD5",
+          "stamp": "47D6-2B73-69E0-9599",
           "children": []
         }
       ]
@@ -6999,7 +6999,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "897B-4063-3A36-FB1B",
+      "stamp": "086B-8219-52BE-A667",
       "children": [
         {
           "kind": "class",
@@ -7022,7 +7022,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "74FF-621E-38A3-50A1",
+          "stamp": "711F-BC5D-CB37-1989",
           "children": []
         },
         {
@@ -7060,7 +7060,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "810E-753A-041C-C6D8",
+          "stamp": "96C2-3687-0A11-C6B3",
           "children": []
         },
         {
@@ -7098,7 +7098,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8ED8-00A1-8FD7-A0EB",
+          "stamp": "22A4-7D28-FC4C-5E0C",
           "children": []
         },
         {
@@ -7136,7 +7136,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E661-579E-CBF7-CB7D",
+          "stamp": "8DD0-C1B1-AA29-ACFE",
           "children": []
         },
         {
@@ -7174,7 +7174,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9B14-231F-2CBB-70E7",
+          "stamp": "6164-303D-A00E-333D",
           "children": []
         },
         {
@@ -7212,7 +7212,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4409-2EC8-2E78-1743",
+          "stamp": "43FF-CC0E-773D-17CB",
           "children": []
         },
         {
@@ -7250,7 +7250,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "395B-11AA-C4DE-A1A0",
+          "stamp": "5740-3DB1-0D56-CFF9",
           "children": []
         },
         {
@@ -7288,7 +7288,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8211-5612-8DC4-2457",
+          "stamp": "46A9-CED3-3316-18BA",
           "children": []
         },
         {
@@ -7326,7 +7326,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "98AA-9E28-1F15-6A35",
+          "stamp": "4665-FBAA-5F64-C9EC",
           "children": []
         }
       ]
@@ -7353,7 +7353,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "77F6-4B09-0DED-7290",
+      "stamp": "2EE2-4503-7B48-96A5",
       "children": [
         {
           "kind": "function",
@@ -7390,7 +7390,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "99C7-0AEB-E335-5E3F",
+          "stamp": "7941-D095-D9F1-0861",
           "children": []
         },
         {
@@ -7428,7 +7428,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "404A-DAE0-7B01-D15C",
+          "stamp": "0E6B-DF32-FBB9-BC29",
           "children": []
         },
         {
@@ -7466,7 +7466,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7682-1539-F888-CCA8",
+          "stamp": "16D9-642B-4BEF-171F",
           "children": []
         },
         {
@@ -7504,7 +7504,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9AF6-287B-D222-588B",
+          "stamp": "18D1-959E-E74A-0A18",
           "children": []
         },
         {
@@ -7542,7 +7542,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C89B-88CE-19C3-55EF",
+          "stamp": "15CC-8FCD-A4FB-1B65",
           "children": []
         },
         {
@@ -7580,7 +7580,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D2BB-8FAB-3513-8872",
+          "stamp": "E84B-E6F9-AFF9-02B3",
           "children": []
         },
         {
@@ -7618,7 +7618,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0CBA-2F25-7845-B6DC",
+          "stamp": "696C-61C0-E46D-6110",
           "children": []
         },
         {
@@ -7656,7 +7656,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "000D-EBFF-62D8-14F3",
+          "stamp": "5A76-651C-E48E-B47F",
           "children": []
         },
         {
@@ -7694,7 +7694,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CD76-12FA-EB2C-45E4",
+          "stamp": "1EBE-F012-1AD2-2BF3",
           "children": []
         },
         {
@@ -7732,7 +7732,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4169-CD1F-0D9D-4135",
+          "stamp": "82A5-B297-AFFA-0203",
           "children": []
         },
         {
@@ -7770,7 +7770,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C18B-78C7-B96F-1997",
+          "stamp": "CE0F-7807-E247-DD80",
           "children": []
         },
         {
@@ -7820,7 +7820,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "7796-024A-62F6-35D7",
+          "stamp": "5220-7AFF-B9AC-32B1",
           "children": []
         },
         {
@@ -7858,7 +7858,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E172-6BB8-46FA-FF32",
+          "stamp": "E61F-9416-7AAA-1F87",
           "children": []
         },
         {
@@ -7896,7 +7896,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "244D-41B4-CD6F-140C",
+          "stamp": "F3E8-0524-8770-9AEB",
           "children": []
         },
         {
@@ -7934,7 +7934,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5542-0D44-4428-362A",
+          "stamp": "EE49-ABFF-1EB6-43A0",
           "children": []
         },
         {
@@ -7972,7 +7972,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C41C-3322-794D-7ECE",
+          "stamp": "28D7-3842-F6B4-AB6F",
           "children": []
         },
         {
@@ -8010,7 +8010,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "844D-4982-184D-BA2A",
+          "stamp": "EF2F-F415-505C-0B2A",
           "children": []
         }
       ]
@@ -8037,7 +8037,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CFD4-4222-EAE3-826E",
+      "stamp": "7950-A2B8-1D71-3B23",
       "children": [
         {
           "kind": "function",
@@ -8074,7 +8074,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2529-583A-95D3-E516",
+          "stamp": "98BD-5938-ECAD-5B8A",
           "children": []
         },
         {
@@ -8112,7 +8112,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8D5E-6662-C341-0E4F",
+          "stamp": "9C26-F3A2-2041-58F3",
           "children": []
         },
         {
@@ -8150,7 +8150,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CDFD-9F1B-73A2-6B18",
+          "stamp": "7F9C-4C1A-F3B6-9742",
           "children": []
         },
         {
@@ -8188,7 +8188,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "33FD-F0C4-85DB-4BD0",
+          "stamp": "63CC-69C5-250E-2F28",
           "children": []
         }
       ]
@@ -8215,7 +8215,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4E33-B8DE-DB40-9A92",
+      "stamp": "5493-9E40-CF7D-2316",
       "children": [
         {
           "kind": "class",
@@ -8238,7 +8238,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "92BC-27F4-F462-AEA3",
+          "stamp": "DE4F-4E04-BD1C-F676",
           "children": []
         },
         {
@@ -8276,7 +8276,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F830-2CAC-263C-C144",
+          "stamp": "4170-6773-8750-1935",
           "children": []
         },
         {
@@ -8314,7 +8314,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "39F7-3C45-C008-766F",
+          "stamp": "175B-EB07-FEF2-E2FE",
           "children": []
         },
         {
@@ -8352,7 +8352,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6DDA-77FC-C560-05D5",
+          "stamp": "3ED1-E9FB-1E5D-30B9",
           "children": []
         },
         {
@@ -8390,7 +8390,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5F28-863A-7869-C7C1",
+          "stamp": "C8F3-1890-322F-0626",
           "children": []
         },
         {
@@ -8428,7 +8428,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "25CD-9C2A-3A77-E186",
+          "stamp": "5F80-5B67-8633-28A7",
           "children": []
         },
         {
@@ -8466,7 +8466,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8741-A8D9-2815-4430",
+          "stamp": "80EE-2E01-4E38-2CD8",
           "children": []
         },
         {
@@ -8504,7 +8504,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1A50-5A68-5695-A7EB",
+          "stamp": "CC57-AE96-AD01-A242",
           "children": []
         },
         {
@@ -8542,7 +8542,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C628-C5DB-4061-6085",
+          "stamp": "2053-178F-5FA1-E1B8",
           "children": []
         },
         {
@@ -8580,7 +8580,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E659-1A76-8D69-0105",
+          "stamp": "DFD1-79A9-4E26-AAED",
           "children": []
         },
         {
@@ -8618,7 +8618,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3BC5-CB7F-F625-5289",
+          "stamp": "0170-1CB9-9289-C86D",
           "children": []
         },
         {
@@ -8656,7 +8656,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F44E-EA7F-C6B2-4F30",
+          "stamp": "E92E-ACBE-FAEE-93A9",
           "children": []
         },
         {
@@ -8694,7 +8694,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0722-4C46-B558-F943",
+          "stamp": "48D9-0EA6-7F8A-EFE6",
           "children": []
         },
         {
@@ -8732,7 +8732,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B2EF-94E9-5636-D20D",
+          "stamp": "B33F-139F-5AA3-5EDF",
           "children": []
         },
         {
@@ -8770,7 +8770,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FEA3-34FD-0BF1-B85C",
+          "stamp": "C767-209F-6263-D3CB",
           "children": []
         },
         {
@@ -8808,7 +8808,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B6F9-B84A-4065-FDCD",
+          "stamp": "0769-7FD7-E9F1-210F",
           "children": []
         },
         {
@@ -8846,7 +8846,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C533-7085-BB0C-07B5",
+          "stamp": "11D1-BBDA-96E4-74EF",
           "children": []
         },
         {
@@ -8884,7 +8884,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D27F-018B-E6DB-11F1",
+          "stamp": "009D-DD29-B116-E170",
           "children": []
         }
       ]
@@ -8911,7 +8911,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DCAC-A2B2-8160-65B6",
+      "stamp": "84D6-85F1-FF44-F880",
       "children": [
         {
           "kind": "function",
@@ -8948,7 +8948,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4289-1595-E476-1079",
+          "stamp": "F8E5-9388-B057-5278",
           "children": []
         },
         {
@@ -8986,7 +8986,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1944-A16E-3886-9002",
+          "stamp": "0F73-3136-2EC8-5F68",
           "children": []
         },
         {
@@ -9024,7 +9024,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7F07-B104-3731-3C1E",
+          "stamp": "D31F-7BF3-105F-7B73",
           "children": []
         },
         {
@@ -9062,7 +9062,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0B65-FFC1-F996-6300",
+          "stamp": "3430-2AC5-C8A9-D28B",
           "children": []
         },
         {
@@ -9100,7 +9100,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8DC8-5369-A7FC-71B4",
+          "stamp": "42D3-F38D-202E-AD0A",
           "children": []
         },
         {
@@ -9138,7 +9138,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9966-FDEE-EF29-C3F2",
+          "stamp": "E1BE-09AB-A176-2797",
           "children": []
         },
         {
@@ -9176,7 +9176,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8CB8-6A00-4F62-18C7",
+          "stamp": "501A-DEC2-BD98-6BA1",
           "children": []
         },
         {
@@ -9214,7 +9214,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9E20-30E3-3DD8-77A1",
+          "stamp": "AB33-A9BA-317C-DE84",
           "children": []
         },
         {
@@ -9252,7 +9252,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "88FE-62AE-4EAB-C62E",
+          "stamp": "22EE-9FC3-5157-51A9",
           "children": []
         },
         {
@@ -9290,7 +9290,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A0F8-1291-55AC-1DFD",
+          "stamp": "8129-0EA6-8524-F747",
           "children": []
         }
       ]
@@ -9317,7 +9317,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7A2A-D23C-1494-53C5",
+      "stamp": "0018-BA7A-9667-89C6",
       "children": [
         {
           "kind": "function",
@@ -9354,7 +9354,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "28A0-929A-174D-F5CA",
+          "stamp": "BFCE-4CFA-50EF-8DB6",
           "children": []
         },
         {
@@ -9392,7 +9392,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FCA0-E4E1-FE9E-51E2",
+          "stamp": "C72D-ABE3-B573-4515",
           "children": []
         },
         {
@@ -9430,7 +9430,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D33D-C244-447E-FD93",
+          "stamp": "BB37-495C-F69D-3F82",
           "children": []
         }
       ]
@@ -9457,7 +9457,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D4AB-E9F2-E9F2-F79A",
+      "stamp": "3E30-3942-FAB9-1980",
       "children": [
         {
           "kind": "function",
@@ -9494,7 +9494,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8D12-3D1C-0694-A2E5",
+          "stamp": "9F00-2927-3478-0C6C",
           "children": []
         },
         {
@@ -9532,7 +9532,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1EC2-C913-BB62-601A",
+          "stamp": "5272-1FFA-EAB7-F28E",
           "children": []
         },
         {
@@ -9570,7 +9570,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4C56-EA6E-6882-BB3A",
+          "stamp": "8FF2-0514-52EC-F671",
           "children": []
         },
         {
@@ -9608,7 +9608,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F7A2-EB69-2DFF-FB30",
+          "stamp": "374B-8BDC-70A3-F3A2",
           "children": []
         },
         {
@@ -9646,7 +9646,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C37A-0693-CCED-F911",
+          "stamp": "17C7-414C-8BED-F502",
           "children": []
         },
         {
@@ -9684,7 +9684,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1CB7-44FF-7573-FEA1",
+          "stamp": "4034-C771-C130-1569",
           "children": []
         },
         {
@@ -9722,7 +9722,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D021-A0D1-0D73-FBAF",
+          "stamp": "A111-46F9-FA1A-C473",
           "children": []
         },
         {
@@ -9760,7 +9760,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D30D-EBA7-EF71-2035",
+          "stamp": "E6C8-9523-F065-6D1C",
           "children": []
         },
         {
@@ -9798,7 +9798,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8201-B05F-C8FC-D55F",
+          "stamp": "12F2-199B-73FB-241E",
           "children": []
         },
         {
@@ -9836,7 +9836,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "441B-02E9-6633-1358",
+          "stamp": "5B30-5797-AED0-E5C0",
           "children": []
         },
         {
@@ -9874,7 +9874,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1A4D-9FF1-C639-F25E",
+          "stamp": "6FA9-9C02-81CF-8D87",
           "children": []
         },
         {
@@ -9912,7 +9912,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A4C6-28EC-F7B1-F024",
+          "stamp": "5330-4EAF-DA7A-7D08",
           "children": []
         },
         {
@@ -9950,7 +9950,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C055-C4A0-0558-EC31",
+          "stamp": "1B3A-C9C7-2611-9A9C",
           "children": []
         },
         {
@@ -9988,7 +9988,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8957-7550-4BAE-91D3",
+          "stamp": "1697-BF20-6362-3919",
           "children": []
         },
         {
@@ -10026,7 +10026,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2BA2-A8A0-DD37-B21A",
+          "stamp": "544D-BFD1-20DC-357B",
           "children": []
         },
         {
@@ -10064,7 +10064,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2B43-0162-D37B-1150",
+          "stamp": "B7B9-17AA-53C3-5B76",
           "children": []
         },
         {
@@ -10102,7 +10102,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A3AF-4EF9-7329-0CD1",
+          "stamp": "2AE7-49DC-0942-61A3",
           "children": []
         },
         {
@@ -10140,7 +10140,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "41AC-E526-439A-89E8",
+          "stamp": "B5EE-4F17-28F6-FCEB",
           "children": []
         },
         {
@@ -10178,7 +10178,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F378-DEDE-3970-CC45",
+          "stamp": "4476-8C52-C706-6043",
           "children": []
         },
         {
@@ -10216,7 +10216,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0FD8-2597-2571-D713",
+          "stamp": "A685-F37B-AC71-84AE",
           "children": []
         }
       ]
@@ -10243,7 +10243,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6917-D6C5-311B-BE29",
+      "stamp": "4D12-C216-0F4E-4E41",
       "children": [
         {
           "kind": "class",
@@ -10266,7 +10266,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0078-54B9-DE18-BB39",
+          "stamp": "6885-5D9C-6BD1-F7B6",
           "children": [
             {
               "kind": "function",
@@ -10303,7 +10303,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E066-62D5-29B6-F0BF",
+              "stamp": "3DF5-C6F6-5FC8-8BCA",
               "children": []
             },
             {
@@ -10341,7 +10341,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C611-AD5E-9DD8-373A",
+              "stamp": "A81F-DC45-CBB0-0BFD",
               "children": []
             },
             {
@@ -10375,11 +10375,24 @@
                 "magic_numbers": 0,
                 "duplicate_count": 0
               },
-              "violations": [],
+              "violations": [
+                {
+                  "rule_id": "CTF-012",
+                  "severity": "info",
+                  "title": "A method uses its own object more than another one",
+                  "metric": "feature_envy",
+                  "value": true,
+                  "threshold": false,
+                  "operator": "==",
+                  "line": 29,
+                  "suppressed": false,
+                  "deprecated_until": "2027-03-01"
+                }
+              ],
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E289-06AF-0F93-A64A",
+              "stamp": "51CD-444C-6628-055A",
               "children": []
             }
           ]
@@ -10419,7 +10432,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9F69-AAC0-46A6-D78F",
+          "stamp": "4A95-C55E-810B-3F4F",
           "children": []
         },
         {
@@ -10457,7 +10470,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D964-E653-3424-5C62",
+          "stamp": "B810-40BF-4E3B-339D",
           "children": []
         },
         {
@@ -10507,7 +10520,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "E260-2D03-1EF4-1D95",
+          "stamp": "AC99-1A54-FDB4-4145",
           "children": []
         },
         {
@@ -10545,7 +10558,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C597-0EA2-2774-CB5A",
+          "stamp": "0B7C-439A-2C3D-E665",
           "children": []
         }
       ]
@@ -10584,7 +10597,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "93DD-2CFC-32DF-1A6D",
+      "stamp": "B779-A581-C648-3939",
       "children": [
         {
           "kind": "function",
@@ -10621,7 +10634,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8984-4057-33BF-568E",
+          "stamp": "E473-8469-AF41-7A56",
           "children": []
         },
         {
@@ -10659,7 +10672,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3D6A-BA79-5E7E-7B09",
+          "stamp": "EBA3-2C5D-64A8-4965",
           "children": []
         },
         {
@@ -10697,7 +10710,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8E1A-E24C-A974-DE64",
+          "stamp": "B1E7-FD39-D28E-CFA5",
           "children": []
         }
       ]
@@ -10724,7 +10737,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2D8B-D226-B298-AFF0",
+      "stamp": "B226-7B78-2FA7-8C25",
       "children": [
         {
           "kind": "class",
@@ -10747,7 +10760,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4F7F-7FF4-A4AA-43B6",
+          "stamp": "6324-DC03-D35D-0C2C",
           "children": [
             {
               "kind": "function",
@@ -10784,7 +10797,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "AFA3-3F25-FB4D-DE40",
+              "stamp": "5BA2-C23D-2F94-D5F4",
               "children": []
             },
             {
@@ -10822,7 +10835,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0547-FFCB-5672-03CD",
+              "stamp": "0E71-76F9-22F0-0E52",
               "children": []
             },
             {
@@ -10860,7 +10873,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F6D4-D40B-16F6-5153",
+              "stamp": "1C20-6A15-B74A-E0DC",
               "children": []
             },
             {
@@ -10898,7 +10911,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "2AE5-7F34-35E4-0CF3",
+              "stamp": "C361-76C6-D929-6AF2",
               "children": []
             }
           ]
@@ -10938,7 +10951,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1B53-B2D1-BC7B-A821",
+          "stamp": "2AAA-B3E8-1211-E31D",
           "children": []
         },
         {
@@ -10976,7 +10989,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AB80-ECDB-8685-1971",
+          "stamp": "2ABA-147B-D675-687A",
           "children": []
         },
         {
@@ -11014,7 +11027,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C555-A8FF-FBFD-332F",
+          "stamp": "C69A-71E9-EA23-6E9F",
           "children": []
         },
         {
@@ -11052,7 +11065,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BEC4-3473-B90F-85C6",
+          "stamp": "0BEC-B9C0-3512-A37C",
           "children": []
         },
         {
@@ -11090,7 +11103,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A46C-B767-44EF-B5CF",
+          "stamp": "7A70-A751-F585-5E91",
           "children": []
         },
         {
@@ -11128,7 +11141,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D3F1-1228-3FAC-0225",
+          "stamp": "42AE-F490-7064-6233",
           "children": []
         },
         {
@@ -11166,7 +11179,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A3B0-31AF-A77F-FD21",
+          "stamp": "2E6D-DA79-C82F-0B6E",
           "children": []
         },
         {
@@ -11190,7 +11203,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3B13-3891-6AC4-A1F4",
+          "stamp": "6A64-6346-43E0-6FAC",
           "children": [
             {
               "kind": "function",
@@ -11227,7 +11240,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "A16F-2EF4-EB4A-8299",
+              "stamp": "94D7-645C-39E3-FBE1",
               "children": []
             },
             {
@@ -11265,7 +11278,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C8E2-1B92-428D-5029",
+              "stamp": "CF7F-288C-A3C3-E75A",
               "children": []
             },
             {
@@ -11303,7 +11316,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8959-C21B-BAA1-50FC",
+              "stamp": "07C7-A29A-92AB-488F",
               "children": []
             },
             {
@@ -11341,7 +11354,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "AC6C-7272-9C17-BA9C",
+              "stamp": "9D46-1992-D802-799E",
               "children": []
             }
           ]
@@ -11370,7 +11383,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CA8E-2B32-D607-20D7",
+      "stamp": "DCE9-BD10-5FBA-F47B",
       "children": [
         {
           "kind": "function",
@@ -11407,7 +11420,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "685D-3520-29A7-8EF1",
+          "stamp": "2072-77F8-649E-CE63",
           "children": []
         },
         {
@@ -11445,7 +11458,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "27C6-10C3-766B-8DE9",
+          "stamp": "8579-8379-1B30-4B54",
           "children": []
         },
         {
@@ -11483,7 +11496,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "85D5-C8B2-BDAD-882C",
+          "stamp": "8A46-729D-9116-CC3B",
           "children": []
         },
         {
@@ -11521,7 +11534,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "581C-5546-7A60-C645",
+          "stamp": "6834-CAB2-942A-6407",
           "children": []
         },
         {
@@ -11559,7 +11572,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E64B-ABE2-6E88-0924",
+          "stamp": "ECD3-EFB9-C84E-282A",
           "children": []
         },
         {
@@ -11597,7 +11610,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5123-6E3E-10D4-72E2",
+          "stamp": "ED09-4F47-83E4-E54C",
           "children": []
         },
         {
@@ -11635,7 +11648,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4506-E9C4-019F-39FE",
+          "stamp": "3E53-58DA-A554-16F0",
           "children": []
         },
         {
@@ -11673,7 +11686,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "32F8-159E-0B72-6A4C",
+          "stamp": "A77F-0FEC-8CA1-7B94",
           "children": []
         },
         {
@@ -11711,7 +11724,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1F65-D8FC-85D6-779D",
+          "stamp": "49BD-DC26-9807-536B",
           "children": []
         },
         {
@@ -11749,7 +11762,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CE00-D765-DFAD-0758",
+          "stamp": "4433-7ADC-90D9-0073",
           "children": []
         },
         {
@@ -11787,7 +11800,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3CEC-5868-7FF6-5A47",
+          "stamp": "7A30-E6D5-1013-B0DF",
           "children": []
         },
         {
@@ -11825,7 +11838,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D155-96BA-3168-C38F",
+          "stamp": "994D-50C5-B445-3E77",
           "children": []
         },
         {
@@ -11863,7 +11876,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "12A6-772A-D5F7-D556",
+          "stamp": "A6C6-8B91-58AE-ABB2",
           "children": []
         },
         {
@@ -11901,7 +11914,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "175F-BDD7-C53B-44F1",
+          "stamp": "F5B7-8DDC-D791-F73A",
           "children": []
         }
       ]
@@ -11928,7 +11941,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8E6F-809E-BFC9-B2F4",
+      "stamp": "655A-DDCF-C675-A284",
       "children": [
         {
           "kind": "class",
@@ -11951,7 +11964,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2AAC-C146-104D-46D8",
+          "stamp": "3440-4C98-2EAE-80B6",
           "children": [
             {
               "kind": "function",
@@ -11988,7 +12001,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C5D0-2A62-5DC6-D4F3",
+              "stamp": "596E-571F-E5B4-7952",
               "children": []
             },
             {
@@ -12026,7 +12039,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "1529-EA9E-878D-E8F0",
+              "stamp": "8B79-32AD-D45B-13F0",
               "children": []
             },
             {
@@ -12064,7 +12077,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "CFF0-36A5-A6A7-376A",
+              "stamp": "61E3-3089-ABE3-378D",
               "children": []
             }
           ]
@@ -12116,7 +12129,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "380A-97A9-648F-B91F",
+          "stamp": "A2ED-1B7F-CB97-774C",
           "children": []
         },
         {
@@ -12154,7 +12167,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9212-7292-F633-A8BB",
+          "stamp": "4185-3B2E-87E2-24BB",
           "children": []
         },
         {
@@ -12192,7 +12205,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B8A0-FF93-4B92-5386",
+          "stamp": "1010-DCE0-A148-F496",
           "children": []
         },
         {
@@ -12230,7 +12243,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9C08-48A2-B442-F8AC",
+          "stamp": "8782-44D6-859C-793E",
           "children": []
         },
         {
@@ -12268,7 +12281,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "513F-DBDC-F901-6A90",
+          "stamp": "7440-0E61-544F-961D",
           "children": []
         },
         {
@@ -12306,7 +12319,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6F20-01C9-D876-09C8",
+          "stamp": "2934-87F3-DAFB-0FAE",
           "children": []
         },
         {
@@ -12344,7 +12357,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "48FC-CCC3-3289-7E3A",
+          "stamp": "2433-DA81-74E0-2537",
           "children": []
         },
         {
@@ -12382,7 +12395,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "799E-6553-B920-BFAA",
+          "stamp": "E0DB-AF3A-1D0F-4FF9",
           "children": []
         },
         {
@@ -12420,7 +12433,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "631A-1C82-7162-6D44",
+          "stamp": "9186-1286-1B5D-8342",
           "children": []
         }
       ]
@@ -12447,7 +12460,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6F24-85EE-9F5D-5510",
+      "stamp": "B41F-D2CC-5A20-F8B0",
       "children": [
         {
           "kind": "class",
@@ -12470,7 +12483,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1BB3-3DFB-ACE8-71B2",
+          "stamp": "0A64-1C53-104E-67B1",
           "children": [
             {
               "kind": "function",
@@ -12507,7 +12520,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F9FF-4E2E-ACFC-E601",
+              "stamp": "F6F2-8B7A-5052-A979",
               "children": []
             },
             {
@@ -12545,7 +12558,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "7220-A64B-4AAE-FC55",
+              "stamp": "D676-09C1-0026-805A",
               "children": []
             },
             {
@@ -12595,7 +12608,7 @@
               "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "2B8B-C839-E372-C348",
+              "stamp": "359D-1577-D388-7647",
               "children": []
             },
             {
@@ -12633,7 +12646,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D8B1-65A6-49AE-5122",
+              "stamp": "6900-F40A-7C0D-795A",
               "children": []
             },
             {
@@ -12671,7 +12684,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "2EE4-2F5F-B461-2CEA",
+              "stamp": "3074-3379-7A2E-FEE9",
               "children": []
             },
             {
@@ -12709,7 +12722,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6DF7-D9CA-8B56-DF0F",
+              "stamp": "295E-E569-4D10-626F",
               "children": []
             },
             {
@@ -12747,7 +12760,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "90B7-0319-D61E-7C0C",
+              "stamp": "2D62-AD51-E1E5-B2BC",
               "children": []
             }
           ]
@@ -12773,7 +12786,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E551-055B-B54F-83FF",
+          "stamp": "DF92-4405-5823-CFB7",
           "children": [
             {
               "kind": "function",
@@ -12810,7 +12823,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3F06-3782-E3F2-B44D",
+              "stamp": "DAF6-8DA3-7B0A-40A8",
               "children": []
             },
             {
@@ -12844,11 +12857,24 @@
                 "magic_numbers": 0,
                 "duplicate_count": 0
               },
-              "violations": [],
+              "violations": [
+                {
+                  "rule_id": "CTF-012",
+                  "severity": "info",
+                  "title": "A method uses its own object more than another one",
+                  "metric": "feature_envy",
+                  "value": true,
+                  "threshold": false,
+                  "operator": "==",
+                  "line": 113,
+                  "suppressed": false,
+                  "deprecated_until": "2027-03-01"
+                }
+              ],
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "680E-E6D9-B75D-155D",
+              "stamp": "23B6-D4C1-A9B3-07D9",
               "children": []
             },
             {
@@ -12886,7 +12912,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "77A9-9224-6A34-4D25",
+              "stamp": "3611-0D8B-69E9-789D",
               "children": []
             },
             {
@@ -12924,7 +12950,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "095C-F4FE-4211-04D2",
+              "stamp": "0D26-8DC5-C296-60E2",
               "children": []
             },
             {
@@ -12962,7 +12988,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "85E4-B6D5-09B1-A51E",
+              "stamp": "EAC9-3BAC-9E77-41DD",
               "children": []
             },
             {
@@ -13000,7 +13026,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8959-C2A6-6E4C-BB22",
+              "stamp": "3F8C-2CA0-AF6D-0D8E",
               "children": []
             }
           ]
@@ -13026,7 +13052,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EB8C-936F-D6F2-5B8D",
+          "stamp": "5A1D-6220-0770-9426",
           "children": [
             {
               "kind": "function",
@@ -13063,7 +13089,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5BAA-533F-72D3-B639",
+              "stamp": "C0C5-701F-A3BF-65FC",
               "children": []
             }
           ]
@@ -13089,7 +13115,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6920-E478-259E-D60B",
+          "stamp": "C538-311E-7697-FE5B",
           "children": [
             {
               "kind": "function",
@@ -13126,7 +13152,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "00BD-0D0C-B3B2-76FE",
+              "stamp": "BB1C-35C9-9728-62B8",
               "children": []
             },
             {
@@ -13160,11 +13186,24 @@
                 "magic_numbers": 0,
                 "duplicate_count": 0
               },
-              "violations": [],
+              "violations": [
+                {
+                  "rule_id": "CTF-012",
+                  "severity": "info",
+                  "title": "A method uses its own object more than another one",
+                  "metric": "feature_envy",
+                  "value": true,
+                  "threshold": false,
+                  "operator": "==",
+                  "line": 198,
+                  "suppressed": false,
+                  "deprecated_until": "2027-03-01"
+                }
+              ],
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "EDD5-7CB7-1F70-5937",
+              "stamp": "886D-2FE3-8435-E2B8",
               "children": []
             },
             {
@@ -13202,7 +13241,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "07E1-2D1B-7E74-D022",
+              "stamp": "3142-BD38-FFEF-989C",
               "children": []
             }
           ]
@@ -13242,7 +13281,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B448-E67D-AFDE-76D5",
+          "stamp": "60A4-40BF-A5D1-AD87",
           "children": []
         },
         {
@@ -13280,7 +13319,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7F1D-8FDE-48A2-63FF",
+          "stamp": "AB1D-4998-D4E7-77B2",
           "children": []
         },
         {
@@ -13318,7 +13357,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8E98-1C5F-0335-2E57",
+          "stamp": "AFB0-55FF-3825-5CDB",
           "children": []
         },
         {
@@ -13368,7 +13407,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "2BC8-6663-29EA-3C3C",
+          "stamp": "18AD-0122-7407-3DAA",
           "children": []
         }
       ]
@@ -13395,7 +13434,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1AED-6C52-B213-3608",
+      "stamp": "7F21-C2CD-F797-442D",
       "children": [
         {
           "kind": "function",
@@ -13432,7 +13471,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0EE7-D82A-9D19-109E",
+          "stamp": "EEA1-2C9C-DBB6-7E75",
           "children": []
         },
         {
@@ -13470,7 +13509,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C85C-FB45-45CD-89EC",
+          "stamp": "AE7F-2DCE-27D6-8BD4",
           "children": []
         },
         {
@@ -13508,7 +13547,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7C62-609E-445A-0414",
+          "stamp": "8CDC-9570-D0D5-0F66",
           "children": []
         },
         {
@@ -13546,7 +13585,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4B84-8133-7CD0-5116",
+          "stamp": "5193-EF48-FAC8-57AA",
           "children": []
         },
         {
@@ -13584,7 +13623,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1C66-2F53-EB25-C6A0",
+          "stamp": "EDAF-E1D4-801E-3EE0",
           "children": []
         },
         {
@@ -13622,7 +13661,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "35BC-C71A-5622-8E94",
+          "stamp": "83AD-6F94-7AC3-30F4",
           "children": []
         },
         {
@@ -13660,7 +13699,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5F3B-ED77-2895-92EB",
+          "stamp": "B4A1-CF1F-BB92-4D01",
           "children": []
         },
         {
@@ -13698,7 +13737,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "784D-71F3-03E9-7733",
+          "stamp": "1ADF-32B9-80A3-DFBA",
           "children": []
         },
         {
@@ -13736,7 +13775,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EFD0-2FFB-0B7D-F566",
+          "stamp": "C1B0-DA7C-35BC-29BD",
           "children": []
         },
         {
@@ -13774,7 +13813,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "75F3-B025-BFEA-43CC",
+          "stamp": "2061-45C3-0F6D-6954",
           "children": []
         },
         {
@@ -13812,7 +13851,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1563-0466-C71B-C5DD",
+          "stamp": "FCCF-3E1D-38A4-077C",
           "children": []
         },
         {
@@ -13850,7 +13889,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3443-89D6-EA81-0FB5",
+          "stamp": "E684-D886-B4E4-FB50",
           "children": []
         },
         {
@@ -13888,7 +13927,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C911-2BFC-6C69-4DCA",
+          "stamp": "0A6C-3462-22D7-F00F",
           "children": []
         },
         {
@@ -13926,7 +13965,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2DCF-C05D-CB97-7523",
+          "stamp": "7FAB-6E80-9B4D-8525",
           "children": []
         },
         {
@@ -13964,7 +14003,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A568-8CB2-E56B-0231",
+          "stamp": "79EC-F86E-D460-B687",
           "children": []
         },
         {
@@ -14002,7 +14041,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F86B-2069-B1BC-C322",
+          "stamp": "C98F-A6AB-11C9-B8F3",
           "children": []
         },
         {
@@ -14040,7 +14079,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "82D1-449D-CAF9-C2BB",
+          "stamp": "75BB-D98A-16BA-AC3D",
           "children": []
         },
         {
@@ -14078,7 +14117,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9511-FF32-20B5-048A",
+          "stamp": "67EF-41B4-8359-E85B",
           "children": []
         },
         {
@@ -14116,7 +14155,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "999F-C744-3F51-C05E",
+          "stamp": "DBB4-0AEE-E03D-845F",
           "children": []
         },
         {
@@ -14154,7 +14193,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8426-6119-F931-C529",
+          "stamp": "5D3E-D19E-3965-1ECB",
           "children": []
         },
         {
@@ -14192,7 +14231,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3A9A-D81A-72C6-46A8",
+          "stamp": "4EAC-A74B-69E8-B76D",
           "children": []
         },
         {
@@ -14230,7 +14269,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0F83-074F-0CC0-BAE4",
+          "stamp": "D4A0-2859-21DC-8B3F",
           "children": []
         },
         {
@@ -14268,7 +14307,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C3C5-C6F0-56D1-D202",
+          "stamp": "4F19-6627-45DD-1D4E",
           "children": []
         },
         {
@@ -14306,7 +14345,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EE7E-3EB0-295A-1C3A",
+          "stamp": "9B37-1D73-256C-C3BE",
           "children": []
         },
         {
@@ -14344,7 +14383,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F2BC-0B7F-F8C7-6F20",
+          "stamp": "2A92-EEAC-6644-C640",
           "children": []
         },
         {
@@ -14382,7 +14421,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "79B4-7E4A-3E8B-4334",
+          "stamp": "B41E-7B65-B1E2-BDA8",
           "children": []
         },
         {
@@ -14420,7 +14459,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0303-9997-E41B-F91D",
+          "stamp": "B612-B34C-6BF7-BBAE",
           "children": []
         },
         {
@@ -14458,7 +14497,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B934-2CAA-69BF-F4C9",
+          "stamp": "951A-4F18-DE67-0EFF",
           "children": []
         },
         {
@@ -14496,7 +14535,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DFD6-E5C6-8B46-D9D0",
+          "stamp": "461C-DA29-EBC1-A236",
           "children": []
         },
         {
@@ -14534,7 +14573,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F1CB-5C9C-60FC-2826",
+          "stamp": "A189-78D1-B06B-C3B1",
           "children": []
         },
         {
@@ -14572,7 +14611,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "33E4-304B-3159-DD4C",
+          "stamp": "658E-071E-3685-F250",
           "children": []
         },
         {
@@ -14610,7 +14649,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "70FA-1820-E329-F381",
+          "stamp": "E0A2-3FEB-AD50-7623",
           "children": []
         },
         {
@@ -14648,7 +14687,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3C0A-25A0-874D-17C2",
+          "stamp": "9DE9-5997-6612-A155",
           "children": []
         },
         {
@@ -14686,7 +14725,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0794-9F73-F394-C998",
+          "stamp": "0242-9B6C-DFDB-2AD4",
           "children": []
         },
         {
@@ -14724,7 +14763,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4CE0-C193-D2EF-A2A8",
+          "stamp": "6AF3-2214-D4C6-951E",
           "children": []
         },
         {
@@ -14762,7 +14801,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "134E-2654-588A-ABAB",
+          "stamp": "E15E-40DD-B8E0-185D",
           "children": []
         },
         {
@@ -14800,7 +14839,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "604E-DEEA-3DD6-D69D",
+          "stamp": "FA51-AACB-9EC2-0BFF",
           "children": []
         },
         {
@@ -14838,7 +14877,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C811-ED01-2DAE-C2E2",
+          "stamp": "F669-195B-8203-1E0B",
           "children": []
         },
         {
@@ -14876,7 +14915,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FA25-E8DE-DA73-032B",
+          "stamp": "AC1E-11A8-BBE1-1E18",
           "children": []
         },
         {
@@ -14914,7 +14953,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F61B-43E2-5A24-7B8A",
+          "stamp": "61FC-41BB-AC32-C0A0",
           "children": []
         },
         {
@@ -14952,7 +14991,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6EC2-7EB7-8ADC-51E8",
+          "stamp": "488C-4B93-417D-0540",
           "children": []
         },
         {
@@ -14990,7 +15029,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "87C3-8038-B3D6-0C65",
+          "stamp": "D8F1-B2C1-77AE-8858",
           "children": []
         },
         {
@@ -15028,7 +15067,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7734-D684-8DAF-E87E",
+          "stamp": "320A-29E6-F564-E838",
           "children": []
         },
         {
@@ -15066,7 +15105,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "26BB-83A0-9E8F-1730",
+          "stamp": "22BC-2227-4F23-236E",
           "children": []
         },
         {
@@ -15104,7 +15143,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D6E7-A1AE-9DC0-2F8D",
+          "stamp": "9514-C01D-08B8-E80A",
           "children": []
         },
         {
@@ -15142,7 +15181,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5C7B-6E33-B100-E139",
+          "stamp": "95E2-E3B5-FA6C-91D0",
           "children": []
         }
       ]
@@ -15169,7 +15208,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "34C5-7F9C-AE83-F48E",
+      "stamp": "D1C0-E0BF-65C9-CB5B",
       "children": [
         {
           "kind": "function",
@@ -15206,7 +15245,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6F69-FE07-95A5-ADF8",
+          "stamp": "FCF4-CBE8-AA96-09DB",
           "children": []
         }
       ]
@@ -15233,7 +15272,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B129-46D8-3E77-1CAC",
+      "stamp": "E9F6-87E9-03A2-24E6",
       "children": [
         {
           "kind": "class",
@@ -15256,7 +15295,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8DDB-0808-335E-4714",
+          "stamp": "191A-5A41-E48B-4EC1",
           "children": []
         },
         {
@@ -15294,7 +15333,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B77F-6C35-0F48-B2FF",
+          "stamp": "5E5D-B6D8-06BE-04D8",
           "children": []
         },
         {
@@ -15332,7 +15371,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D6E3-4DBB-1495-DD95",
+          "stamp": "C294-9C73-78E8-71B9",
           "children": []
         },
         {
@@ -15370,7 +15409,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FE5C-E00F-E9F3-F6D1",
+          "stamp": "8850-3548-E436-3E6F",
           "children": []
         },
         {
@@ -15408,7 +15447,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4060-665C-46D2-555C",
+          "stamp": "A715-855D-CD8F-2E25",
           "children": []
         },
         {
@@ -15446,7 +15485,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D681-6937-5BE9-9759",
+          "stamp": "7E77-BC73-074C-ED1A",
           "children": []
         },
         {
@@ -15484,7 +15523,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "562E-62E5-990B-BFB3",
+          "stamp": "9EDA-CC6B-BA6C-CFAC",
           "children": []
         },
         {
@@ -15522,7 +15561,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "16C7-8B35-BEA9-06CA",
+          "stamp": "7BB9-96AA-CB8F-31E0",
           "children": []
         }
       ]
@@ -15549,7 +15588,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0CD0-5264-9FBE-78B0",
+      "stamp": "4D45-22E4-DCBE-4262",
       "children": [
         {
           "kind": "class",
@@ -15572,7 +15611,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "46B2-0BA1-DDF0-C82C",
+          "stamp": "D509-EB08-AE79-5CF7",
           "children": []
         },
         {
@@ -15608,7 +15647,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3877-F6FC-2395-A242",
+          "stamp": "338F-CF9E-ECF7-CA85",
           "children": [
             {
               "kind": "function",
@@ -15645,7 +15684,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "44CE-0431-CB45-93F3",
+              "stamp": "3259-A348-C5CC-B3DB",
               "children": []
             },
             {
@@ -15683,7 +15722,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8ECA-D161-51C1-28FC",
+              "stamp": "FB37-1ABB-71B8-4F5C",
               "children": []
             },
             {
@@ -15721,7 +15760,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3FB8-D399-E51F-B115",
+              "stamp": "0094-E550-DB5D-3A7C",
               "children": []
             },
             {
@@ -15759,7 +15798,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D35B-C533-2B52-2109",
+              "stamp": "7400-772D-D83E-06D8",
               "children": []
             },
             {
@@ -15797,7 +15836,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F607-7DC9-AC7F-7A25",
+              "stamp": "6B7E-A0BA-8B88-947B",
               "children": []
             },
             {
@@ -15835,7 +15874,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "CFDF-04FC-C79E-C7AE",
+              "stamp": "9FAD-EFF5-0EDF-1017",
               "children": []
             }
           ]
@@ -15875,7 +15914,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7557-BE18-89F2-0F5C",
+          "stamp": "5451-7CEA-DF8E-4CC7",
           "children": []
         },
         {
@@ -15913,7 +15952,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "06A7-3E12-A1B3-A6C2",
+          "stamp": "9BB1-39EB-6BCA-C49A",
           "children": []
         }
       ]
@@ -15940,7 +15979,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "EA55-E39A-C3F4-3799",
+      "stamp": "D628-6656-AB13-3923",
       "children": []
     },
     {
@@ -15965,7 +16004,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A24A-C5E8-C4AE-A509",
+      "stamp": "D9E9-7967-D801-A3FC",
       "children": [
         {
           "kind": "function",
@@ -16002,7 +16041,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C118-1C0E-1386-9F4C",
+          "stamp": "7E8A-6D15-769D-F5DB",
           "children": []
         }
       ]
@@ -16029,7 +16068,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "58A5-A20D-456B-9B53",
+      "stamp": "3B10-6A5B-9EA8-DC74",
       "children": [
         {
           "kind": "function",
@@ -16066,7 +16105,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4E76-F177-3410-53D3",
+          "stamp": "E20D-6574-29CB-90B9",
           "children": []
         },
         {
@@ -16104,7 +16143,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2F30-17FD-DB60-5D42",
+          "stamp": "9A16-9F9E-29E9-CC3E",
           "children": []
         },
         {
@@ -16142,7 +16181,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CD7C-A8A5-A8D6-A03D",
+          "stamp": "86F2-E2AB-2310-C607",
           "children": []
         },
         {
@@ -16180,7 +16219,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5B9D-8D45-080A-5687",
+          "stamp": "C91B-2B17-F2F0-3CAD",
           "children": []
         },
         {
@@ -16230,7 +16269,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "FB07-6CE9-713D-450E",
+          "stamp": "B104-E0E6-459E-59BC",
           "children": []
         }
       ]
@@ -16257,7 +16296,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F09F-70EA-6225-9BF6",
+      "stamp": "1A5A-7554-A5FB-32B0",
       "children": [
         {
           "kind": "function",
@@ -16294,7 +16333,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2AC9-601B-BF9B-49B2",
+          "stamp": "FB43-0725-94CF-E5DC",
           "children": []
         },
         {
@@ -16332,7 +16371,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CFA3-08FB-4963-057B",
+          "stamp": "0E4B-56B6-86C6-803B",
           "children": []
         },
         {
@@ -16370,7 +16409,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F4C8-ACAE-AC59-4088",
+          "stamp": "9B97-CDEB-27B3-23C2",
           "children": []
         },
         {
@@ -16408,7 +16447,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E9E6-D52A-AC1D-BA2F",
+          "stamp": "CC48-F6C7-4A6E-24AF",
           "children": []
         },
         {
@@ -16446,7 +16485,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "85B6-53FA-C470-E52A",
+          "stamp": "A7AF-D37D-EC7F-7729",
           "children": []
         },
         {
@@ -16484,7 +16523,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7278-BF8C-37A9-4C33",
+          "stamp": "965C-35C8-1092-DDE0",
           "children": []
         }
       ]
@@ -16511,7 +16550,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3B6A-A608-4C4D-D05B",
+      "stamp": "3B7A-4553-8A38-2E02",
       "children": [
         {
           "kind": "function",
@@ -16548,7 +16587,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DCCE-8DD3-ACE1-685C",
+          "stamp": "B09A-47E9-3788-66B3",
           "children": []
         },
         {
@@ -16586,7 +16625,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B94A-08CF-D5FA-B2DB",
+          "stamp": "C5B2-8CC3-3599-7149",
           "children": []
         },
         {
@@ -16624,7 +16663,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2DAC-E719-81D4-B151",
+          "stamp": "2FFF-BFEC-BD3B-2AFF",
           "children": []
         }
       ]
@@ -16651,7 +16690,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3BBE-C301-4F3F-8D80",
+      "stamp": "A4F5-FE01-CBFA-3C7F",
       "children": [
         {
           "kind": "function",
@@ -16688,7 +16727,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "39EB-08B2-A0F4-4F02",
+          "stamp": "8261-F654-5815-6B5C",
           "children": []
         },
         {
@@ -16726,7 +16765,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EB7A-B364-5D50-CC30",
+          "stamp": "B716-0A97-903B-522B",
           "children": []
         },
         {
@@ -16764,7 +16803,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C44D-07EA-BFB7-8860",
+          "stamp": "F287-26A2-E760-200A",
           "children": []
         },
         {
@@ -16802,7 +16841,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "51C8-EC57-301F-D71B",
+          "stamp": "B42E-14B5-8985-EB44",
           "children": []
         },
         {
@@ -16840,7 +16879,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "92DA-F611-8708-A0F8",
+          "stamp": "F6D7-DE52-5C12-7B3D",
           "children": []
         }
       ]
@@ -16867,7 +16906,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "930A-6960-7620-E520",
+      "stamp": "5D4A-101E-FFC6-AADE",
       "children": [
         {
           "kind": "function",
@@ -16904,7 +16943,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5F94-072A-9F03-2BA1",
+          "stamp": "0679-BBEA-A879-7AB0",
           "children": []
         },
         {
@@ -16942,7 +16981,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "873E-B17A-6989-0873",
+          "stamp": "9A41-C47B-824E-5C14",
           "children": []
         },
         {
@@ -16980,7 +17019,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "248B-7C33-E2C7-6A0D",
+          "stamp": "6143-0536-D97F-0773",
           "children": []
         },
         {
@@ -17018,7 +17057,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DA3C-0845-AF16-F473",
+          "stamp": "0BBF-74A5-DF3A-102C",
           "children": []
         },
         {
@@ -17056,7 +17095,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0EB6-38FA-99C8-8059",
+          "stamp": "2D9C-5755-E386-AD75",
           "children": []
         },
         {
@@ -17094,7 +17133,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3C46-2590-0579-C8C1",
+          "stamp": "AE39-BAAA-4621-205F",
           "children": []
         },
         {
@@ -17132,7 +17171,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B930-F15A-7121-1394",
+          "stamp": "04A8-0C8F-A74D-2EEB",
           "children": []
         }
       ]
@@ -17159,7 +17198,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "FDC6-3E9D-AD0C-B112",
+      "stamp": "41C4-0837-F2D4-83B3",
       "children": [
         {
           "kind": "class",
@@ -17182,7 +17221,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B4D1-9494-5F50-54EE",
+          "stamp": "1AE7-31C2-DE24-0887",
           "children": [
             {
               "kind": "function",
@@ -17219,7 +17258,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "659A-B168-4792-96BA",
+              "stamp": "39F2-3144-739D-EFA5",
               "children": []
             },
             {
@@ -17257,7 +17296,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "4840-4DE8-ED4C-BFFE",
+              "stamp": "1EFF-425B-0DFB-85FB",
               "children": []
             }
           ]
@@ -17297,7 +17336,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2332-DC1B-144A-12C9",
+          "stamp": "9906-9766-DD75-3954",
           "children": []
         },
         {
@@ -17335,7 +17374,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A663-1240-545F-5BDD",
+          "stamp": "9DC2-7D8E-B96A-89BF",
           "children": []
         },
         {
@@ -17373,7 +17412,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0AD4-F7BD-725F-0793",
+          "stamp": "7FA8-E6B2-DF23-D977",
           "children": []
         },
         {
@@ -17411,7 +17450,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FBCE-E5E5-1536-D096",
+          "stamp": "EE06-A541-2CEB-922C",
           "children": []
         },
         {
@@ -17461,7 +17500,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "EC35-198A-6624-92CB",
+          "stamp": "E7A4-CC22-9B48-FDC0",
           "children": []
         }
       ]
@@ -17488,7 +17527,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "237F-1CE8-CE19-23BE",
+      "stamp": "44AB-AE78-DA13-22FE",
       "children": [
         {
           "kind": "class",
@@ -17523,7 +17562,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "18D3-6EC1-67AA-64BA",
+          "stamp": "9A5B-9DD7-CB3E-16C3",
           "children": []
         },
         {
@@ -17559,7 +17598,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6EC9-E034-B4DA-60EB",
+          "stamp": "4D44-7C4A-F532-9AF2",
           "children": [
             {
               "kind": "function",
@@ -17596,7 +17635,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0EAA-CF9E-6669-0EEE",
+              "stamp": "DB24-7FEF-9871-D396",
               "children": []
             }
           ]
@@ -17634,7 +17673,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7D71-1D24-44CC-70A7",
+          "stamp": "E9FE-F341-A8A7-4142",
           "children": [
             {
               "kind": "function",
@@ -17671,7 +17710,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5A71-533D-8AA0-5EBA",
+              "stamp": "3833-A0EF-796D-6129",
               "children": []
             },
             {
@@ -17709,7 +17748,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "59B4-D7A5-6590-FC6F",
+              "stamp": "5DC9-1CB1-941F-8CB6",
               "children": []
             }
           ]
@@ -17738,7 +17777,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6BE9-11C1-503A-12C3",
+      "stamp": "EACA-C84C-09F6-4555",
       "children": []
     },
     {
@@ -17763,7 +17802,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2B24-BC50-DCA4-D9CD",
+      "stamp": "F8BD-5EB7-58B3-8A81",
       "children": [
         {
           "kind": "function",
@@ -17800,7 +17839,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5ED4-C7C5-6F1C-07E1",
+          "stamp": "7D91-7D88-0196-3FF2",
           "children": []
         },
         {
@@ -17838,7 +17877,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FA62-23A3-8E23-E9C9",
+          "stamp": "E6D1-CD8C-0388-5879",
           "children": []
         },
         {
@@ -17876,7 +17915,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "506E-233D-FB8A-AF38",
+          "stamp": "3FA5-E30E-76CF-A810",
           "children": []
         },
         {
@@ -17914,7 +17953,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D8DE-B7EF-35B9-4ADF",
+          "stamp": "0202-0F5A-090F-56C7",
           "children": []
         },
         {
@@ -17952,7 +17991,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "57D7-4CBB-E2EF-CEDA",
+          "stamp": "F4EC-0D6D-0C07-3262",
           "children": []
         }
       ]
@@ -17979,7 +18018,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E027-B626-2810-E523",
+      "stamp": "C7E6-5248-DFCB-B73B",
       "children": [
         {
           "kind": "function",
@@ -18016,7 +18055,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "553B-B26D-5276-90E5",
+          "stamp": "795C-87F6-7605-2795",
           "children": []
         },
         {
@@ -18054,7 +18093,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0C59-7312-66CF-25D6",
+          "stamp": "D98E-CA97-8263-FC41",
           "children": []
         },
         {
@@ -18092,7 +18131,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E87A-EE3E-2621-3FD2",
+          "stamp": "9268-733A-D9C7-1DE5",
           "children": []
         },
         {
@@ -18130,7 +18169,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "67E7-5E8C-5B2B-664D",
+          "stamp": "7E45-D468-3F6C-74AE",
           "children": []
         },
         {
@@ -18168,7 +18207,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E48C-4596-DC30-2B8A",
+          "stamp": "977D-7EC5-0415-CD4F",
           "children": []
         }
       ]
@@ -18195,7 +18234,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0A21-3185-9D44-5A32",
+      "stamp": "CC86-B59E-320C-0878",
       "children": [
         {
           "kind": "function",
@@ -18232,7 +18271,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "10A2-CEE7-4B2B-E1DD",
+          "stamp": "9614-2CA2-90DF-5580",
           "children": []
         },
         {
@@ -18270,7 +18309,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5419-A85D-CE75-352D",
+          "stamp": "341D-F42E-23FB-893E",
           "children": []
         },
         {
@@ -18308,7 +18347,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "961C-E06A-AA5D-A125",
+          "stamp": "2013-7C9F-3592-214C",
           "children": []
         }
       ]
@@ -18335,7 +18374,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8306-A4AE-497E-407A",
+      "stamp": "013A-1C27-40D4-9C11",
       "children": [
         {
           "kind": "function",
@@ -18372,7 +18411,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FC19-C2C8-516D-25BF",
+          "stamp": "00C5-E937-24B2-BDD6",
           "children": []
         },
         {
@@ -18410,7 +18449,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "47DB-0FA8-8EB2-B063",
+          "stamp": "E1B1-4C84-7558-8299",
           "children": []
         },
         {
@@ -18448,7 +18487,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "49AB-81A2-DDCA-250E",
+          "stamp": "2E90-982C-34B7-17E4",
           "children": []
         }
       ]
@@ -18475,7 +18514,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "987D-E7B9-C160-A6A3",
+      "stamp": "D265-5A69-1CE5-1A43",
       "children": [
         {
           "kind": "function",
@@ -18512,7 +18551,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DACC-B5A1-3D31-5DAA",
+          "stamp": "9B1C-B2DC-D368-E2EF",
           "children": []
         },
         {
@@ -18550,7 +18589,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "131D-968B-6EC6-5D8D",
+          "stamp": "2A84-1AAE-BAAF-A125",
           "children": []
         }
       ]
@@ -18577,7 +18616,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "15BF-0870-4A4E-C01E",
+      "stamp": "E73B-A44A-EBB3-64AF",
       "children": [
         {
           "kind": "class",
@@ -18600,7 +18639,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8F9A-6763-1FD3-A611",
+          "stamp": "A68D-9E3C-99AF-C9C4",
           "children": []
         },
         {
@@ -18624,7 +18663,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1FA7-8BBF-D6D3-CA27",
+          "stamp": "E922-6768-A9ED-E34B",
           "children": [
             {
               "kind": "function",
@@ -18661,7 +18700,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3102-8577-2B8D-7971",
+              "stamp": "23B2-E4B3-090F-2ECA",
               "children": []
             },
             {
@@ -18699,7 +18738,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E8F6-0645-04D4-B78C",
+              "stamp": "4302-C51A-34DF-5C4C",
               "children": []
             },
             {
@@ -18737,7 +18776,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "BA9C-7F87-450F-6869",
+              "stamp": "B8AB-E245-DFE8-6732",
               "children": []
             }
           ]
@@ -18777,7 +18816,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9AF3-D240-C6C6-EDCE",
+          "stamp": "E0A1-4D84-7989-8295",
           "children": []
         },
         {
@@ -18815,7 +18854,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CDC6-0687-4385-E4DC",
+          "stamp": "A1F5-8636-3013-A3FE",
           "children": []
         },
         {
@@ -18853,7 +18892,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "582C-4427-F18A-29F9",
+          "stamp": "9EF6-CC1B-B5AA-38D8",
           "children": []
         },
         {
@@ -18891,7 +18930,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BBC3-7EF8-FD90-FD9A",
+          "stamp": "4636-5F15-9341-B500",
           "children": []
         },
         {
@@ -18929,7 +18968,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CD7C-D78D-71A6-9775",
+          "stamp": "BBBB-5FEF-F89A-60B3",
           "children": []
         },
         {
@@ -18967,7 +19006,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9703-3A7C-7A94-7CC9",
+          "stamp": "109C-6068-FD09-6F7B",
           "children": []
         },
         {
@@ -19005,7 +19044,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "16CA-58FF-CDFD-25B4",
+          "stamp": "8572-6540-A171-C78C",
           "children": []
         },
         {
@@ -19043,7 +19082,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DE33-C053-3C6E-9561",
+          "stamp": "D408-986C-736B-08AB",
           "children": []
         }
       ]
@@ -19070,7 +19109,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F67A-EA38-5AB0-E4E4",
+      "stamp": "DBF9-794B-7C87-1800",
       "children": [
         {
           "kind": "class",
@@ -19093,7 +19132,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B1C2-BD4F-E182-D6A4",
+          "stamp": "E2D8-A40B-37DE-2112",
           "children": []
         },
         {
@@ -19131,7 +19170,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C8BB-5291-59FA-7695",
+          "stamp": "50E4-5165-B365-F63A",
           "children": []
         },
         {
@@ -19169,7 +19208,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "858A-1DA9-A31F-D361",
+          "stamp": "6D2B-E567-F0E3-49FD",
           "children": []
         },
         {
@@ -19207,7 +19246,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "680F-F933-51B2-C3FE",
+          "stamp": "166F-838B-5E88-C4DE",
           "children": []
         },
         {
@@ -19245,7 +19284,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8EA3-69E7-2D00-DCAF",
+          "stamp": "CAA6-BA1F-801A-EED0",
           "children": []
         },
         {
@@ -19283,7 +19322,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7B6C-0ACA-2272-2DCF",
+          "stamp": "4271-AC72-C2FB-6A97",
           "children": []
         },
         {
@@ -19321,7 +19360,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "53CC-61B2-3709-CA4F",
+          "stamp": "09AE-7DCC-FCB7-2F0C",
           "children": []
         },
         {
@@ -19359,7 +19398,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0310-0D8D-67BC-FAF7",
+          "stamp": "3089-380E-5FB9-AB9C",
           "children": []
         },
         {
@@ -19397,7 +19436,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B5A4-33E9-EFDF-F02D",
+          "stamp": "0625-574C-6D5D-95C1",
           "children": []
         },
         {
@@ -19435,7 +19474,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7EB0-DE6E-C85D-1453",
+          "stamp": "CE4B-5D80-F2C2-B764",
           "children": []
         }
       ]
@@ -19462,7 +19501,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0D71-ADB5-CC6C-E419",
+      "stamp": "F9BC-D6A8-CA9D-639B",
       "children": [
         {
           "kind": "function",
@@ -19499,7 +19538,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "65B3-2FA0-4545-6496",
+          "stamp": "B799-009C-B8BE-5D6F",
           "children": []
         },
         {
@@ -19537,7 +19576,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4B2F-954B-7888-7341",
+          "stamp": "37A2-B347-8B3F-B9AE",
           "children": []
         },
         {
@@ -19575,7 +19614,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D040-D174-8BF2-D1A8",
+          "stamp": "CF78-096A-E017-8858",
           "children": []
         },
         {
@@ -19613,7 +19652,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DF42-D792-0AED-BD17",
+          "stamp": "07AF-8932-424F-CB1F",
           "children": []
         },
         {
@@ -19651,7 +19690,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "946A-C661-1AE8-D9CC",
+          "stamp": "CE14-83BB-F830-AB89",
           "children": []
         },
         {
@@ -19689,7 +19728,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C488-76D9-71E1-4C43",
+          "stamp": "F42C-F242-C17A-1D12",
           "children": []
         }
       ]
@@ -19716,7 +19755,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "39B8-E4CE-48C5-DB75",
+      "stamp": "970C-1206-2189-74AC",
       "children": [
         {
           "kind": "function",
@@ -19753,7 +19792,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6788-8327-0E54-6FE5",
+          "stamp": "E8F4-3460-BBAD-F9B0",
           "children": []
         },
         {
@@ -19791,7 +19830,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "907A-48DB-26B1-AB49",
+          "stamp": "7BDD-D06A-70C3-F2AE",
           "children": []
         },
         {
@@ -19829,7 +19868,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "86CF-AEAF-18C9-441E",
+          "stamp": "E3F9-B727-62D5-8871",
           "children": []
         }
       ]
@@ -19856,7 +19895,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6A91-67DB-FED1-0E5A",
+      "stamp": "170D-F6A2-D976-387D",
       "children": [
         {
           "kind": "class",
@@ -19879,7 +19918,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AC83-186B-F737-1ED5",
+          "stamp": "4574-7677-0811-3118",
           "children": [
             {
               "kind": "function",
@@ -19916,7 +19955,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E915-9C7B-5565-059A",
+              "stamp": "0C2B-08D5-DB24-622E",
               "children": []
             },
             {
@@ -19954,7 +19993,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D049-A60A-C759-5A03",
+              "stamp": "BB6F-FF01-06A3-E341",
               "children": []
             },
             {
@@ -19992,7 +20031,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "854C-433A-C732-2162",
+              "stamp": "F4A5-245B-227E-74B9",
               "children": []
             },
             {
@@ -20030,7 +20069,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "AA42-1482-BE1A-089D",
+              "stamp": "3D05-357C-F4DE-0D40",
               "children": []
             },
             {
@@ -20068,7 +20107,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "925B-948C-84C1-99FB",
+              "stamp": "CC7C-8A38-3E4B-98CF",
               "children": []
             }
           ]
@@ -20108,7 +20147,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D68D-14A7-29FC-984C",
+          "stamp": "4ED0-DA90-0571-C9D7",
           "children": []
         },
         {
@@ -20132,7 +20171,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0FD0-768E-A801-1EDD",
+          "stamp": "86FB-29F5-C255-1C42",
           "children": [
             {
               "kind": "function",
@@ -20169,7 +20208,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "ADEC-E8C8-7E64-0F75",
+              "stamp": "DD92-23A2-F13A-29C9",
               "children": []
             },
             {
@@ -20207,7 +20246,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3782-B298-965D-12AF",
+              "stamp": "3BBF-5FB9-15E3-F5E7",
               "children": []
             },
             {
@@ -20245,7 +20284,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "127E-798C-00F5-63E4",
+              "stamp": "46F1-E82E-ACF3-47F5",
               "children": []
             }
           ]
@@ -20274,7 +20313,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8150-2946-6717-A2E5",
+      "stamp": "A423-6DF0-8E2D-D54A",
       "children": [
         {
           "kind": "class",
@@ -20297,7 +20336,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1BD9-C76F-8B71-2AB5",
+          "stamp": "4B5E-7A64-6B2A-623F",
           "children": []
         },
         {
@@ -20321,7 +20360,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "569F-294E-69E1-ACF2",
+          "stamp": "F2E1-CB0E-F0B1-355E",
           "children": []
         },
         {
@@ -20359,7 +20398,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5514-97DA-B7DA-93DA",
+          "stamp": "E911-3B02-0655-FF5E",
           "children": []
         },
         {
@@ -20397,7 +20436,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B449-FD89-1EBB-7241",
+          "stamp": "B8B1-72A4-6433-7639",
           "children": []
         },
         {
@@ -20435,7 +20474,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7760-DD4D-7251-1191",
+          "stamp": "7658-CB45-3208-101F",
           "children": []
         },
         {
@@ -20473,7 +20512,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2611-F24E-F652-5559",
+          "stamp": "C1D0-A67C-9CD9-E564",
           "children": []
         }
       ]
@@ -20500,7 +20539,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4BE0-A11C-F06C-2072",
+      "stamp": "396F-BC00-7771-6F69",
       "children": [
         {
           "kind": "class",
@@ -20523,7 +20562,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1AAA-AC24-F2F7-9D06",
+          "stamp": "603D-E014-5668-2BEF",
           "children": [
             {
               "kind": "function",
@@ -20560,7 +20599,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "AE1D-310C-F719-4F55",
+              "stamp": "63E3-663F-9EB4-335B",
               "children": []
             },
             {
@@ -20598,7 +20637,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "7787-DC49-9794-A96F",
+              "stamp": "0408-30DB-94CC-C0C0",
               "children": []
             },
             {
@@ -20636,7 +20675,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F131-65A4-3FD4-ED62",
+              "stamp": "936D-CA26-8195-BC0F",
               "children": []
             },
             {
@@ -20670,11 +20709,24 @@
                 "magic_numbers": 0,
                 "duplicate_count": 0
               },
-              "violations": [],
+              "violations": [
+                {
+                  "rule_id": "CTF-012",
+                  "severity": "info",
+                  "title": "A method uses its own object more than another one",
+                  "metric": "feature_envy",
+                  "value": true,
+                  "threshold": false,
+                  "operator": "==",
+                  "line": 46,
+                  "suppressed": false,
+                  "deprecated_until": "2027-03-01"
+                }
+              ],
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "1CDA-03FE-1AF5-08C7",
+              "stamp": "E414-E054-7CDE-7333",
               "children": []
             }
           ]
@@ -20714,7 +20766,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "34D8-0C9B-C278-E694",
+          "stamp": "0C54-D749-8D7B-92E2",
           "children": []
         }
       ]
@@ -20741,7 +20793,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BBEA-38C5-4A20-56F9",
+      "stamp": "3C3A-6ECB-6766-5665",
       "children": [
         {
           "kind": "function",
@@ -20778,7 +20830,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "185B-F2FF-8FE2-6075",
+          "stamp": "0C82-EBB1-7351-F7E3",
           "children": []
         },
         {
@@ -20816,7 +20868,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "58D1-9DCD-15F9-7E20",
+          "stamp": "7E61-76C2-6A23-AED8",
           "children": []
         },
         {
@@ -20854,7 +20906,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A2AF-48CD-2547-190C",
+          "stamp": "4EAE-52D0-22C3-3233",
           "children": []
         },
         {
@@ -20892,7 +20944,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0704-D566-CCAE-7BA5",
+          "stamp": "47E4-1BD9-FB29-1197",
           "children": []
         },
         {
@@ -20942,7 +20994,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "F000-CE30-03A2-A614",
+          "stamp": "AB3E-916E-BA12-4C06",
           "children": []
         },
         {
@@ -20980,7 +21032,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1B9C-1E2C-12E2-E9D0",
+          "stamp": "6489-B0AE-A25B-333D",
           "children": []
         },
         {
@@ -21018,7 +21070,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9AB1-7B74-EB91-F130",
+          "stamp": "7A97-5D16-65B4-832D",
           "children": []
         },
         {
@@ -21056,7 +21108,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "92E3-ACA9-71B9-3116",
+          "stamp": "2B34-31AE-02E0-1A86",
           "children": []
         }
       ]
@@ -21083,7 +21135,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "50F0-C731-82A4-02FD",
+      "stamp": "31C9-7DA1-1834-BDF9",
       "children": [
         {
           "kind": "function",
@@ -21120,7 +21172,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "651B-553A-09D6-0448",
+          "stamp": "CFAE-5B7D-1C64-EADC",
           "children": []
         },
         {
@@ -21158,7 +21210,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1261-59A1-D1C1-B0F5",
+          "stamp": "5A96-8267-A93D-23A5",
           "children": []
         },
         {
@@ -21196,7 +21248,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3A50-5663-5766-9A19",
+          "stamp": "90F1-636D-CE5F-4B12",
           "children": []
         },
         {
@@ -21234,7 +21286,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "446C-8A1F-4D41-F57B",
+          "stamp": "D0A9-EA55-2CCB-64F3",
           "children": []
         },
         {
@@ -21272,7 +21324,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4FA5-00C7-883B-0D90",
+          "stamp": "D3C1-48EA-9842-5CCB",
           "children": []
         }
       ]
@@ -21299,7 +21351,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2607-CB6E-8177-E077",
+      "stamp": "DF40-A9F8-DB31-E08C",
       "children": [
         {
           "kind": "class",
@@ -21322,7 +21374,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0677-2F34-989A-A81A",
+          "stamp": "691E-E739-34AC-A630",
           "children": []
         },
         {
@@ -21346,7 +21398,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E358-8194-B19E-DB48",
+          "stamp": "1BEE-0034-B25C-08A3",
           "children": [
             {
               "kind": "function",
@@ -21383,7 +21435,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5DE4-1E33-F7F3-6533",
+              "stamp": "97C5-C131-4DD0-0206",
               "children": []
             },
             {
@@ -21421,7 +21473,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "1A0F-08C0-4D13-1934",
+              "stamp": "1B9A-B8AA-A2FB-D929",
               "children": []
             },
             {
@@ -21459,7 +21511,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "AF28-D05C-314D-D1C6",
+              "stamp": "419F-93B1-A46C-1D43",
               "children": []
             }
           ]
@@ -21499,7 +21551,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A50A-20CC-6B5C-98BC",
+          "stamp": "ED6D-F0CB-10EA-711B",
           "children": []
         },
         {
@@ -21537,7 +21589,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5933-E506-57A0-0106",
+          "stamp": "EAD7-E003-B26A-441D",
           "children": []
         },
         {
@@ -21561,7 +21613,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F236-263F-66AF-5CBD",
+          "stamp": "F390-3D13-8CC9-8A16",
           "children": [
             {
               "kind": "function",
@@ -21598,7 +21650,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "DB5B-C5A6-0253-EB49",
+              "stamp": "CE25-319A-F018-4085",
               "children": []
             },
             {
@@ -21632,11 +21684,24 @@
                 "magic_numbers": 0,
                 "duplicate_count": 0
               },
-              "violations": [],
+              "violations": [
+                {
+                  "rule_id": "CTF-012",
+                  "severity": "info",
+                  "title": "A method uses its own object more than another one",
+                  "metric": "feature_envy",
+                  "value": true,
+                  "threshold": false,
+                  "operator": "==",
+                  "line": 96,
+                  "suppressed": false,
+                  "deprecated_until": "2027-03-01"
+                }
+              ],
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E9DD-2160-40D1-4030",
+              "stamp": "F0ED-D7C9-3EDF-C38F",
               "children": []
             },
             {
@@ -21670,11 +21735,24 @@
                 "magic_numbers": 0,
                 "duplicate_count": 0
               },
-              "violations": [],
+              "violations": [
+                {
+                  "rule_id": "CTF-012",
+                  "severity": "info",
+                  "title": "A method uses its own object more than another one",
+                  "metric": "feature_envy",
+                  "value": true,
+                  "threshold": false,
+                  "operator": "==",
+                  "line": 112,
+                  "suppressed": false,
+                  "deprecated_until": "2027-03-01"
+                }
+              ],
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "828E-C651-5E98-A943",
+              "stamp": "7995-8DAD-658A-9526",
               "children": []
             }
           ]
@@ -21714,7 +21792,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1453-80C3-9513-27E5",
+          "stamp": "E15A-7E62-442E-3C15",
           "children": []
         },
         {
@@ -21752,7 +21830,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3B5F-B2FA-A0B3-AE4A",
+          "stamp": "589A-2614-F3D1-D1A1",
           "children": []
         },
         {
@@ -21790,7 +21868,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E6EA-15D3-9C25-4880",
+          "stamp": "6762-A090-2961-163E",
           "children": []
         }
       ]
@@ -21817,7 +21895,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "02E0-1F7C-A7F7-A3B5",
+      "stamp": "58FD-7D4D-AFA0-2D89",
       "children": [
         {
           "kind": "function",
@@ -21854,7 +21932,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6475-D30E-5D36-3376",
+          "stamp": "3A05-8553-FA56-009A",
           "children": []
         },
         {
@@ -21892,7 +21970,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D0C9-6881-553B-0FE3",
+          "stamp": "29B7-380F-B253-572A",
           "children": []
         },
         {
@@ -21930,7 +22008,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A9B4-9087-A1FD-0F46",
+          "stamp": "57FF-E047-40AC-31DC",
           "children": []
         },
         {
@@ -21968,7 +22046,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "709E-6721-2A8A-3CEA",
+          "stamp": "EA76-5A71-51A0-25DA",
           "children": []
         },
         {
@@ -22006,7 +22084,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "EB25-F1EF-BB09-82A8",
+          "stamp": "E0FD-3252-06D6-089B",
           "children": []
         },
         {
@@ -22044,7 +22122,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "731C-B6C0-0FC4-AF2B",
+          "stamp": "B57C-2799-98B0-243C",
           "children": []
         },
         {
@@ -22082,7 +22160,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "697F-4D66-C3D3-6313",
+          "stamp": "80AC-E12A-D64E-45F4",
           "children": []
         },
         {
@@ -22120,7 +22198,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2B40-73D8-F96A-31C4",
+          "stamp": "C2C0-7604-016B-0873",
           "children": []
         },
         {
@@ -22158,7 +22236,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5864-C0F3-910E-3F80",
+          "stamp": "4115-4CC2-641D-15C7",
           "children": []
         },
         {
@@ -22196,7 +22274,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B34B-25B0-6739-68C8",
+          "stamp": "47BE-98AA-5478-0EE1",
           "children": []
         },
         {
@@ -22234,7 +22312,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "097D-AA57-24B0-8D61",
+          "stamp": "1405-42E7-E132-96A7",
           "children": []
         },
         {
@@ -22272,7 +22350,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5564-921B-9E7D-BB97",
+          "stamp": "7307-AA98-15B7-01F3",
           "children": []
         },
         {
@@ -22310,7 +22388,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9FC9-ECF2-B2C2-7DD3",
+          "stamp": "FF29-D240-EFFB-B102",
           "children": []
         },
         {
@@ -22348,7 +22426,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C194-7889-6848-A680",
+          "stamp": "7DC0-2C2E-330D-7B18",
           "children": []
         },
         {
@@ -22386,7 +22464,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "352E-C1F8-8EAF-536A",
+          "stamp": "9480-4D53-BC18-679C",
           "children": []
         },
         {
@@ -22424,7 +22502,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3058-8A9D-204D-C7DA",
+          "stamp": "1838-C5E6-9807-6605",
           "children": []
         },
         {
@@ -22462,7 +22540,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0153-1EBA-E9F3-F44C",
+          "stamp": "81BE-85BD-1BBF-9C11",
           "children": []
         }
       ]
@@ -22489,7 +22567,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6F3B-57F5-AB8A-E0E7",
+      "stamp": "8C8D-877E-C8BB-E908",
       "children": [
         {
           "kind": "function",
@@ -22526,7 +22604,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4944-40A2-3C7A-0981",
+          "stamp": "FB27-A158-F366-7A60",
           "children": []
         },
         {
@@ -22550,7 +22628,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A78D-1289-6A05-346D",
+          "stamp": "2FF0-A45D-9DD9-7FE4",
           "children": [
             {
               "kind": "function",
@@ -22587,7 +22665,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8E5A-0B6D-C469-E143",
+              "stamp": "4267-FA2E-2817-C61C",
               "children": []
             },
             {
@@ -22625,7 +22703,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "ED70-BE33-18F5-26CB",
+              "stamp": "DF9F-8221-0F2B-8E00",
               "children": []
             },
             {
@@ -22663,7 +22741,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E519-F5F1-A888-F779",
+              "stamp": "8005-6AA9-6DA6-D56B",
               "children": []
             },
             {
@@ -22701,7 +22779,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "823C-C7B7-1E0F-AEB2",
+              "stamp": "963C-FD7B-A947-F22C",
               "children": []
             },
             {
@@ -22739,7 +22817,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "B11C-9473-EAEF-CFAB",
+              "stamp": "BFE2-9420-F35B-3AA5",
               "children": []
             }
           ]
@@ -22779,7 +22857,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "46CD-0800-A7C0-A81A",
+          "stamp": "0642-549C-1813-4EE7",
           "children": []
         },
         {
@@ -22817,7 +22895,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2368-9CDE-1B57-4B87",
+          "stamp": "55DE-8845-51ED-283A",
           "children": []
         },
         {
@@ -22855,7 +22933,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E661-BF2C-8E87-0821",
+          "stamp": "1118-8830-7523-C5A5",
           "children": []
         },
         {
@@ -22893,7 +22971,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B423-F7CF-1248-E924",
+          "stamp": "20F1-851A-FDE8-0C72",
           "children": []
         },
         {
@@ -22931,7 +23009,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D48D-D466-34FE-D647",
+          "stamp": "7EA7-0E91-6A8B-840A",
           "children": []
         },
         {
@@ -22969,7 +23047,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "92D9-F63D-94FE-4892",
+          "stamp": "9EA2-F36C-C52C-C59A",
           "children": []
         }
       ]
@@ -22996,7 +23074,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7290-76E0-49E9-5250",
+      "stamp": "C4E8-3793-67C3-46F7",
       "children": [
         {
           "kind": "function",
@@ -23033,7 +23111,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DBA2-6259-6139-9E13",
+          "stamp": "0E3E-18A1-6E8B-0128",
           "children": []
         },
         {
@@ -23071,11 +23149,55 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BF45-0DBD-D049-F21F",
+          "stamp": "51EB-0F19-F188-2A75",
           "children": []
         }
       ]
     }
   ],
-  "certificate_id": "EEB0-A0A6-870F-FB75"
+  "deprecated": [
+    {
+      "path": "uses_certifier/analyzers/python.py",
+      "kind": "function",
+      "name": "_Source.entity",
+      "rule": "CTF-012",
+      "until": "2027-03-01"
+    },
+    {
+      "path": "uses_certifier/check.py",
+      "kind": "function",
+      "name": "_FileCheck.compare",
+      "rule": "CTF-012",
+      "until": "2027-03-01"
+    },
+    {
+      "path": "uses_certifier/check.py",
+      "kind": "function",
+      "name": "_WrittenStamps.check",
+      "rule": "CTF-012",
+      "until": "2027-03-01"
+    },
+    {
+      "path": "uses_certifier/signing.py",
+      "kind": "function",
+      "name": "Signer.stamp",
+      "rule": "CTF-012",
+      "until": "2027-03-01"
+    },
+    {
+      "path": "uses_certifier/transition.py",
+      "kind": "function",
+      "name": "Grace.deadline",
+      "rule": "CTF-012",
+      "until": "2027-03-01"
+    },
+    {
+      "path": "uses_certifier/transition.py",
+      "kind": "function",
+      "name": "Grace._was_best",
+      "rule": "CTF-012",
+      "until": "2027-03-01"
+    }
+  ],
+  "certificate_id": "88C7-B2AA-4D86-D1DB"
 }
